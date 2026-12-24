@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="am" data-font-size="md" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=745801fe-b81a-4f48-a3da-825e3703f0c4
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f6b5e" id="meta-theme-color">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="1ኛ ክፍል ጥናት">
+  <title>የ1ኛ ክፍል ሙሉ የጥናትና የፈተና ዌብ-አፕ</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon-192.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <div id="mobile-backdrop" class="mobile-backdrop" aria-hidden="true"></div>
+
+  <!-- Auth Screen (Login / Sign Up / Guest) -->
+  <div id="auth-screen" class="auth-screen" role="dialog" aria-modal="true" aria-labelledby="auth-brand-title">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="brand-badge" style="width:46px;height:46px;font-size:1.25rem;">1ኛ</span>
+        <div>
+          <h1 id="auth-brand-title">የ1ኛ ክፍል ሙሉ የጥናትና የፈተና መድረክ</h1>
+          <p>10 ትምህርቶች • 61 ምዕራፎች • 1,347 ጥያቄዎች • ያለ ኢንተርኔት የሚሠራ</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab-btn active" id="auth-tab-login" data-auth-mode="login">🔑 ግባ (Login)</button>
+        <button type="button" class="auth-tab-btn" id="auth-tab-signup" data-auth-mode="signup">✨ አዲስ መመዝገቢያ</button>
+      </div>
+
+      <div id="auth-error-box" class="auth-error" role="alert"></div>
+
+      <!-- Login Form -->
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="login-id-input">የተጠቃሚ ስም ወይም ኢሜይል</label>
+          <input type="text" id="login-id-input" class="form-input" placeholder="ምሳሌ፡ abebe ወይም parent@mail.com" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-pw-input">የይለፍ ቃል (Password)</label>
+          <input type="password" id="login-pw-input" class="form-input" placeholder="የይለፍ ቃልዎን ያስገቡ" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="tool-btn primary" style="width:100%;justify-content:center;min-height:46px;">🔑 ወደ መድረኩ ግባ</button>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="signup-form" style="display:none;">
+        <div class="form-group">
+          <label class="form-label" for="signup-name-input">ሙሉ ስም *</label>
+          <input type="text" id="signup-name-input" class="form-input" placeholder="ምሳሌ፡ አቶ አበበ ከበደ / ማሂር" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signup-id-input">የተጠቃሚ ስም ወይም ኢሜይል *</label>
+          <input type="text" id="signup-id-input" class="form-input" placeholder="ምሳሌ፡ abebe2026" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signup-pw-input">የይለፍ ቃል (ቢያንስ 4 ቁምፊ) *</label>
+          <input type="password" id="signup-pw-input" class="form-input" placeholder="ጠንካራ የይለፍ ቃል ይምረጡ" autocomplete="new-password" minlength="4" required>
+        </div>
+        <div class="form-group">
+          <span class="form-label">ሚናዎን ይምረጡ *</span>
+          <div class="role-picker">
+            <label class="role-option">
+              <input type="radio" name="signup-role" value="parent" checked>
+              <span>👨‍👩‍👧 ወላጅ / አስተዳዳሪ</span>
+            </label>
+            <label class="role-option">
+              <input type="radio" name="signup-role" value="student">
+              <span>🎓 ተማሪ</span>
+            </label>
+          </div>
+        </div>
+        <button type="submit" class="tool-btn primary" style="width:100%;justify-content:center;min-height:46px;">✨ ተመዝግበህ ግባ</button>
+      </form>
+
+      <div class="auth-divider">ወይም በፍጥነት ለመጀመር</div>
+
+      <button type="button" id="guest-continue-btn" class="tool-btn" style="width:100%;justify-content:center;min-height:44px;">
+        👤 እንደ እንግዳ ቀጥል (ያለ ምዝገባ)
+      </button>
+      <p style="font-size:0.78rem;color:var(--ink-muted);text-align:center;margin:10px 0 0;">
+        ሁሉም መረጃና የይለፍ ቃል (በSHA-256 ተቀይሮ) በራስዎ መሣሪያ ውስጥ ብቻ በደህንነት ይቀመጣል።
+      </p>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="የመጽሐፍት ማውጫ">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <button type="button" id="brand-home-btn" class="brand-btn">
+            <span class="brand-badge">1ኛ</span>
+            <span>
+              <span class="brand-title" style="display:block;">የ1ኛ ክፍል ጥናትና ፈተና</span>
+              <span class="brand-sub" style="display:block;">ያለ ኢንተርኔት የሚሠራ ሙሉ PWA</span>
+            </span>
+          </button>
+          <button type="button" id="sidebar-close-btn" class="sidebar-close-btn" aria-label="ዝጋ">✕</button>
+        </div>
+        <div id="sidebar-progress" class="sidebar-progress"></div>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="menu-toggle-btn" class="menu-toggle-btn" aria-label="ማውጫ ክፈት">☰</button>
+
+          <div class="search-wrap">
+            <input
+              type="search"
+              id="global-search-input"
+              class="search-input"
+              placeholder="በሁሉም መጽሐፍት ውስጥ ቃል ወይም ርዕስ ፈልግ..."
+              autocomplete="off"
+              aria-label="ቃል ፈልግ"
+            >
+            <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="ፍለጋ አጽዳ">✕</button>
+            <div id="search-results" class="search-results-panel" role="listbox"></div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" id="install-pwa-btn" class="tool-btn install-pwa-btn" style="display:none;" title="አፑን በስልክ ወይም በኮምፒውተር ጫን">
+            📲 <span class="tool-btn-label">አፑን ጫን</span>
+          </button>
+
+          <button type="button" id="theme-toggle-btn" class="tool-btn theme-toggle-btn" title="የቀን / የሌሊት ገጽታ ቀይር" aria-label="የቀን እና የሌሊት ገጽታ">
+            🌙
+          </button>
+
+          <button type="button" id="parent-toggle-btn" class="tool-btn">
+            👁️ <span class="tool-btn-label">መልሶችን አሳይ</span>
+          </button>
+
+          <div class="font-size-group" role="group" aria-label="የፊደል መጠን">
+            <button type="button" class="font-btn" data-font-opt="sm" title="አነስተኛ ፊደል">ሀ-</button>
+            <button type="button" class="font-btn active" data-font-opt="md" title="መካከለኛ ፊደል">ሀ</button>
+            <button type="button" class="font-btn" data-font-opt="lg" title="ትልቅ ፊደል">ሀ+</button>
+          </div>
+
+          <button type="button" id="open-print-modal-btn" class="tool-btn primary">
+            🖨️ <span class="tool-btn-label">አትም / PDF</span>
+          </button>
+
+          <div id="user-chip-wrap" class="user-chip-wrap" style="display:none;">
+            <div class="user-chip-info">
+              <span id="user-chip-name" class="user-chip-name"></span>
+              <span id="user-chip-role" class="user-chip-role"></span>
+            </div>
+            <button type="button" id="open-settings-btn" class="user-chip-icon-btn" title="ቅንብሮች፣ የውጤት ታሪክ እና መጠባበቂያ (Backup)">⚙️</button>
+            <button type="button" id="logout-btn" class="user-chip-icon-btn danger" title="ውጣ (Logout)">🚪</button>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content"></main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation (Touch-Friendly PWA Bar) -->
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="የስልክ ፈጣን ሜኑ">
+    <button type="button" class="mobile-nav-item active" data-mnav="home">
+      <span class="mnav-ico">🏠</span><span>መነሻ</span>
+    </button>
+    <button type="button" class="mobile-nav-item" data-mnav="books">
+      <span class="mnav-ico">📚</span><span>መጽሐፍት</span>
+    </button>
+    <button type="button" class="mobile-nav-item" data-mnav="media">
+      <span class="mnav-ico">📂</span><span>ፋይሎቼ</span>
+    </button>
+    <button type="button" class="mobile-nav-item" id="mnav-theme-btn" data-mnav="theme">
+      <span class="mnav-ico">🌙</span><span>ገጽታ</span>
+    </button>
+    <button type="button" class="mobile-nav-item" data-mnav="settings">
+      <span class="mnav-ico">⚙️</span><span>ቅንብር</span>
+    </button>
+  </nav>
+
+  <!-- Print Options Modal -->
+  <div id="print-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="print-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="print-modal-title">🖨️ እንደ መጽሐፍ አትም / ወደ PDF አውርድ</h2>
+        <button type="button" id="close-print-modal-btn" class="tool-btn" aria-label="ዝጋ">✕</button>
+      </div>
+      <p style="margin-bottom:8px;color:var(--ink-secondary);font-size:0.92rem;">
+        የሚታተመውን መጠን ይምረጡ (ምንም እንኳን የሌሊት ገጽታ ላይ ቢሆኑ ህትመቱ ሁልጊዜ ንጹህ ነጭ ገጽ ላይ በጥቁር ጽሑፍ ይወጣል)፦
+      </p>
+
+      <label class="modal-checkbox-row">
+        <input type="checkbox" id="print-include-answers" checked>
+        <span>የክለሳና የፈተና መልሶችን + ማብራሪያዎችን በህትመቱ ውስጥ አካትት (ባዶ ፈተና ለማተም ምልክቱን ያንሱ)</span>
+      </label>
+
+      <div class="modal-option-list">
+        <button type="button" id="print-chapter-btn" class="modal-option-btn">
+          <strong style="display:block;">📄 ይህን ምዕራፍ ብቻ አትም (ክፍል 1 + 2 + 3)</strong>
+          <small style="color:var(--ink-muted);">በአሁኑ ጊዜ የተከፈተውን ምዕራፍ አትም</small>
+        </button>
+
+        <button type="button" id="print-book-btn" class="modal-option-btn">
+          <strong style="display:block;">📚 ሙሉ መጽሐፉን አትም</strong>
+          <small style="color:var(--ink-muted);">ከመጽሐፍ ሽፋን፣ ማውጫ እና ከሁሉም ምዕራፎች ጋር</small>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings, Exam History & Backup/Restore Modal -->
+  <div id="settings-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-dialog wide">
+      <div class="modal-header">
+        <h2 id="settings-modal-title">⚙️ የተጠቃሚ ቅንብሮች፣ የውጤት ታሪክ እና መጠባበቂያ</h2>
+        <button type="button" id="close-settings-modal-btn" class="tool-btn" aria-label="ዝጋ">✕</button>
+      </div>
+
+      <div id="settings-user-card" class="study-card" style="padding:14px 16px;margin-bottom:14px;"></div>
+
+      <div class="study-card" style="padding:14px 16px;margin-bottom:14px;">
+        <h3 style="margin-bottom:8px;">💾 መጠባበቂያ (Backup &amp; Restore)</h3>
+        <p style="font-size:0.86rem;color:var(--ink-secondary);margin-bottom:10px;">
+          የጥናት እድገትዎን፣ የፈተና ውጤቶችዎን፣ እንዲሁም የተጫኑ ፒዲኤፎችን፣ ፎቶዎችን እና የፈጠሯቸውን ፈተናዎች ወደ አንድ JSON ፋይል አውርደው ወደ ሌላ ስልክ ወይም ኮምፒውተር ማዛወር ይችላሉ።
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" id="backup-export-btn" class="tool-btn primary">⬇️ መጠባበቂያ አውርድ (Backup)</button>
+          <label class="tool-btn" style="cursor:pointer;">
+            ⬆️ መጠባበቂያ መልስ (Restore)
+            <input type="file" id="backup-import-input" accept="application/json,.json" style="display:none;">
+          </label>
+        </div>
+      </div>
+
+      <div class="study-card" style="padding:14px 16px;margin-bottom:14px;">
+        <h3 style="margin-bottom:8px;">📊 የቅርብ ጊዜ የፈተና ውጤት ታሪክ</h3>
+        <div id="settings-score-history" class="history-list"></div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
+        <button type="button" id="settings-pwa-install-btn" class="tool-btn install-pwa-btn">📲 አፑን እንደ መተግበሪያ ጫን (PWA)</button>
+        <button type="button" id="settings-logout-btn" class="tool-btn" style="color:var(--error);">🚪 ውጣ / መለያ ቀይር</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Built-in PDF Viewer Modal -->
+  <div id="pdf-viewer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pdf-viewer-title">
+    <div class="modal-dialog pdf-viewer-dialog">
+      <div class="modal-header">
+        <h2 id="pdf-viewer-title" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📕 ፒዲኤፍ ማንበቢያ</h2>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <a id="pdf-viewer-newtab" class="tool-btn" href="#" target="_blank" rel="noopener" style="text-decoration:none;">↗️ በአዲስ ገጽ</a>
+          <a id="pdf-viewer-download" class="tool-btn primary" href="#" download="file.pdf" style="text-decoration:none;">⬇️ አውርድ</a>
+          <button type="button" id="close-pdf-viewer-btn" class="tool-btn" aria-label="ዝጋ">✕</button>
+        </div>
+      </div>
+      <iframe id="pdf-viewer-frame" class="pdf-viewer-frame" title="የፒዲኤፍ ማንበቢያ"></iframe>
+    </div>
+  </div>
+
+  <!-- Image Zoom Lightbox -->
+  <div id="image-lightbox" class="lightbox-overlay" role="dialog" aria-modal="true" aria-label="የፎቶ ማጉያ">
+    <div class="lightbox-bar">
+      <strong id="lightbox-title" style="font-size:0.95rem;"></strong>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        <button type="button" id="lightbox-prev" class="tool-btn">◀</button>
+        <button type="button" id="lightbox-next" class="tool-btn">▶</button>
+        <button type="button" id="lightbox-zoom-out" class="tool-btn">➖</button>
+        <span id="lightbox-zoom-label" style="min-width:48px;text-align:center;font-weight:700;">100%</span>
+        <button type="button" id="lightbox-zoom-in" class="tool-btn">➕</button>
+        <button type="button" id="lightbox-zoom-reset" class="tool-btn">100%</button>
+        <a id="lightbox-download" class="tool-btn primary" href="#" download="photo.png" style="text-decoration:none;">⬇️</a>
+        <button type="button" id="lightbox-close-btn" class="tool-btn">✕ ዝጋ</button>
+      </div>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="የተጫነ ፎቶ">
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- Print-Only Container -->
+  <div id="print-stage" class="print-stage" aria-hidden="true"></div>
+
+  <!-- Registry & Modular Book Data (All 10 Subjects / 61 Chapters — Untouched & 100% Offline) -->
+  <script src="data/registry.js"></script>
+  <script src="data/moral.js"></script>
+  <script src="data/pva.js"></script>
+  <script src="data/hpe.js"></script>
+  <script src="data/es.js"></script>
+  <script src="data/maths.js"></script>
+  <script src="data/amharic.js"></script>
+  <script src="data/english.js"></script>
+  <script src="data/spoken-english.js"></script>
+  <script src="data/ict.js"></script>
+  <script src="data/arabic.js"></script>
+
+  <!-- Storage, Auth, Quiz Engine, Media Center & Main Controller -->
+  <script src="js/storage-db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/quiz-engine.js"></script>
+  <script src="js/media-center.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="745801fe-b81a-4f48-a3da-825e3703f0c4" data-app-host="app.netlify.com" data-account-tier="free"></script>

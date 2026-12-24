@@ -1,0 +1,150 @@
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 16mm 14mm 18mm 14mm;
+  }
+
+  html,
+  html[data-theme="dark"],
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11.5pt !important;
+    line-height: 1.6 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .app-shell,
+  .mobile-backdrop,
+  .mobile-bottom-nav,
+  .auth-screen,
+  .lightbox-overlay,
+  .modal-overlay {
+    display: none !important;
+  }
+
+  .print-stage {
+    display: block !important;
+    width: 100%;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .print-stage * {
+    color: #111111 !important;
+    border-color: #666666;
+  }
+
+  .print-cover {
+    border: 2px solid #222222;
+    padding: 36px 28px;
+    text-align: center;
+    margin-bottom: 24px;
+    page-break-after: always;
+  }
+
+  .print-cover h1 {
+    font-size: 22pt;
+    margin-bottom: 10px;
+  }
+
+  .print-cover .print-subtitle {
+    font-size: 13pt;
+    color: #333333;
+    margin-bottom: 22px;
+  }
+
+  .print-toc {
+    page-break-after: always;
+    margin-bottom: 20px;
+  }
+
+  .print-toc h2 {
+    border-bottom: 2px solid #222222;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+  }
+
+  .print-chapter {
+    page-break-before: always;
+  }
+
+  .print-chapter:first-child {
+    page-break-before: auto;
+  }
+
+  .print-chapter-banner {
+    border-bottom: 2px solid #111111;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+  }
+
+  .print-chapter-banner h1 {
+    font-size: 16pt;
+    margin-bottom: 2px;
+  }
+
+  .print-part-heading {
+    background: #f2f2f2;
+    border-inline-start: 4px solid #222222;
+    padding: 6px 10px;
+    font-size: 12.5pt;
+    font-weight: 700;
+    margin: 16px 0 10px;
+    break-after: avoid;
+  }
+
+  .print-box {
+    border: 1px solid #999999;
+    border-radius: 4px;
+    padding: 9px 12px;
+    margin-bottom: 10px;
+    break-inside: avoid;
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px;
+    break-inside: avoid;
+  }
+
+  .print-table th,
+  .print-table td {
+    border: 1px solid #666666;
+    padding: 6px 8px;
+    text-align: start;
+  }
+
+  .print-table th {
+    background: #efefef;
+  }
+
+  .print-question {
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px dotted #cccccc;
+    break-inside: avoid;
+  }
+
+  .print-answer-line {
+    border-bottom: 1px solid #555555;
+    display: inline-block;
+    min-width: 160px;
+    height: 18px;
+  }
+
+  .print-answer-key {
+    margin-top: 16px;
+    border-top: 2px solid #222222;
+    padding-top: 10px;
+    break-inside: avoid-page;
+  }
+
+  .print-answer-item {
+    margin-bottom: 6px;
+    font-size: 10.5pt;
+    break-inside: avoid;
+  }
+}
