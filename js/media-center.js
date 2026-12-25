@@ -962,7 +962,6 @@
         '<section class="media-hero">' +
           '<h1>📂 የእኔ ፋይሎች እና ፈተና መጨመሪያ ማዕከል</h1>' +
           '<p>ፒዲኤፍ መጽሐፍትንና ወርክሽቶችን፣ የፈተና ወረቀት ፎቶዎችን እና በራስዎ የሚፈጥሯቸውን ፈተናዎችና ኖቶች በአስተማማኝ IndexedDB ማከማቻ ውስጥ ያለ ኢንተርኔት ያስቀምጡ።</p>' +
-          '<p style="margin-top:10px;"><a class="tool-btn primary" href="https://share.gemini.google/vH1niS7oHUyw" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">✨ የGemini ጥናት ማገናኛ ክፈት</a></p>' +
         '</section>'
       );
 
