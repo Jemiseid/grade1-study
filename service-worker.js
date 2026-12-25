@@ -1,7 +1,7 @@
 /* Service Worker for Grade 3 Complete Study & Exam PWA (100% Offline Support + Auto Update) */
 'use strict';
 
-var CACHE_NAME = 'grade3-study-pwa-g1host-v3';
+var CACHE_NAME = 'grade3-study-pwa-g1host-v4';
 
 var CORE_ASSETS = [
   './',
