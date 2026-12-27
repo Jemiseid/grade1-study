@@ -278,20 +278,6 @@
               answer: true,
               explanation: 'በገጽ 16 ሰዋስው ሕግ መሠረት may/may not ከሁሉም ነጠላና ብዙ ቁጥር ባለቤቶች ጋር ይሠራል።'
             },
-            {
-              id: 'eng-u1-tf6',
-              statement: '6. A protractor is used for measuring angles.',
-              amTranslation: 'ፕሮትራክተር (protractor) ማዕዘኖችን ለመለካት ያገለግላል።',
-              answer: true,
-              explanation: 'Protractor ማዕዘን መለኪያ መሣሪያ ነው (ገጽ 14)። (ለልጅ፡ ፕሮትራክተር = ማዕዘን መለኪያ ነው።)'
-            },
-            {
-              id: 'eng-u1-tf7',
-              statement: '7. We use a question mark (?) at the end of statements and a full stop (.) at the end of questions.',
-              amTranslation: 'በዓረፍተ ነገሮች መጨረሻ የጥያቄ ምልክት (?)፣ በጥያቄዎች መጨረሻ ደግሞ ነጥብ (.) እንጠቀማለን።',
-              answer: false,
-              explanation: 'ሐሰት (False) ነው! በዓረፍተ ነገሮች መጨረሻ ነጥብ (.)፣ በጥያቄዎች መጨረሻ ደግሞ የጥያቄ ምልክት (?) እንጠቀማለን። (ለልጅ፡ ጥያቄ ምልክት ለጥያቄ፣ ነጥብ ለዓረፍተ ነገር።)'
-            }
           ],
           matching: {
             instruction: 'Match each school facility or tool in Column "A" with its correct use in Column "B".',
@@ -302,8 +288,6 @@
               { id: 'eng-u1-m3', text: '8. Funnel', correctMatch: 'A' },
               { id: 'eng-u1-m4', text: '9. Flask', correctMatch: 'D' },
               { id: 'eng-u1-m5', text: '10. Protractor', correctMatch: 'B' },
-              { id: 'eng-u1-m6', text: '11. Café', correctMatch: 'F' },
-              { id: 'eng-u1-m7', text: '12. Main Gate', correctMatch: 'G' }
             ],
             columnB: [
               { letter: 'A', text: 'used to pour oil or liquid into a small container' },
@@ -311,8 +295,6 @@
               { letter: 'C', text: 'a place at school that has books for reading' },
               { letter: 'D', text: 'used to put and store chemicals for a long time' },
               { letter: 'E', text: 'used for holding meetings' },
-              { letter: 'F', text: 'used for drinking tea or milk' },
-              { letter: 'G', text: 'used for entering and leaving the school' }
             ],
             explanation: 'Library = መጽሐፍት ማንበቢያ (C)፣ Hall = መሰብሰቢያ (E)፣ Funnel = ዘይት/ፈሳሽ ማንቆርቆሪያ (A)፣ Flask = ኬሚካል ማስቀመጫ (D)፣ Protractor = ማዕዘን መለኪያ (B)፣ Café = ሻይ/ወተት መጠጫ (F)፣ Main Gate = መግቢያ/መውጫ (G)።'
           },
@@ -434,58 +416,6 @@
               answer: 'A',
               explanation: 'Funnel (ማንቆርቆሪያ) ዘይት/ፈሳሽ ወደ ትንሽ ዕቃ ለማፍሰስ ያገለግላል (ገጽ 14)። (ለልጅ፡ ፈነል = ዘይት ማፍሰሻ መሣሪያ።)'
             },
-            {
-              id: 'eng-u1-mc10',
-              question: '20. A student asks: "___ I borrow your eraser?" Teacher: "Yes, you may." Which word fits?',
-              amTranslation: 'ተማሪ፡ «___ እርሳስህን ላበድር?» መምህር፡ «አዎ፣ ትችላለህ።» የሚስማማው ቃል የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'May' },
-                { letter: 'B', text: 'Is' },
-                { letter: 'C', text: 'Are' },
-                { letter: 'D', text: 'Does' }
-              ],
-              answer: 'A',
-              explanation: 'መልሱ «Yes, you may» ስለሆነ የፈቃድ ጥያቄው በ«May» መጀመር አለበት (May I...?)። (ለልጅ፡ ፈቃድ ስንጠይቅ May እንጠቀማለን።)'
-            },
-            {
-              id: 'eng-u1-mc11',
-              question: '21. Which sentence has correct capitalization?',
-              amTranslation: 'ትላልቅ ፊደላትን (Capitalization) በትክክል የተጠቀመው ዓረፍተ ነገር የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'my friend lives in addis ababa.' },
-                { letter: 'B', text: 'My friend lives in Addis Ababa.' },
-                { letter: 'C', text: 'My Friend Lives In Addis Ababa.' },
-                { letter: 'D', text: 'None' }
-              ],
-              answer: 'B',
-              explanation: 'ዓረፍተ ነገር መጀመሪያ (My) እና የተጸውዖ ስም (Addis Ababa) በትልቁ መጻፍ አለባቸው። (ለልጅ፡ የሰው/ቦታ ስም በትልቁ ፊደል ይጻፋል።)'
-            },
-            {
-              id: 'eng-u1-mc12',
-              question: '22. Which tool is used to stick pictures on the wall?',
-              amTranslation: 'ስዕሎችን ግድግዳ ላይ ለመለጠፍ የሚያገለግለው መሣሪያ የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'Funnel' },
-                { letter: 'B', text: 'Scotch tape' },
-                { letter: 'C', text: 'Protractor' },
-                { letter: 'D', text: 'Clip' }
-              ],
-              answer: 'B',
-              explanation: 'Scotch tape (ስኮች ቴፕ) ስዕሎችን ግድግዳ ላይ ለመለጠፍ ያገለግላል (ገጽ 14)። (ለልጅ፡ ቴፕ = ማጣበቂያ ነው።)'
-            },
-            {
-              id: 'eng-u1-mc13',
-              question: '23. Which tool is used to draw circles?',
-              amTranslation: 'ክብ (circle) ለመሳል የሚያገለግለው መሣሪያ የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'Protractor' },
-                { letter: 'B', text: 'Compass' },
-                { letter: 'C', text: 'Funnel' },
-                { letter: 'D', text: 'Clip' }
-              ],
-              answer: 'B',
-              explanation: 'Compass (ኮምፓስ) ክብ ለመሳል ያገለግላል (ገጽ 14)። (ለልጅ፡ compass = ክብ መሳያ።)'
-            }
           ],
           shortAnswer: [
             {
@@ -515,33 +445,6 @@
               modelAnswer: 'We drink milk at a café.',
               explanation: 'ባለቤት (We) + ግስ (drink) + ተሳቢ (milk) + ቦታ (at a café) → We drink milk at a café.'
             },
-            {
-              id: 'eng-u1-sa4',
-              prompt: '22. Ask polite permission to use Hanna\'s pencil using "Could".',
-              amTranslation: 'የሃናን እርሳስ ለመጠቀም «Could»ን ተጠቅመው በትሕትና ፈቃድ ይጠይቁ።',
-              type: 'shortAnswer',
-              acceptableAnswers: ['Could I use Hanna'],
-              modelAnswer: 'Could I use Hanna\'s pencil, please?',
-              explanation: 'ፈቃድ በትሕትና ለመጠየቅ «Could I + verb ...?» ስለምንጠቀም «Could I use Hanna\'s pencil, please?» ትክክል ነው።'
-            },
-            {
-              id: 'eng-u1-sa5',
-              prompt: '23. Fill in the blank: A funnel is used to pour ________ into a small container.',
-              amTranslation: 'የጎደለውን ቃል በመሙላት ፈነል ለምን እንደሚያገለግል ጻፉ።',
-              type: 'fillBlank',
-              acceptableAnswers: ['oil', 'liquid'],
-              modelAnswer: 'oil / liquid',
-              explanation: 'Funnel (ማንቆርቆሪያ) ዘይት ወይም ፈሳሽ ወደ ትንሽ ዕቃ ለማፍሰስ ያገለግላል። (ለልጅ፡ ፈነል = ዘይት/ፈሳሽ ማፍሰሻ።)'
-            },
-            {
-              id: 'eng-u1-sa6',
-              prompt: '24. Write a sentence asking permission to open the window using "May".',
-              amTranslation: 'መስኮቱን ለመክፈት «May»ን ተጠቅመው ፈቃድ ይጠይቁ (ዓረፍተ ነገር ጻፉ)።',
-              type: 'shortAnswer',
-              acceptableAnswers: ['May I open the window', 'May I open the window?'],
-              modelAnswer: 'May I open the window, please?',
-              explanation: 'ፈቃድ ለመጠየቅ «May I + verb ...?» ስለምንጠቀም «May I open the window, please?» ትክክል ነው። (ለልጅ፡ May I...? = ፈቃድ መጠየቅ።)'
-            }
           ]
         }
       },
@@ -736,20 +639,6 @@
               answer: true,
               explanation: 'በገጽ 27 መዝሙር ላይ «Excepting February alone, which has 28 days every year and 29 each leap year» ስለሚል True ነው።'
             },
-            {
-              id: 'eng-u2-tf6',
-              statement: '6. Pagumen has 6 days every year and 5 days every four years.',
-              amTranslation: 'ጳጉሜ በየዓመቱ 6 ቀን፣ በየአራት ዓመቱ 5 ቀን አለው።',
-              answer: false,
-              explanation: 'ሐሰት (False) ነው! ጳጉሜ በየዓመቱ 5 ቀን፣ በየአራት ዓመቱ (Leap Year) 6 ቀን አለው። (ለልጅ፡ ጳጉሜ አብዛኛውን ጊዜ 5 ቀን ነው።)'
-            },
-            {
-              id: 'eng-u2-tf7',
-              statement: '7. "Before" means an action happens earlier than another action.',
-              amTranslation: '«Before» ማለት አንድ ድርጊት ከሌላው በፊት ይፈጸማል ማለት ነው።',
-              answer: true,
-              explanation: 'በገጽ 32 መሠረት before (በፊት) ድርጊት በፊት እንደሚፈጸም ያሳያል (ለልጅ፡ before = በፊት)።'
-            }
           ],
           matching: {
             instruction: 'Match each vocabulary word in Column "A" with its meaning in Column "B".',
@@ -760,8 +649,6 @@
               { id: 'eng-u2-m3', text: '8. flood', correctMatch: 'B' },
               { id: 'eng-u2-m4', text: '9. dry', correctMatch: 'D' },
               { id: 'eng-u2-m5', text: '10. harvesting', correctMatch: 'A' },
-              { id: 'eng-u2-m6', text: '11. Pagumen', correctMatch: 'F' },
-              { id: 'eng-u2-m7', text: '12. Leap Year', correctMatch: 'G' }
             ],
             columnB: [
               { letter: 'A', text: 'gathering crops' },
@@ -769,8 +656,6 @@
               { letter: 'C', text: 'difficult to lift' },
               { letter: 'D', text: 'without water or rain' },
               { letter: 'E', text: 'little rain' },
-              { letter: 'F', text: 'the 13th month of the Ethiopian year' },
-              { letter: 'G', text: 'a year with 6 days in Pagumen' }
             ],
             explanation: 'በገጽ 30 (Section Four Activity 2) መሠረት shower rain=E, heavy=C, flood=B, dry=D, harvesting=A, Pagumen=F, Leap Year=G።'
           },
@@ -892,58 +777,6 @@
               answer: 'A',
               explanation: 'የኢትዮጵያ ወራት በቅደም ተከተል ሴፕቴምበር (September) ከዚያ ኦክቶበር (October) ይመጣል (ገጽ 25)። (ለልጅ፡ ወራት በቅደም ተከተል ይመጣሉ።)'
             },
-            {
-              id: 'eng-u2-mc10',
-              question: '20. Complete the sentence: We eat breakfast, ________ we go to school.',
-              amTranslation: 'ዓረፍተ ነገሩን ሙሉ፡ ቁርስ እንበላለን፣ ________ ወደ ት/ቤት እንሄዳለን።',
-              options: [
-                { letter: 'A', text: 'before' },
-                { letter: 'B', text: 'then' },
-                { letter: 'C', text: 'after' },
-                { letter: 'D', text: 'All' }
-              ],
-              answer: 'B',
-              explanation: '«then» (ከዚያም) ድርጊት በቅደም ተከተል እንደሚፈጸም ያሳያል (ገጽ 32)። (ለልጅ፡ then = ከዚያም።)'
-            },
-            {
-              id: 'eng-u2-mc11',
-              question: '21. Which of these is a dry month in Ethiopia?',
-              amTranslation: 'ከሚከተሉት ውስጥ በኢትዮጵያ ደረቅ ወር የሆነው የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'October' },
-                { letter: 'B', text: 'June' },
-                { letter: 'C', text: 'July' },
-                { letter: 'D', text: 'August' }
-              ],
-              answer: 'A',
-              explanation: 'በገጽ 25 መሠረት ኦክቶበር፣ ኖቬምበር፣ ዲሴምበር እና ጃንዋሪ ደረቅ ወራት ናቸው። (ለልጅ፡ ደረቅ = ዝናብ የሌለበት።)'
-            },
-            {
-              id: 'eng-u2-mc12',
-              question: '22. How many months does the Ethiopian calendar have?',
-              amTranslation: 'የኢትዮጵያ ቀን መቁጠሪያ ስንት ወራት አሉት?',
-              options: [
-                { letter: 'A', text: '12' },
-                { letter: 'B', text: '13' },
-                { letter: 'C', text: '10' },
-                { letter: 'D', text: '14' }
-              ],
-              answer: 'B',
-              explanation: 'የኢትዮጵያ ቀን መቁጠሪያ 13 ወራት አሉት (12 ወራት እያንዳንዳቸው 30 ቀን + ጳጉሜ)። (ለልጅ፡ 12 + 1 = 13 ወራት።)'
-            },
-            {
-              id: 'eng-u2-mc13',
-              question: '23. Which month starts the Ethiopian New Year?',
-              amTranslation: 'የኢትዮጵያን አዲስ ዓመት የሚጀምረው ወር የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'January' },
-                { letter: 'B', text: 'September' },
-                { letter: 'C', text: 'June' },
-                { letter: 'D', text: 'December' }
-              ],
-              answer: 'B',
-              explanation: 'የኢትዮጵያ አዲስ ዓመት በመስከረም (September) ይጀምራል (ገጽ 21)። (ለልጅ፡ መስከረም = September።)'
-            }
           ],
           shortAnswer: [
             {
@@ -973,33 +806,6 @@
               modelAnswer: 'harvesting',
               explanation: '«Harvesting» ማለት ሰብል መሰብሰብ/ማጨድ ማለት ነው።'
             },
-            {
-              id: 'eng-u2-sa4',
-              prompt: '22. Name the three months that get shower rains in Ethiopia (when wheat and barley are grown).',
-              amTranslation: 'በኢትዮጵያ አነስተኛ ዝናብ (shower rains) የሚገኝባቸውን 3 ወራት በእንግሊዝኛ ጻፉ።',
-              type: 'shortAnswer',
-              acceptableAnswers: ['February', 'March', 'April'],
-              modelAnswer: 'February, March, and April',
-              explanation: 'በገጽ 25 ምንባብ መሠረት የካቲት (February)፣ መጋቢት (March) እና ሚያዝያ (April) አነስተኛ ዝናብ የሚገኝባቸው ወራት ናቸው።'
-            },
-            {
-              id: 'eng-u2-sa5',
-              prompt: '23. Write the Ethiopian month that comes before May.',
-              amTranslation: 'ከሜይ (May) በፊት የሚመጣውን የኢትዮጵያ ወር በእንግሊዝኛ ጻፉ (short answer)።',
-              type: 'shortAnswer',
-              acceptableAnswers: ['April'],
-              modelAnswer: 'April',
-              explanation: 'የኢትዮጵያ ወራት በቅደም ተከተል ኤፕሪል (April) ከዚያ ሜይ (May) ይመጣል (ገጽ 25)። (ለልጅ፡ በቅደም ተከተል ይመጣሉ።)'
-            },
-            {
-              id: 'eng-u2-sa6',
-              prompt: '24. Fill in the blank: January comes ________ December.',
-              amTranslation: 'የጎደለውን ቃል በመሙላት ጻፉ፡ ጃንዋሪ ከዲሴምበር ________ ይመጣል።',
-              type: 'fillBlank',
-              acceptableAnswers: ['after'],
-              modelAnswer: 'after',
-              explanation: '«After» (በኋላ) ድርጊት ከሌላው በኋላ እንደሚፈጸም ያሳያል (ገጽ 32)። (ለልጅ፡ after = በኋላ።)'
-            }
           ]
         }
       },
@@ -1216,20 +1022,6 @@
               answer: true,
               explanation: 'በገጽ 36 እና 38 መሠረት flashing yellow ማለት ፍጥነት ቀንሰህ ለመቆም ተዘጋጅ ማለት ነው።'
             },
-            {
-              id: 'eng-u3-tf6',
-              statement: '6. A red traffic light tells drivers to stop.',
-              amTranslation: 'ቀይ የትራፊክ መብራት አሽከርካሪዎች እንዲቆሙ ይነግራቸዋል።',
-              answer: true,
-              explanation: 'በገጽ 36 መሠረት Red light = Stop (ቆም) ነው። (ለልጅ፡ ቀይ = ቆም።)'
-            },
-            {
-              id: 'eng-u3-tf7',
-              statement: '7. A green traffic light tells drivers they can go.',
-              amTranslation: 'አረንጓዴ የትራፊክ መብራት አሽከርካሪዎች እንዲሄዱ ይነግራቸዋል።',
-              answer: true,
-              explanation: 'በገጽ 36 መሠረት Green light = Go (ሂድ) ነው። (ለልጅ፡ አረንጓዴ = ሂድ።)'
-            }
           ],
           matching: {
             instruction: 'Match each traffic light colour or road word in Column "A" with its correct description in Column "B".',
@@ -1240,8 +1032,6 @@
               { id: 'eng-u3-m3', text: '8. Green', correctMatch: 'A' },
               { id: 'eng-u3-m4', text: '9. Motorist', correctMatch: 'E' },
               { id: 'eng-u3-m5', text: '10. Intersection', correctMatch: 'D' },
-              { id: 'eng-u3-m6', text: '11. Pedestrian', correctMatch: 'F' },
-              { id: 'eng-u3-m7', text: '12. Traffic Police', correctMatch: 'G' }
             ],
             columnB: [
               { letter: 'A', text: 'go and pass for the car' },
@@ -1249,8 +1039,6 @@
               { letter: 'C', text: 'ready to stop for the car' },
               { letter: 'D', text: 'place of crossing or convergence of roads' },
               { letter: 'E', text: 'a person who drives a car' },
-              { letter: 'F', text: 'a person who walks on foot' },
-              { letter: 'G', text: 'a police officer who controls traffic' }
             ],
             explanation: 'Red = ሙሉ በሙሉ ቁም (B)፣ Yellow = ለመቆም ተዘጋጅ (C)፣ Green = ሂድ/እለፍ (A)፣ Motorist = አሽከርካሪ (E)፣ Intersection = መገናኛ መንገድ (D)፣ Pedestrian = እግረኛ (F)፣ Traffic Police = የትራፊክ ፖሊስ (G)።'
           },
@@ -1372,71 +1160,6 @@
               answer: 'C',
               explanation: '«love» አጠቃላይ ሐሳብና የማይቆጠር ስም (uncountable/general idea) ስለሆነ ምንም አርቲክል አይወስድም (C)።'
             },
-            {
-              id: 'eng-u3-mc10',
-              question: '20. What should a driver do at a flashing red light?',
-              amTranslation: 'አሽከርካሪ በብልጭ ድርግም ቀይ መብራት ላይ ምን ማድረግ አለበት?',
-              options: [
-                { letter: 'A', text: 'Stop, then go when safe' },
-                { letter: 'B', text: 'Speed up' },
-                { letter: 'C', text: 'Ignore the light' },
-                { letter: 'D', text: 'Turn off the engine' }
-              ],
-              answer: 'A',
-              explanation: 'Flashing red ማለት ቆም ከዚያ ደህንነቱ ሲረጋገጥ ሂድ ማለት ነው (ገጽ 36)። (ለልጅ፡ ብልጭ ቀይ = ቆም ከዚያ ሂድ።)'
-            },
-            {
-              id: 'eng-u3-mc11',
-              question: '21. Which of these is an uncountable noun?',
-              amTranslation: 'ከሚከተሉት ውስጥ የማይቆጠር ስም (uncountable noun) የሆነው የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'water' },
-                { letter: 'B', text: 'cars' },
-                { letter: 'C', text: 'books' },
-                { letter: 'D', text: 'apples' }
-              ],
-              answer: 'A',
-              explanation: 'Water (ውኃ) የማይቆጠር ስም ነው (uncountable) (ገጽ 46)። (ለልጅ፡ ውኃ አንድ ሁለት አንልም።)'
-            },
-            {
-              id: 'eng-u3-mc12',
-              question: '22. At an intersection, who should move first when the traffic light is green for them?',
-              amTranslation: 'በመስቀለኛ መንገድ የትራፊክ መብራቱ ለእነርሱ አረንጓዴ ሲሆን መጀመሪያ የሚሄደው ማን ነው?',
-              options: [
-                { letter: 'A', text: 'The driver / pedestrian with green light' },
-                { letter: 'B', text: 'The one who honks loudest' },
-                { letter: 'C', text: 'The one who is in a hurry' },
-                { letter: 'D', text: 'No one' }
-              ],
-              answer: 'A',
-              explanation: 'የትራፊክ መብራቱ ለእነርሱ አረንጓዴ ሲሆን ደህንነቱ በተረጋገጠ ጊዜ ይሄዳሉ (ገጽ 36)። (ለልጅ፡ አረንጓዴ ሲሆን ሂድ።)'
-            },
-            {
-              id: 'eng-u3-mc13',
-              question: '23. Who is a person that rides a bicycle?',
-              amTranslation: 'ብስክሌት የሚነዳ ሰው ማን ተብሎ ይጠራል?',
-              options: [
-                { letter: 'A', text: 'Motorist' },
-                { letter: 'B', text: 'Cyclist' },
-                { letter: 'C', text: 'Mechanic' },
-                { letter: 'D', text: 'Pedestrian' }
-              ],
-              answer: 'B',
-              explanation: 'Cyclist (ብስክሌተኛ) ብስክሌት የሚነዳ ሰው ነው (ገጽ 34)። (ለልጅ፡ cyclist = ብስክሌተኛ።)'
-            },
-            {
-              id: 'eng-u3-mc14',
-              question: '24. Which word is a synonym for "modern"?',
-              amTranslation: '«modern» (ዘመናዊ) ተመሳሳይ ቃል የሆነው የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'complex' },
-                { letter: 'B', text: 'smart' },
-                { letter: 'C', text: 'traffic' },
-                { letter: 'D', text: 'heavy' }
-              ],
-              answer: 'B',
-              explanation: 'smart (ዘመናዊ) ከmodern ጋር ተመሳሳይ ፍቺ ያለው ቃል ነው (ገጽ 45)። (ለልጅ፡ smart = ዘመናዊ።)'
-            }
           ],
           shortAnswer: [
             {
@@ -1466,33 +1189,6 @@
               modelAnswer: 'a whistle (ፊሽካ)',
               explanation: 'በገጽ 42 ምንባብ ላይ «The policemen were using whistle to control traffic» ተብሏል።'
             },
-            {
-              id: 'eng-u3-sa4',
-              prompt: '23. Fill in the correct negative form: Hagos ________ a jacket. (do not have / does not have)',
-              amTranslation: 'ትክክለኛውን አሉታዊ ቅርጽ ሙሉ፦ ሃጎስ ጃኬት ________ (የለውም)።',
-              type: 'fillBlank',
-              acceptableAnswers: ['does not have'],
-              modelAnswer: 'does not have',
-              explanation: '«Hagos» ነጠላ ስም (singular subject) ስለሆነ «does not have» ይወስዳል (ገጽ 46)።'
-            },
-            {
-              id: 'eng-u3-sa5',
-              prompt: '24. Fill in the blank: The traffic light turned ________ and the cars stopped.',
-              amTranslation: 'የጎደለውን ቃል በመሙላት ጻፉ፡ የትራፊክ መብራቱ ________ ሆነና መኪናዎቹ ቆሙ።',
-              type: 'fillBlank',
-              acceptableAnswers: ['red'],
-              modelAnswer: 'red',
-              explanation: 'ቀይ መብራት (red light) ሲሆን መኪናዎች ይቆማሉ (ገጽ 36)። (ለልጅ፡ ቀይ = ቆም።)'
-            },
-            {
-              id: 'eng-u3-sa6',
-              prompt: '25. Write one safety rule for pedestrians (people who walk).',
-              amTranslation: 'በእግር ለሚጓዙ ሰዎች (pedestrians) አንድ የደህንነት ሕግ በእንግሊዝኛ ጻፉ።',
-              type: 'shortAnswer',
-              acceptableAnswers: ['use zebra crossing', 'look left and right', 'obey traffic lights'],
-              modelAnswer: 'Use the zebra crossing and look both ways.',
-              explanation: 'በገጽ 42 መሠረት pedestrians የትራፊክ ሕግን መከተልና ደህንነታቸውን መጠበቅ አለባቸው። (ለልጅ፡ የእግረኛ መተላለፊያን ተጠቀም።)'
-            }
           ]
         }
       },
@@ -1814,20 +1510,6 @@
               answer: true,
               explanation: 'በገጽ 59 ሕግ መሠረት Present Continuous Tense (am/is/are + V-ing) አሁን እየተከናወነ ያለ ድርጊትን ያሳያል። እውነት (True)።'
             },
-            {
-              id: 'eng-u4-tf6',
-              statement: '6. The Awash River is used for irrigation and drinking.',
-              amTranslation: 'የአዋሽ ወንዝ ለመስኖና ለመጠጥ ያገለግላል።',
-              answer: true,
-              explanation: 'በምንባቡ መሠረት አዋሽ ለመስኖ (ሙዝ፣ ብርቱካን፣ ሸንኮራ አገዳ) እና ለመጠጥ ያገለግላል (ገጽ 51)። (ለልጅ፡ ወንዞች ለመስኖና ለመጠጥ ያገለግላሉ።)'
-            },
-            {
-              id: 'eng-u4-tf7',
-              statement: '7. The Blue Nile and the White Nile meet in Egypt.',
-              amTranslation: 'ጥቁር ዓባይ እና ነጭ ዓባይ በግብጽ ይገናኛሉ።',
-              answer: false,
-              explanation: 'ሐሰት (False) ነው! ሁለቱ ወንዞች በሱዳን (ካርቱም) ይገናኛሉ እንጂ በግብጽ አይደለም (ገጽ 51–52)። (ለልጅ፡ በሱዳን ይገናኛሉ።)'
-            }
           ],
           matching: {
             instruction: 'Match the words or uncountable nouns in Column A with their correct meanings or measurements in Column B.',
@@ -1838,8 +1520,6 @@
               { id: 'eng-u4-m3', text: '8. tributaries', correctMatch: 'E' },
               { id: 'eng-u4-m4', text: '9. paper (measurement)', correctMatch: 'B' },
               { id: 'eng-u4-m5', text: '10. sand (measurement)', correctMatch: 'D' },
-              { id: 'eng-u4-m6', text: '11. stream', correctMatch: 'F' },
-              { id: 'eng-u4-m7', text: '12. merges', correctMatch: 'G' }
             ],
             columnB: [
               { letter: 'A', text: 'produce (electric power)' },
@@ -1847,8 +1527,6 @@
               { letter: 'C', text: 'build' },
               { letter: 'D', text: 'a sack of sand' },
               { letter: 'E', text: 'small rivers that join to make a big river' },
-              { letter: 'F', text: 'a small, narrow river' },
-              { letter: 'G', text: 'joins or combines together' }
             ],
             explanation: '6→C (construct=build)፣ 7→A (generate=produce)፣ 8→E (tributaries=ገባር ወንዞች)፣ 9→B (a ream of paper)፣ 10→D (a sack of sand)፣ 11→F (stream=ጅረት)፣ 12→G (merges=ይቀላቀላል) (ገጽ 57–65)።'
           },
@@ -1970,58 +1648,6 @@
               answer: 'A',
               explanation: 'በምንባቡ መሠረት የቆቃ ግድብ በቀዳማዊ ኃይለ ሥላሴ ዘመን ተገንብቶ ስለ 400 ሜጋዋት ኤሌክትሪክ ያመነጫል (ገጽ 51)። (ለልጅ፡ ግድብ = ኤሌክትሪክ ማመንጫ።)'
             },
-            {
-              id: 'eng-u4-mc10',
-              question: '20. Which of these is an uncountable noun?',
-              amTranslation: 'ከሚከተሉት ውስጥ የማይቆጠር ስም (uncountable noun) የሆነው የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'water' },
-                { letter: 'B', text: 'chairs' },
-                { letter: 'C', text: 'books' },
-                { letter: 'D', text: 'apples' }
-              ],
-              answer: 'A',
-              explanation: 'Water (ውኃ) የማይቆጠር ስም ነው (uncountable) (ገጽ 64)። (ለልጅ፡ ውኃ አንድ ሁለት አንልም።)'
-            },
-            {
-              id: 'eng-u4-mc11',
-              question: '21. Which sentence uses the Present Continuous Tense correctly?',
-              amTranslation: 'Present Continuous Tenseን በትክክል የተጠቀመው ዓረፍተ ነገር የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'I am reading a book now.' },
-                { letter: 'B', text: 'I read a book now.' },
-                { letter: 'C', text: 'I reading a book now.' },
-                { letter: 'D', text: 'I reads a book now.' }
-              ],
-              answer: 'A',
-              explanation: 'Present Continuous = am/is/are + verb-ing (ገጽ 59)። (ለልጅ፡ አሁን እየሆነ ያለ ድርጊት am/is/are + -ing።)'
-            },
-            {
-              id: 'eng-u4-mc12',
-              question: '22. Which river is mentioned as originating in West Shewa Zone?',
-              amTranslation: 'በምዕራፉ መሠረት በምዕራብ ሸዋ ዞን እንደሚመነጭ የተጠቀሰው ወንዝ የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'Abay River' },
-                { letter: 'B', text: 'Awash River' },
-                { letter: 'C', text: 'Blue Nile' },
-                { letter: 'D', text: 'White Nile' }
-              ],
-              answer: 'B',
-              explanation: 'Awash River በምዕራብ ሸዋ ዞን ይመነጫል (ገጽ 55)። (ለልጅ፡ Awash = አዋሽ ወንዝ።)'
-            },
-            {
-              id: 'eng-u4-mc13',
-              question: '23. Which pair shows a correct quantifier with an uncountable noun?',
-              amTranslation: 'ከማይቆጠሩ ስሞች ጋር ትክክለኛ መለኪያ ያሳየው ጥንድ የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'a sack of sand' },
-                { letter: 'B', text: 'a ream of paper' },
-                { letter: 'C', text: 'a glass of water' },
-                { letter: 'D', text: 'All' }
-              ],
-              answer: 'D',
-              explanation: 'sand (የአሸዋ ሳቅ)፣ paper (የወረቀት ሪም) እና water (የውኃ ብርጭቆ) ሦስቱም ትክክል ናቸው (ገጽ 64)። (ለልጅ፡ ሦስቱም ትክክል ናቸው።)'
-            }
           ],
           shortAnswer: [
             {
@@ -2051,33 +1677,6 @@
               modelAnswer: 'some',
               explanation: '«money» የማይቆጠር ስም ሲሆን በትህትና ጥያቄ (polite request) «some» እንጠቀማለን (ገጽ 65)።'
             },
-            {
-              id: 'eng-u4-sa4',
-              prompt: '22. Name the two rivers that meet in Sudan to form the Nile River.',
-              amTranslation: 'በሱዳን ተገናኝተው የዓባይን (Nile) ወንዝ የሚፈጥሩትን ሁለት ወንዞች ስም ጻፍ።',
-              type: 'shortAnswer',
-              acceptableAnswers: ['Blue Nile and White Nile', 'Abay and White Nile', 'The Blue Nile and the White Nile'],
-              modelAnswer: 'The Blue Nile (Abay) and the White Nile',
-              explanation: 'በገጽ 51–52 መሠረት Blue Nile (ጥቁር ዓባይ/ዓባይ) እና White Nile (ነጭ ዓባይ) በሱዳን (ካርቱም) ይገናኛሉ።'
-            },
-            {
-              id: 'eng-u4-sa5',
-              prompt: '23. Fill in the blank: The Awash River sinks in the ______.',
-              amTranslation: 'የጎደለውን ቃል በመሙላት ጻፉ፡ የአዋሽ ወንዝ በ______ ውስጥ ይሰምጣል።',
-              type: 'fillBlank',
-              acceptableAnswers: ['sands', 'sand'],
-              modelAnswer: 'sands',
-              explanation: 'በምንባቡ መሠረት አዋሽ ወደ ዳናኪል ፈስሶ በአሸዋ (sands) ውስጥ ይሰምጣል (ገጽ 51)። (ለልጅ፡ ወንዙ በአሸዋ ይጠፋል።)'
-            },
-            {
-              id: 'eng-u4-sa6',
-              prompt: '24. Write one use of rivers (or water).',
-              amTranslation: 'የወንዞች (ወይም የውኃ) አንድ ጥቅም በእንግሊዝኛ ጻፉ።',
-              type: 'shortAnswer',
-              acceptableAnswers: ['for drinking', 'for irrigation', 'for washing'],
-              modelAnswer: 'For drinking and irrigation.',
-              explanation: 'ወንዞች ለመጠጥ፣ ለመስኖ፣ ለማጠብ እና ለሌሎች ጥቅሞች ያገለግላሉ (ገጽ 51, 65)። (ለልጅ፡ ውኃ ለመጠጥና ለመስኖ ይረዳል።)'
-            }
           ]
         }
       },
@@ -2346,20 +1945,6 @@
               answer: true,
               explanation: 'ሦስቱ ዙሮች በቅደም ተከተል Abol (1ኛ)፣ Tona (2ኛ)፣ Baraka (3ኛ) ናቸው (ገጽ 73)። እውነት (True)።'
             },
-            {
-              id: 'eng-u5-tf6',
-              statement: '6. Coffee is one of the cash crops.',
-              amTranslation: 'ቡና ከገቢ ሰብሎች (cash crops) አንዱ ነው።',
-              answer: true,
-              explanation: 'በገጽ 76 መሠረት coffee (ቡና) ከcash crops አንዱ ነው። (ለልጅ፡ ለገንዘብ የሚመረት ሰብል = cash crop።)'
-            },
-            {
-              id: 'eng-u5-tf7',
-              statement: '7. Subsistence crops are grown mainly to sell for profit.',
-              amTranslation: 'የቤተሰብ ምግብ ሰብሎች (subsistence crops) ዋናው ዓላማቸው ለሽያጭ የትርፍ ማግኘት ነው።',
-              answer: false,
-              explanation: 'ሐሰት (False) ነው! Subsistence crops ለቤተሰብ ምግብነት የሚመረቱ ናቸው፤ ለሽያጭ የሚመረቱ ደግሞ cash crops ናቸው (ገጽ 76)። (ለልጅ፡ subsistence = ለቤተሰብ ምግብ።)'
-            }
           ],
           matching: {
             instruction: 'Match each word in Column A with its correct contextual meaning in Column B (Page 78).',
@@ -2370,8 +1955,6 @@
               { id: 'eng-u5-m3', text: '8. subsistence', correctMatch: 'E' },
               { id: 'eng-u5-m4', text: '9. rich', correctMatch: 'B' },
               { id: 'eng-u5-m5', text: '10. decrease', correctMatch: 'C' },
-              { id: 'eng-u5-m6', text: '11. coffee ceremony', correctMatch: 'F' },
-              { id: 'eng-u5-m7', text: '12. Jebena', correctMatch: 'G' }
             ],
             columnB: [
               { letter: 'A', text: 'often' },
@@ -2379,8 +1962,6 @@
               { letter: 'C', text: 'decline' },
               { letter: 'D', text: 'income' },
               { letter: 'E', text: 'for eating purpose' },
-              { letter: 'F', text: 'a traditional way of serving coffee' },
-              { letter: 'G', text: 'a clay pot used for preparing coffee' }
             ],
             explanation: '6→D (profit=income)፣ 7→A (usually=often)፣ 8→E (subsistence=for eating purpose)፣ 9→B (rich=wealthy)፣ 10→C (decrease=decline)፣ 11→F (coffee ceremony=traditional coffee serving)፣ 12→G (Jebena=clay coffee pot) (ገጽ 78)።'
           },
@@ -2502,58 +2083,6 @@
               answer: 'B',
               explanation: 'Subsistence crops ለቤተሰብ ምግብነት የሚመረቱ ናቸው (ገጽ 76)። (ለልጅ፡ subsistence = ለቤተሰብ ምግብ።)'
             },
-            {
-              id: 'eng-u5-mc10',
-              question: '20. What is the first round of the Ethiopian coffee ceremony called?',
-              amTranslation: 'የኢትዮጵያ የቡና ሥነ-ሥርዓት የመጀመሪያው ዙር ምን ይባላል?',
-              options: [
-                { letter: 'A', text: 'Abol' },
-                { letter: 'B', text: 'Tona' },
-                { letter: 'C', text: 'Baraka' },
-                { letter: 'D', text: 'Kolo' }
-              ],
-              answer: 'A',
-              explanation: 'ሦስቱ ዙሮች በቅደም ተከተል Abol (1ኛ)፣ Tona (2ኛ)፣ Baraka (3ኛ) ናቸው (ገጽ 73)። (ለልጅ፡ የመጀመሪያው ዙር = Abol።)'
-            },
-            {
-              id: 'eng-u5-mc11',
-              question: '21. What is the plural (many) form of the word "child"?',
-              amTranslation: 'የ«child» ብዙ ቁጥር (plural) ምንድን ነው?',
-              options: [
-                { letter: 'A', text: 'childs' },
-                { letter: 'B', text: 'children' },
-                { letter: 'C', text: 'childes' },
-                { letter: 'D', text: 'child' }
-              ],
-              answer: 'B',
-              explanation: 'child → children (ኢ-መደበኛ ብዙ ቁጥር) (ገጽ 79)። (ለልጅ፡ child ብዙ ሲሆን children እንላለን።)'
-            },
-            {
-              id: 'eng-u5-mc12',
-              question: '22. What is the first round of the Ethiopian coffee ceremony called?',
-              amTranslation: 'የኢትዮጵያ የቡና ሥነ-ሥርዓት የመጀመሪያው ዙር ምን ይባላል?',
-              options: [
-                { letter: 'A', text: 'Abol' },
-                { letter: 'B', text: 'Tona' },
-                { letter: 'C', text: 'Baraka' },
-                { letter: 'D', text: 'Jebena' }
-              ],
-              answer: 'A',
-              explanation: 'የመጀመሪያው ዙር Abol፣ ሁለተኛው Tona፣ ሦስተኛው Baraka ይባላል (ገጽ 73)። (ለልጅ፡ Abol = 1ኛ ዙር።)'
-            },
-            {
-              id: 'eng-u5-mc13',
-              question: '23. What happens to the price when there are more cash crops?',
-              amTranslation: 'የገቢ ሰብሎች (cash crops) ምርት ሲበዛ ዋጋው ምን ይሆናል?',
-              options: [
-                { letter: 'A', text: 'The price increases.' },
-                { letter: 'B', text: 'The price decreases.' },
-                { letter: 'C', text: 'The price stays the same.' },
-                { letter: 'D', text: 'The price disappears.' }
-              ],
-              answer: 'B',
-              explanation: 'በምንባቡ መሠረት ምርቱ ሲበዛ ዋጋው ይቀንሳል (price decreases) (ገጽ 76)። (ለልጅ፡ ብዙ ምርት = ዝቅተኛ ዋጋ።)'
-            }
           ],
           shortAnswer: [
             {
@@ -2583,33 +2112,6 @@
               modelAnswer: 'Kolo (ቆሎ)',
               explanation: 'በገጽ 73 ምንባብ መሠረት ከቡና ጋር የሚቀርብ የተቆላ እህል «Kolo» (ቆሎ) ይባላል።'
             },
-            {
-              id: 'eng-u5-sa4',
-              prompt: '22. Write the singular form of "men" and "donkeys".',
-              amTranslation: 'የ«men» እና የ«donkeys» ነጠላ ቁጥር ጻፍ።',
-              type: 'fillBlank',
-              acceptableAnswers: ['man, donkey', 'man and donkey', 'man donkey'],
-              modelAnswer: 'man, donkey',
-              explanation: 'men → man (ኢ-መደበኛ)፤ donkeys → donkey (መደበኛ — ገጽ 79–80)።'
-            },
-            {
-              id: 'eng-u5-sa5',
-              prompt: '23. Fill in the blank: Cash crops are grown to ______ (sell / eat).',
-              amTranslation: 'ባዶ ቦታውን ሙላ፦ Cash crops የሚመረቱት ለ______ (ሽያጭ / ምግብ) ነው።',
-              type: 'fillBlank',
-              acceptableAnswers: ['sell'],
-              modelAnswer: 'sell',
-              explanation: 'Cash crops ለገንዘብ (profit) ለማግኘት የሚመረቱ ናቸው (ገጽ 76)። (ለልጅ፡ cash = ገንዘብ።)'
-            },
-            {
-              id: 'eng-u5-sa6',
-              prompt: '24. Write the Amharic word for the third round of coffee.',
-              amTranslation: 'የቡና ሥነ-ሥርዓት ሦስተኛው ዙር በአማርኛ ምን ይባላል?',
-              type: 'shortAnswer',
-              acceptableAnswers: ['Baraka', 'በረካ'],
-              modelAnswer: 'Baraka (በረካ)',
-              explanation: 'ሦስተኛው ዙር Baraka (በረካ) ይባላል (ገጽ 73)። (ለልጅ፡ Baraka = በረካ።)'
-            }
           ]
         }
       },
@@ -2853,20 +2355,6 @@
               answer: true,
               explanation: 'በገጽ 84 ንግግር ላይ መሐመድ ከዋቅጅራ ጋር ሲተዋወቅ «Hi, Wakjira, nice to meet you» ብሏል። እውነት (True)።'
             },
-            {
-              id: 'eng-u6-tf6',
-              statement: '6. Cutting trees causes dry areas and famine.',
-              amTranslation: 'ዛፎችን መቁረጥ ደረቅ አካባቢዎችንና ረሃብን ያስከትላል።',
-              answer: true,
-              explanation: 'በገጽ 87 መሠረት ዛፎችን መቁረጥ ደረቅ አካባቢዎችንና ረሃብን ያስከትላል (True)። (ለልጅ፡ ዛፍ ከቁረጥን ዝናብ ይጠፋል።)'
-            },
-            {
-              id: 'eng-u6-tf7',
-              statement: '7. Tourists come to Ethiopia to visit historical places.',
-              amTranslation: 'ቱሪስቶች ታሪካዊ ቦታዎችን ለመጎብኘት ወደ ኢትዮጵያ ይመጣሉ።',
-              answer: true,
-              explanation: 'በገጽ 88 Activity 3.2 መሠረት Tourists come to Ethiopia to visit historical places (True)። (ለልጅ፡ ቱሪስት = ጎብኝ)።'
-            }
           ],
           matching: {
             instruction: 'Match each word in Column A with its correct meaning in Column B (Page 87).',
@@ -2877,8 +2365,6 @@
               { id: 'eng-u6-m3', text: '8. migrate', correctMatch: 'C' },
               { id: 'eng-u6-m4', text: '9. attractive', correctMatch: 'A' },
               { id: 'eng-u6-m5', text: '10. famine', correctMatch: 'E' },
-              { id: 'eng-u6-m6', text: '11. tourist', correctMatch: 'F' },
-              { id: 'eng-u6-m7', text: '12. historical', correctMatch: 'G' }
             ],
             columnB: [
               { letter: 'A', text: 'good looking' },
@@ -2886,8 +2372,6 @@
               { letter: 'C', text: 'move to another place to live' },
               { letter: 'D', text: 'effects' },
               { letter: 'E', text: 'shortage of food' },
-              { letter: 'F', text: 'a person who visits places for pleasure' },
-              { letter: 'G', text: 'related to past events' }
             ],
             explanation: '6→B (bad=not good)፣ 7→D (results=effects)፣ 8→C (migrate=move to another place)፣ 9→A (attractive=good looking)፣ 10→E (famine=shortage of food)፣ 11→F (tourist=visitor)፣ 12→G (historical=past events) (ገጽ 87)።'
           },
@@ -3009,58 +2493,6 @@
               answer: 'A',
               explanation: 'በገጽ 84 ላይ «Hi, Wakjira, nice to meet you» ይላል (A)። (ለልጅ፡ አዲስ ሰው ስንገናኝ nice to meet you እንላለን።)'
             },
-            {
-              id: 'eng-u6-mc10',
-              question: '20. Which of these is a result of cutting trees?',
-              amTranslation: 'ከሚከተሉት ውስጥ የዛፎችን መቁረጥ ውጤት የሆነው የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'More rain' },
-                { letter: 'B', text: 'Dry areas and famine' },
-                { letter: 'C', text: 'Cleaner air' },
-                { letter: 'D', text: 'More shade' }
-              ],
-              answer: 'B',
-              explanation: 'በገጽ 87 መሠረት ዛፎችን መቁረጥ ደረቅ አካባቢዎችንና ረሃብን ያስከትላል (B)። (ለልጅ፡ ዛፍ ከቁረጥን ዝናብ ይጠፋል።)'
-            },
-            {
-              id: 'eng-u6-mc11',
-              question: '21. Complete the comparative: Cutting trees makes places ______ (hot).',
-              amTranslation: 'ማነጻጸሪያውን ሙሉ፦ ዛፎችን መቁረጥ ቦታዎችን ______ ያደርጋል (hot)።',
-              options: [
-                { letter: 'A', text: 'hotter' },
-                { letter: 'B', text: 'hottest' },
-                { letter: 'C', text: 'more hot' },
-                { letter: 'D', text: 'hot' }
-              ],
-              answer: 'A',
-              explanation: '«hot» አጭር ቅጽል ስለሆነ t ደግሞ «hotter» ይሆናል (ገጽ 88)። (ለልጅ፡ hot → hotter።)'
-            },
-            {
-              id: 'eng-u6-mc12',
-              question: '22. What is the comparative form of "attractive"?',
-              amTranslation: 'የ«attractive» ማነጻጸሪያ (comparative) ቅጽ ምንድን ነው?',
-              options: [
-                { letter: 'A', text: 'attractiver' },
-                { letter: 'B', text: 'more attractive' },
-                { letter: 'C', text: 'most attractive' },
-                { letter: 'D', text: 'attractivest' }
-              ],
-              answer: 'B',
-              explanation: '«attractive» ረጅም ቅጽል ስለሆነ «more attractive» ይሆናል (ገጽ 88)። (ለልጅ፡ more + ቅጽል = ይበልጥ።)'
-            },
-            {
-              id: 'eng-u6-mc13',
-              question: '23. What is the comparative form of "good"?',
-              amTranslation: 'የ«good» ማነጻጸሪያ (comparative) ቅጽ ምንድን ነው?',
-              options: [
-                { letter: 'A', text: 'gooder' },
-                { letter: 'B', text: 'better' },
-                { letter: 'C', text: 'best' },
-                { letter: 'D', text: 'more good' }
-              ],
-              answer: 'B',
-              explanation: '«good» ኢ-መደበኛ ቅጽል ስለሆነ ማነጻጸሪያው «better» ነው (ገጽ 88)። (ለልጅ፡ good → better።)'
-            }
           ],
           shortAnswer: [
             {
@@ -3090,33 +2522,6 @@
               modelAnswer: 'results',
               explanation: '«Shortage of rain results in dry areas» (የዝናብ እጥረት ደረቅ አካባቢዎችን ያስከትላል — ገጽ 87)።'
             },
-            {
-              id: 'eng-u6-sa4',
-              prompt: '22. Write one response to "See you tomorrow. Bye."',
-              amTranslation: '«See you tomorrow. Bye.» ለሚል ስንብት አንድ ትክክለኛ ምላሽ ጻፍ።',
-              type: 'shortAnswer',
-              acceptableAnswers: ['Bye', 'Bye.', 'Bye, see you tomorrow', 'See you tomorrow'],
-              modelAnswer: 'Bye. / See you tomorrow.',
-              explanation: 'በገጽ 84 Dialogue 2 ላይ «Bye. See you tomorrow.» ለሚለው ምላሹ «Bye.» ነው።'
-            },
-            {
-              id: 'eng-u6-sa5',
-              prompt: '23. Fill in the blank: Tourists come to Ethiopia to visit ______ places.',
-              amTranslation: 'የጎደለውን ቃል በመሙላት ጻፉ፡ ቱሪስቶች ወደ ኢትዮጵያ ለመጎብኘት ______ ቦታዎች ይመጣሉ።',
-              type: 'fillBlank',
-              acceptableAnswers: ['historical'],
-              modelAnswer: 'historical',
-              explanation: 'በገጽ 88 Activity 3.2 መሠረት Tourists come to Ethiopia to visit historical places (historical)። (ለልጅ፡ historical = ታሪካዊ።)'
-            },
-            {
-              id: 'eng-u6-sa6',
-              prompt: '24. Write one greeting for meeting a new person.',
-              amTranslation: 'ከአዲስ ሰው ጋር ስንተዋወቅ አንድ እንኳን ደህና መጣህ/መጣሽ አገላለጽ ጻፍ።',
-              type: 'shortAnswer',
-              acceptableAnswers: ['Hi', 'Hello', 'Nice to meet you'],
-              modelAnswer: 'Hi. Nice to meet you.',
-              explanation: 'በገጽ 84 ላይ «Hi, Wakjira, nice to meet you» ይላል (ለልጅ፡ Hi = ሰላም)።'
-            }
           ]
         }
       },
@@ -3392,20 +2797,6 @@
               answer: true,
               explanation: 'በገጽ 102 ሕግ መሠረት Simple Present Tense ለልማዶች፣ ለቋሚ ሁኔታዎችና ለአጠቃላይ እውነቶች ያገለግላል። እውነት (True)።'
             },
-            {
-              id: 'eng-u7-tf6',
-              statement: '6. The Ethiopian flag has green, yellow, and red colours.',
-              amTranslation: 'የኢትዮጵያ ሰንደቅ ዓላማ አረንጓዴ፣ ቢጫና ቀይ ቀለማት አሉት።',
-              answer: true,
-              explanation: 'በገጽ 92–94 መሠረት ሰንደቅ ዓላማው አረንጓዴ፣ ቢጫና ቀይ ቀለማት አሉት (True)። (ለልጅ፡ ሦስት ቀለማት አሉት።)'
-            },
-            {
-              id: 'eng-u7-tf7',
-              statement: '7. Simple Present Tense is used for actions happening right now.',
-              amTranslation: 'Simple Present Tense አሁን እየሆኑ ያሉ ድርጊቶችን ለመግለጽ ያገለግላል።',
-              answer: false,
-              explanation: 'ሐሰት (False) ነው! አሁን እየሆኑ ያሉ ድርጊቶች Present Continuous Tense (am/is/are + V-ing) ይጠቀማሉ (ገጽ 59)። (ለልጅ፡ አሁን እየሆነ = Present Continuous።)'
-            }
           ],
           matching: {
             instruction: 'Match each part of the Ethiopian flag in Column A with its meaning in Column B (Pages 92–94).',
@@ -3416,8 +2807,6 @@
               { id: 'eng-u7-m3', text: '8. Red colour', correctMatch: 'E' },
               { id: 'eng-u7-m4', text: '9. Yellow star (pentagram)', correctMatch: 'B' },
               { id: 'eng-u7-m5', text: '10. Blue disk', correctMatch: 'C' },
-              { id: 'eng-u7-m6', text: '11. Emblem', correctMatch: 'F' },
-              { id: 'eng-u7-m7', text: '12. Patriotism', correctMatch: 'G' }
             ],
             columnB: [
               { letter: 'A', text: 'Hope, justice, and equality' },
@@ -3425,8 +2814,6 @@
               { letter: 'C', text: 'Peace and security' },
               { letter: 'D', text: 'Development, labor, and fertility' },
               { letter: 'E', text: 'Patriotism and sacrifice for freedom and equality' },
-              { letter: 'F', text: 'a symbol or mark of a country' },
-              { letter: 'G', text: 'love for one\'s country' }
             ],
             explanation: '6→D (አረንጓዴ=ልማት/ሥራ/ለምነት)፣ 7→A (ቢጫ=ተስፋ/ፍትሕ/እኩልነት)፣ 8→E (ቀይ=የሀገር ፍቅር/መሥዋዕትነት)፣ 9→B (ኮከብ=አንድነት)፣ 10→C (ሰማያዊ=ሰላምና ደህንነት)፣ 11→F (Emblem=ምልክት)፣ 12→G (Patriotism=የሀገር ፍቅር)።'
           },
@@ -3548,58 +2935,6 @@
               answer: 'A',
               explanation: 'በገጽ 92–94 መሠረት አረንጓዴ (Green) ተስፋና ለምን ይወክላል (A)። (ለልጅ፡ አረንጓዴ = ተስፋ/ለም።)'
             },
-            {
-              id: 'eng-u7-mc10',
-              question: '20. Which tense is used for daily routines (habits)?',
-              amTranslation: 'የዕለት ተዕለት ልማዶችን (habits) ለመግለጽ የሚያገለግለው tense የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'Simple Present' },
-                { letter: 'B', text: 'Present Continuous' },
-                { letter: 'C', text: 'Past Tense' },
-                { letter: 'D', text: 'Future Tense' }
-              ],
-              answer: 'A',
-              explanation: 'በገጽ 102 መሠረት Simple Present Tense ለልማዶችና ለአጠቃላይ እውነቶች ያገለግላል (A)። (ለልጅ፡ ልማድ = Simple Present።)'
-            },
-            {
-              id: 'eng-u7-mc11',
-              question: '21. Change to negative: He plays football. → He ______ play football.',
-              amTranslation: 'ወደ አሉታዊ ቀይር፦ He ______ play football.',
-              options: [
-                { letter: 'A', text: "doesn't" },
-                { letter: 'B', text: "don't" },
-                { letter: 'C', text: 'is not' },
-                { letter: 'D', text: 'are not' }
-              ],
-              answer: 'A',
-              explanation: 'ለ«He» አሉታዊው «doesn\'t + base verb» (doesn\'t play) ነው (ገጽ 102)። (ለልጅ፡ He → doesn\'t።)'
-            },
-            {
-              id: 'eng-u7-mc12',
-              question: '22. Which sentence is in the Simple Present Tense?',
-              amTranslation: 'ከሚከተሉት ውስጥ በSimple Present Tense የተጻፈው ዓረፍተ ነገር የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'I go to school every day.' },
-                { letter: 'B', text: 'I am going to school now.' },
-                { letter: 'C', text: 'I went to school yesterday.' },
-                { letter: 'D', text: 'I will go to school tomorrow.' }
-              ],
-              answer: 'A',
-              explanation: 'Simple Present Tense ለልማድና ለዘወትር ድርጊት ያገለግላል (I go to school every day) (ገጽ 102)። (ለልጅ፡ every day = Simple Present።)'
-            },
-            {
-              id: 'eng-u7-mc13',
-              question: '23. The clock shows 3:15. How do we say this time?',
-              amTranslation: 'ሰዓቱ 3:15 ነው። ይህንን ጊዜ እንዴት እንላለን?',
-              options: [
-                { letter: 'A', text: 'three o\'clock' },
-                { letter: 'B', text: 'quarter past three' },
-                { letter: 'C', text: 'half past three' },
-                { letter: 'D', text: 'quarter to three' }
-              ],
-              answer: 'B',
-              explanation: '3:15 ሲሆን «quarter past three» እንላለን (ገጽ 101)። (ለልጅ፡ 15 ደቂቃ = quarter past።)'
-            }
           ],
           shortAnswer: [
             {
@@ -3629,33 +2964,6 @@
               modelAnswer: 'lifts',
               explanation: '«The boxer» ነጠላ ባለቤት ስለሆነ በSimple Present Tense «lifts» ይወስዳል (ገጽ 100)።'
             },
-            {
-              id: 'eng-u7-sa4',
-              prompt: '22. Write the opposite (antonym) of "leaves" and "helpful" from Page 101.',
-              amTranslation: 'ከገጽ 101 የ«leaves» እና «helpful» ተቃራኒ ቃላትን ጻፍ።',
-              type: 'fillBlank',
-              acceptableAnswers: ['enters, unhelpful', 'enters and unhelpful', 'enters unhelpful'],
-              modelAnswer: 'enters, unhelpful',
-              explanation: 'leaves (ይወጣል) ↔ enters (ይገባል)፤ helpful (አጋዥ) ↔ unhelpful (የማያግዝ) (ገጽ 101)።'
-            },
-            {
-              id: 'eng-u7-sa5',
-              prompt: '23. Fill in the blank: She ______ (go) to school every day.',
-              amTranslation: 'ባዶ ቦታውን ሙላ፦ እሷ በየቀኑ ወደ ት/ቤት ______ (go)።',
-              type: 'fillBlank',
-              acceptableAnswers: ['goes'],
-              modelAnswer: 'goes',
-              explanation: '«She» ነጠላ ባለቤት ስለሆነ በSimple Present Tense «goes» ይወስዳል (ገጽ 100)። (ለልጅ፡ She → goes።)'
-            },
-            {
-              id: 'eng-u7-sa6',
-              prompt: '24. Write the English words for 7:30 (time).',
-              amTranslation: '7:30ን በእንግሊዝኛ የሰዓት ቃላት ጻፍ።',
-              type: 'shortAnswer',
-              acceptableAnswers: ['half past seven', 'Half past seven'],
-              modelAnswer: 'half past seven',
-              explanation: '30 ደቂቃ ሲያልፍ «half past» እንላለን፤ 7:30 = half past seven (ገጽ 101)። (ለልጅ፡ half past seven = 7:30።)'
-            }
           ]
         }
       },
@@ -3892,20 +3200,6 @@
               answer: true,
               explanation: 'o-w-i-n-w-d ሲስተካከል «window» ይሆናል (ገጽ 110 Activity 4.8)። እውነት (True)።'
             },
-            {
-              id: 'eng-u8-tf6',
-              statement: '6. Unscrambling the letters "robad" gives the word "board".',
-              amTranslation: '«robad» የሚሉትን ፊደላት ስናስተካክል «board» (ሰሌዳ) የሚለውን ቃል እናገኛለን።',
-              answer: true,
-              explanation: 'robad → board (ሰሌዳ) (ገጽ 110)። እውነት (True)። (ለልጅ፡ ፊደላቱን አስተካክለን ቃል እናገኛለን።)'
-            },
-            {
-              id: 'eng-u8-tf7',
-              statement: '7. "Tourists like clean areas" is a correct English sentence.',
-              amTranslation: '«Tourists like clean areas» ትክክለኛ የእንግሊዝኛ ዓረፍተ ነገር ነው።',
-              answer: true,
-              explanation: 'Subject (Tourists) + Verb (like) + Object (clean areas) — ገጽ 111 Activity 1.7። እውነት (True)። (ለልጅ፡ ቱሪስቶች ንጹሕ ቦታ ይወዳሉ።)'
-            }
           ],
           matching: {
             instruction: 'Match each scrambled word in Column A with the correct English word in Column B (Page 110).',
@@ -3916,8 +3210,6 @@
               { id: 'eng-u8-m3', text: '8. ereng', correctMatch: 'E' },
               { id: 'eng-u8-m4', text: '9. eabtl', correctMatch: 'B' },
               { id: 'eng-u8-m5', text: '10. enucl', correctMatch: 'C' },
-              { id: 'eng-u8-m6', text: '11. tac', correctMatch: 'F' },
-              { id: 'eng-u8-m7', text: '12. god', correctMatch: 'G' }
             ],
             columnB: [
               { letter: 'A', text: 'dirty' },
@@ -3925,8 +3217,6 @@
               { letter: 'C', text: 'uncle' },
               { letter: 'D', text: 'duster' },
               { letter: 'E', text: 'green' },
-              { letter: 'F', text: 'cat' },
-              { letter: 'G', text: 'dog' }
             ],
             explanation: '6→D (duster)፣ 7→A (dirty)፣ 8→E (green)፣ 9→B (table)፣ 10→C (uncle)፣ 11→F (cat)፣ 12→G (dog) (ገጽ 110)።'
           },
@@ -4048,58 +3338,6 @@
               answer: 'A',
               explanation: 'udsetr → duster (ዳስተር) (ገጽ 110)። (ለልጅ፡ ዳስተር = ሰሌዳ ማጥፊያ።)'
             },
-            {
-              id: 'eng-u8-mc10',
-              question: '20. Which word means a flat surface for writing in class?',
-              amTranslation: 'በክፍል ውስጥ ለመጻፍ የሚያገለግል ጠፍጣፋ ዕቃ የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'board' },
-                { letter: 'B', text: 'book' },
-                { letter: 'C', text: 'pen' },
-                { letter: 'D', text: 'desk' }
-              ],
-              answer: 'A',
-              explanation: 'Board (ሰሌዳ) ለመጻፍ የሚያገለግል ጠፍጣፋ ዕቃ ነው (ገጽ 110)። (ለልጅ፡ board = ሰሌዳ።)'
-            },
-            {
-              id: 'eng-u8-mc11',
-              question: '21. Reorder the words: is / riding / a / bicycle / Merima',
-              amTranslation: 'ቃላቱን በትክክለኛ ቅደም ተከተል አስቀምጥ፦ is / riding / a / bicycle / Merima',
-              options: [
-                { letter: 'A', text: 'Merima is riding a bicycle.' },
-                { letter: 'B', text: 'Is Merima riding a bicycle.' },
-                { letter: 'C', text: 'Riding a bicycle is Merima.' },
-                { letter: 'D', text: 'A bicycle is Merima riding.' }
-              ],
-              answer: 'A',
-              explanation: 'Subject (Merima) + Verb (is riding) + Object (a bicycle) — ገጽ 111 Activity 1.2። (ለልጅ፡ Merima is riding a bicycle።)'
-            },
-            {
-              id: 'eng-u8-mc12',
-              question: '22. What is the opposite of "dirty"?',
-              amTranslation: 'ከ«dirty» (ቆሻሻ) ተቃራኒ የሆነው ቃል የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'clean' },
-                { letter: 'B', text: 'green' },
-                { letter: 'C', text: 'table' },
-                { letter: 'D', text: 'uncle' }
-              ],
-              answer: 'A',
-              explanation: 'dirty (ቆሻሻ) ተቃራኒው clean (ንጹሕ) ነው (ገጽ 110)። (ለልጅ፡ dirty ↔ clean።)'
-            },
-            {
-              id: 'eng-u8-mc13',
-              question: '23. Which question word asks about a place?',
-              amTranslation: 'ስለ ቦታ የሚጠይቀው የጥያቄ ቃል የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'Who' },
-                { letter: 'B', text: 'What' },
-                { letter: 'C', text: 'Where' },
-                { letter: 'D', text: 'When' }
-              ],
-              answer: 'C',
-              explanation: 'Where (የት) ስለ ቦታ የሚጠይቅ የጥያቄ ቃል ነው (ገጽ 105)። (ለልጅ፡ Where = የት።)'
-            }
           ],
           shortAnswer: [
             {
@@ -4129,33 +3367,6 @@
               modelAnswer: 'desk, book',
               explanation: 'edks → desk (ዴስክ)፤ okbo → book (መጽሐፍ) — ገጽ 110።'
             },
-            {
-              id: 'eng-u8-sa4',
-              prompt: '22. Fill in the blank from Page 110: My sister could not open the door. She was in ______ sleep.',
-              amTranslation: 'ባዶ ቦታውን ሙላ፦ እህቴ በሩን ልትከፍት አልቻለችም። በ______ እንቅልፍ ውስጥ ነበረች።',
-              type: 'fillBlank',
-              acceptableAnswers: ['deep'],
-              modelAnswer: 'deep',
-              explanation: '«deep sleep» (ጥልቅ እንቅልፍ — ገጽ 110 Activity 3.7)።'
-            },
-            {
-              id: 'eng-u8-sa5',
-              prompt: '23. Unscramble the word "eabtl".',
-              amTranslation: '«eabtl» የሚሉትን ፊደላት አስተካክል።',
-              type: 'fillBlank',
-              acceptableAnswers: ['table'],
-              modelAnswer: 'table',
-              explanation: 'eabtl → table (ጠረጴዛ) (ገጽ 110)። (ለልጅ፡ table = ጠረጴዛ።)'
-            },
-            {
-              id: 'eng-u8-sa6',
-              prompt: '24. Write one sentence about keeping the environment clean.',
-              amTranslation: 'አካባቢን ንጹሕ ስለመጠበቅ አንድ ዓረፍተ ነገር በእንግሊዝኛ ጻፍ።',
-              type: 'shortAnswer',
-              acceptableAnswers: ['We should keep our surroundings clean.', 'Keep the environment clean.'],
-              modelAnswer: 'We should keep our surroundings clean.',
-              explanation: 'በገጽ 111 Activity 1.7 መሠረት Tourists like clean areas; አካባቢን ንጹሕ መጠበቅ አለብን (ለልጅ፡ ንጹሕ አካባቢ = clean area)።'
-            }
           ]
         }
       },
@@ -4381,20 +3592,6 @@
               answer: false,
               explanation: 'ከ«will» በኋላ ሁልጊዜ ዋናው ግስ (base verb — ያለ -s) ይገባል፤ ትክክለኛው «He will paint the house» ነው (ገጽ 124)። ሀሰት (False)።'
             },
-            {
-              id: 'eng-u9-tf6',
-              statement: '6. Simple Future Tense uses "will + base verb".',
-              amTranslation: 'Simple Future Tense «will + ዋና ግስ» ይጠቀማል።',
-              answer: true,
-              explanation: 'በገጽ 124 መሠረት Simple Future Tense = will + base verb (ለልጅ፡ will + ግስ ማለት ወደፊት የሚሆን ድርጊት ነው)።'
-            },
-            {
-              id: 'eng-u9-tf7',
-              statement: '7. Saying "Thank you" is a polite way to show respect.',
-              amTranslation: '«አመሰግናለሁ» ማለት አክብሮትን የሚያሳይ ትሕትና ያለው አገላለጽ ነው።',
-              answer: true,
-              explanation: 'በገጽ 115 መሠረት ለሰዎች አክብሮት ማሳየት መልካም ሥነ-ምግባር ነው፤ «Thank you» ከእነዚህ አንዱ ነው (ለልጅ፡ አመሰግናለሁ = አክብሮት)።'
-            }
           ],
           matching: {
             instruction: 'Match each word in Column A with its correct meaning in Column B (Page 123).',
@@ -4405,8 +3602,6 @@
               { id: 'eng-u9-m3', text: '8. express', correctMatch: 'E' },
               { id: 'eng-u9-m4', text: '9. mature', correctMatch: 'B' },
               { id: 'eng-u9-m5', text: '10. major', correctMatch: 'C' },
-              { id: 'eng-u9-m6', text: '11. self-respect', correctMatch: 'F' },
-              { id: 'eng-u9-m7', text: '12. authority', correctMatch: 'G' }
             ],
             columnB: [
               { letter: 'A', text: 'in addition to' },
@@ -4414,8 +3609,6 @@
               { letter: 'C', text: 'main / important' },
               { letter: 'D', text: 'give due regard, honour' },
               { letter: 'E', text: 'speak out freely' },
-              { letter: 'F', text: 'honouring and valuing oneself' },
-              { letter: 'G', text: 'important position of leadership' }
             ],
             explanation: '6→D (respect=honour)፣ 7→A (furthermore=in addition to)፣ 8→E (express=speak out freely)፣ 9→B (mature=deep, sincere)፣ 10→C (major=main/important)፣ 11→F (self-respect=valuing oneself)፣ 12→G (authority=leadership) (ገጽ 123)።'
           },
@@ -4537,58 +3730,6 @@
               answer: 'A',
               explanation: 'Simple Future = will + base verb (ገጽ 124)። «will visit» ወደፊት የሚሆን ድርጊት ነው (ለልጅ፡ will = ወደፊት)።'
             },
-            {
-              id: 'eng-u9-mc10',
-              question: '20. What does "high regard" mean?',
-              amTranslation: '«high regard» ምን ማለት ነው?',
-              options: [
-                { letter: 'A', text: 'great respect' },
-                { letter: 'B', text: 'a tall building' },
-                { letter: 'C', text: 'a loud voice' },
-                { letter: 'D', text: 'bad behaviour' }
-              ],
-              answer: 'A',
-              explanation: 'በገጽ 116 መሠረት «high regard» ማለት ከፍተኛ አክብሮት (great respect) ማለት ነው (ለልጅ፡ regard = አክብሮት)።'
-            },
-            {
-              id: 'eng-u9-mc11',
-              question: '21. Which action shows respect to a teacher?',
-              amTranslation: 'ከሚከተሉት ውስጥ ለመምህር አክብሮት የሚያሳየው ተግባር የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'Listen carefully and follow instructions.' },
-                { letter: 'B', text: 'Talk loudly while the teacher speaks.' },
-                { letter: 'C', text: 'Ignore the teacher.' },
-                { letter: 'D', text: 'Laugh at the teacher.' }
-              ],
-              answer: 'A',
-              explanation: 'አክብሮት ማሳየት ማለት በትኩረት ማዳመጥና መመሪያውን መከተል ነው (ገጽ 115)። (ለልጅ፡ ማዳመጥ = አክብሮት)።'
-            },
-            {
-              id: 'eng-u9-mc12',
-              question: '22. Which sentence shows self-respect?',
-              amTranslation: 'ከሚከተሉት ውስጥ ራስን ማክበርን የሚያሳየው ዓረፍተ ነገር የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'I take care of myself and my things.' },
-                { letter: 'B', text: 'I laugh at my classmates.' },
-                { letter: 'C', text: 'I ignore my teacher.' },
-                { letter: 'D', text: 'I throw rubbish in the class.' }
-              ],
-              answer: 'A',
-              explanation: 'ራስን ማክበር ማለት ራስንና ዕቃዎችን በአግባቡ መንከባከብ ነው (ገጽ 113)። (ለልጅ፡ self-respect = ራስን ማክበር።)'
-            },
-            {
-              id: 'eng-u9-mc13',
-              question: '23. Which tense is used for an action that will happen in the future?',
-              amTranslation: 'ወደፊት የሚፈጸም ድርጊትን ለመግለጽ የሚያገለግለው የግስ ጊዜ የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'Simple Present Tense' },
-                { letter: 'B', text: 'Simple Past Tense' },
-                { letter: 'C', text: 'Simple Future Tense' },
-                { letter: 'D', text: 'Present Continuous Tense' }
-              ],
-              answer: 'C',
-              explanation: 'Simple Future Tense (Subject + will/shall/going to + base verb) ወደፊት የሚፈጸም ድርጊትን ያሳያል (ገጽ 124)። (ለልጅ፡ will = ወደፊት።)'
-            }
           ],
           shortAnswer: [
             {
@@ -4618,33 +3759,6 @@
               modelAnswer: 'regard',
               explanation: '«high regard» ማለት ከፍተኛ አክብሮት ማለት ነው (ገጽ 116 Activity 6.1)።'
             },
-            {
-              id: 'eng-u9-sa4',
-              prompt: '22. Change to Simple Future Tense: Emma (hike) up the mountain. → Emma ______ up the mountain.',
-              amTranslation: 'ወደ Simple Future Tense ቀይር፦ Emma ______ up the mountain.',
-              type: 'fillBlank',
-              acceptableAnswers: ['will hike', 'is going to hike'],
-              modelAnswer: 'will hike',
-              explanation: '«will + base verb (hike)» → «will hike» (ገጽ 124 Activity 1.7)።'
-            },
-            {
-              id: 'eng-u9-sa5',
-              prompt: '23. Complete with the Simple Future Tense: They ______ (help) their parents tomorrow.',
-              amTranslation: 'በSimple Future Tense ሙላ፦ ነገ ወላጆቻቸውን ______ (help)።',
-              type: 'fillBlank',
-              acceptableAnswers: ['will help'],
-              modelAnswer: 'will help',
-              explanation: 'Simple Future = will + base verb → will help (ገጽ 124)። (ለልጅ፡ will + help = ይረዳሉ)።'
-            },
-            {
-              id: 'eng-u9-sa6',
-              prompt: '24. Write one good manner you show at school.',
-              amTranslation: 'በት/ቤት የምታሳየውን አንድ መልካም ሥነ-ምግባር በእንግሊዝኛ ጻፍ።',
-              type: 'shortAnswer',
-              acceptableAnswers: ['say thank you', 'listen to the teacher', 'share with friends', 'be polite'],
-              modelAnswer: 'Say thank you and listen to the teacher.',
-              explanation: 'በገጽ 115 Activity 4.2 መሠረት አክብሮት ማሳየት መልካም ሥነ-ምግባር ነው (ለልጅ፡ «Thank you» ማለትና ማዳመጥ አክብሮት ነው)።'
-            }
           ]
         }
       },
@@ -4859,20 +3973,6 @@
               answer: false,
               explanation: '«intelligent» ረጅም ቅጽል ስለሆነ «-er» አይወስድም፤ «more intelligent than» ይሆናል (ገጽ 135)። ሀሰት (False)።'
             },
-            {
-              id: 'eng-u10-tf6',
-              statement: '6. Pottery is made from clay soil.',
-              amTranslation: 'የሸክላ ሥራ የሚሠራው ከሸክላ አፈር ነው።',
-              answer: true,
-              explanation: 'በገጽ 132 መሠረት የሸክላ ዕቃዎች ከሸክላ አፈር (clay soil) ይሠራሉ (ለልጅ፡ ሸክላ = clay)።'
-            },
-            {
-              id: 'eng-u10-tf7',
-              statement: '7. "This pot is more beautiful than that one" is a correct comparative sentence.',
-              amTranslation: '«This pot is more beautiful than that one» ትክክለኛ የማነጻጸሪያ ዓረፍተ ነገር ነው።',
-              answer: true,
-              explanation: '«beautiful» ረጅም ቅጽል ስለሆነ «more beautiful than» ይሆናል (ገጽ 135)። (ለልጅ፡ more + ቅጽል = ይበልጥ)።'
-            }
           ],
           matching: {
             instruction: 'Match each pottery item in Column A with its correct function in Column B (Page 133).',
@@ -4883,8 +3983,6 @@
               { id: 'eng-u10-m3', text: '8. clay cooking dish', correctMatch: 'C' },
               { id: 'eng-u10-m4', text: '9. flower pot (vase)', correctMatch: 'D' },
               { id: 'eng-u10-m5', text: '10. water pot', correctMatch: 'E' },
-              { id: 'eng-u10-m6', text: '11. clay', correctMatch: 'F' },
-              { id: 'eng-u10-m7', text: '12. potter', correctMatch: 'G' }
             ],
             columnB: [
               { letter: 'A', text: 'for preparing coffee' },
@@ -4892,8 +3990,6 @@
               { letter: 'C', text: 'for cooking food' },
               { letter: 'D', text: 'for growing flowers in' },
               { letter: 'E', text: 'for putting drinking water in' },
-              { letter: 'F', text: 'sticky soil used to make pots' },
-              { letter: 'G', text: 'a person who makes pottery' }
             ],
             explanation: '6→A (ቡና ማፍያ)፣ 7→B (ምግብ መመገቢያ)፣ 8→C (ምግብ ማብሰያ)፣ 9→D (አበባ መትከያ)፣ 10→E (የመጠጥ ውኃ ማስቀመጫ)፣ 11→F (clay=ሸክላ አፈር)፣ 12→G (potter=ሸክላ ሠራተኛ) (ገጽ 133)።'
           },
@@ -5015,58 +4111,6 @@
               answer: 'A',
               explanation: '«heavy» አጭር ቅጽል ስለሆነ «heavier than» ይሆናል (ገጽ 135)። (ለልጅ፡ heavy → heavier።)'
             },
-            {
-              id: 'eng-u10-mc10',
-              question: '20. What is pottery?',
-              amTranslation: '«Pottery» (የሸክላ ሥራ) ምንድን ነው?',
-              options: [
-                { letter: 'A', text: 'Making things from clay' },
-                { letter: 'B', text: 'Making things from wood' },
-                { letter: 'C', text: 'Making things from metal' },
-                { letter: 'D', text: 'Making things from cloth' }
-              ],
-              answer: 'A',
-              explanation: 'Pottery ማለት ከሸክላ (clay) ዕቃዎችን መሥራት ነው (ገጽ 132)። (ለልጅ፡ pottery = የሸክላ ሥራ)።'
-            },
-            {
-              id: 'eng-u10-mc11',
-              question: '21. Which pottery item is used for preparing coffee?',
-              amTranslation: 'ለቡና ዝግጅት የሚያገለግለው የሸክላ ዕቃ የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'Coffee pot (Jebena)' },
-                { letter: 'B', text: 'Clay tray' },
-                { letter: 'C', text: 'Flower pot (vase)' },
-                { letter: 'D', text: 'Water pot' }
-              ],
-              answer: 'A',
-              explanation: 'በገጽ 133 መሠረት coffee pot (Jebena) ለቡና ዝግጅት ያገለግላል (ለልጅ፡ ጀበና = ቡና ማፍላቻ)።'
-            },
-            {
-              id: 'eng-u10-mc12',
-              question: '22. What does "income" mean?',
-              amTranslation: '«income» ማለት ምን ማለት ነው?',
-              options: [
-                { letter: 'A', text: 'Money earned from work' },
-                { letter: 'B', text: 'A type of clay' },
-                { letter: 'C', text: 'A pottery tool' },
-                { letter: 'D', text: 'A kind of flower' }
-              ],
-              answer: 'A',
-              explanation: 'Income (ገቢ) ከሥራ የሚገኝ ገንዘብ ነው (ገጽ 127)። (ለልጅ፡ income = ገቢ።)'
-            },
-            {
-              id: 'eng-u10-mc13',
-              question: '23. What does "rural" mean?',
-              amTranslation: '«rural» ማለት ምን ማለት ነው?',
-              options: [
-                { letter: 'A', text: 'In the city' },
-                { letter: 'B', text: 'In the countryside' },
-                { letter: 'C', text: 'A type of pot' },
-                { letter: 'D', text: 'A pottery tool' }
-              ],
-              answer: 'B',
-              explanation: 'Rural (ገጠር) ማለት ከከተማ ውጭ ያለ ቦታ/አካባቢ ነው (ገጽ 127)። (ለልጅ፡ rural = ገጠር።)'
-            }
           ],
           shortAnswer: [
             {
@@ -5096,33 +4140,6 @@
               modelAnswer: 'ceremony for the dead (የቀብር ሥነ-ሥርዓት)',
               explanation: 'funeral ceremony = ceremony for the dead፤ wedding ceremony = ceremony for marriage (ገጽ 134)።'
             },
-            {
-              id: 'eng-u10-sa4',
-              prompt: '22. Name Woizero Haregua\'s two daughters from Page 132.',
-              amTranslation: 'ከገጽ 132 የወይዘሮ ሐረጓን ሁለት ሴት ልጆች ስም ጻፍ።',
-              type: 'shortAnswer',
-              acceptableAnswers: ['Debritu and Misanesh', 'Misanesh and Debritu', 'Debritu, Misanesh'],
-              modelAnswer: 'Debritu and Misanesh',
-              explanation: 'ደብሪቱ (9 ዓመት፣ 4ኛ ክፍል) እና ሚሳነሽ (5 ዓመት፣ 1ኛ ክፍል) የወይዘሮ ሐረጓ ልጆች ናቸው (ገጽ 132)።'
-            },
-            {
-              id: 'eng-u10-sa5',
-              prompt: '23. Fill in the blank: Woizero Haregua makes pots from ______ soil.',
-              amTranslation: 'ባዶ ቦታውን ሙላ፦ ወይዘሮ ሐረጓ ዕቃዎችን ከ______ አፈር ትሠራለች።',
-              type: 'fillBlank',
-              acceptableAnswers: ['clay'],
-              modelAnswer: 'clay',
-              explanation: 'በገጽ 132 መሠረት የሸክላ ዕቃዎች ከclay soil ይሠራሉ (clay)። (ለልጅ፡ clay = ሸክላ አፈር)።'
-            },
-            {
-              id: 'eng-u10-sa6',
-              prompt: '24. Complete with the comparative form: This clay pot is ______ (big) than that one.',
-              amTranslation: 'በማነጻጸሪያ ቅጽል ሙላ፦ ይህ የሸክላ ዕቃ ከዚያ ______ (big) ነው።',
-              type: 'fillBlank',
-              acceptableAnswers: ['bigger'],
-              modelAnswer: 'bigger',
-              explanation: '«big» አጭር ቅጽል ስለሆነ ፊደል ደግሞ «bigger» ይሆናል (ገጽ 135)። (ለልጅ፡ big → bigger።)'
-            }
           ]
         }
       }

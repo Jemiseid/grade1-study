@@ -261,7 +261,55 @@
               ],
               answer: 'A',
               explanation: 'እንግሊዝኛ አፍ መፍቻ ቋንቋቸው ከሆኑ ሰዎች ጋር ለመግባባት ስለሚፈልግ ነው።'
-            }
+            },
+            {
+              "id": "spoken-u1-mc-new1",
+              "question": "Your uncle's wife is your __________.",
+              "options": [
+                {
+                  "letter": "A",
+                  "text": "Aunt"
+                },
+                {
+                  "letter": "B",
+                  "text": "Niece"
+                },
+                {
+                  "letter": "C",
+                  "text": "Sister"
+                },
+                {
+                  "letter": "D",
+                  "text": "Cousin"
+                }
+              ],
+              "answer": "A",
+              "explanation": "Your uncle's wife is your aunt."
+            },
+            {
+              "id": "spoken-u1-mc-new2",
+              "question": "Your mother's brother is your __________.",
+              "options": [
+                {
+                  "letter": "A",
+                  "text": "Uncle"
+                },
+                {
+                  "letter": "B",
+                  "text": "Nephew"
+                },
+                {
+                  "letter": "C",
+                  "text": "Father"
+                },
+                {
+                  "letter": "D",
+                  "text": "Grandfather"
+                }
+              ],
+              "answer": "A",
+              "explanation": "Your mother's brother is your uncle."
+            },
           ],
           shortAnswer: [
             {
@@ -501,7 +549,55 @@
               ],
               answer: 'A',
               explanation: 'ሰላምታ በ2 ይከፈላል፦ Formal (መደበኛ) እና Informal (ኢ-መደበኛ)።'
-            }
+            },
+            {
+              "id": "spoken-u2-mc-new1",
+              "question": "Which greeting is used with a friend?",
+              "options": [
+                {
+                  "letter": "A",
+                  "text": "Good morning, Sir"
+                },
+                {
+                  "letter": "B",
+                  "text": "Hi, how are you?"
+                },
+                {
+                  "letter": "C",
+                  "text": "Good evening, Madam"
+                },
+                {
+                  "letter": "D",
+                  "text": "Dear Teacher"
+                }
+              ],
+              "answer": "B",
+              "explanation": "\"Hi, how are you?\" is an informal greeting used with friends."
+            },
+            {
+              "id": "spoken-u2-mc-new2",
+              "question": "When you meet your classmate in the morning, you can say:",
+              "options": [
+                {
+                  "letter": "A",
+                  "text": "Good morning, Madam"
+                },
+                {
+                  "letter": "B",
+                  "text": "Hi, how are you?"
+                },
+                {
+                  "letter": "C",
+                  "text": "Good evening, Sir"
+                },
+                {
+                  "letter": "D",
+                  "text": "How do you do, Sir?"
+                }
+              ],
+              "answer": "B",
+              "explanation": "With a classmate, an informal greeting such as \"Hi, how are you?\" is correct."
+            },
           ],
           shortAnswer: [
             {
@@ -720,7 +816,55 @@
               ],
               answer: 'A',
               explanation: 'ለብዙ ሰዎች «Are you...?» ሲጠየቅ «Yes, we are.» ብለን እንመልሳለን።'
-            }
+            },
+            {
+              "id": "spoken-u3-mc-new1",
+              "question": "\"Did you finish your homework?\" — Positive answer: \"__________.\"",
+              "options": [
+                {
+                  "letter": "A",
+                  "text": "Yes, I did."
+                },
+                {
+                  "letter": "B",
+                  "text": "No, I didn't."
+                },
+                {
+                  "letter": "C",
+                  "text": "Yes, I am."
+                },
+                {
+                  "letter": "D",
+                  "text": "No, I do."
+                }
+              ],
+              "answer": "A",
+              "explanation": "A positive answer to a \"Did\" question is \"Yes, I did.\""
+            },
+            {
+              "id": "spoken-u3-mc-new2",
+              "question": "\"Are you ready?\" — Negative answer: \"__________.\"",
+              "options": [
+                {
+                  "letter": "A",
+                  "text": "No, I am not."
+                },
+                {
+                  "letter": "B",
+                  "text": "Yes, I am."
+                },
+                {
+                  "letter": "C",
+                  "text": "No, I do not."
+                },
+                {
+                  "letter": "D",
+                  "text": "Yes, I do."
+                }
+              ],
+              "answer": "A",
+              "explanation": "A negative answer to an \"Are\" question is \"No, I am not.\""
+            },
           ],
           shortAnswer: [
             {
@@ -934,7 +1078,55 @@
               ],
               answer: 'A',
               explanation: '«Goodbye» መደበኛ ሲሆን «Bye» ኢ-መደበኛ ነው።'
-            }
+            },
+            {
+              "id": "spoken-u4-mc-new1",
+              "question": "Which expression is used to say goodbye to a friend in an informal way?",
+              "options": [
+                {
+                  "letter": "A",
+                  "text": "Goodbye, Sir"
+                },
+                {
+                  "letter": "B",
+                  "text": "See you later"
+                },
+                {
+                  "letter": "C",
+                  "text": "Good afternoon"
+                },
+                {
+                  "letter": "D",
+                  "text": "Thank you"
+                }
+              ],
+              "answer": "B",
+              "explanation": "\"See you later\" is an informal parting expression for friends."
+            },
+            {
+              "id": "spoken-u4-mc-new2",
+              "question": "Which of the following is a formal parting phrase?",
+              "options": [
+                {
+                  "letter": "A",
+                  "text": "Bye!"
+                },
+                {
+                  "letter": "B",
+                  "text": "See ya!"
+                },
+                {
+                  "letter": "C",
+                  "text": "Goodbye, Teacher."
+                },
+                {
+                  "letter": "D",
+                  "text": "Later."
+                }
+              ],
+              "answer": "C",
+              "explanation": "\"Goodbye, Teacher.\" is a formal way to say goodbye."
+            },
           ],
           shortAnswer: [
             {

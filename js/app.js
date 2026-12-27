@@ -344,8 +344,8 @@
       '<section class="hero-banner">' +
         '<div class="hero-brand-line"><span class="hero-monogram">ሰ</span><span>ሰዓድ ሐሰን ኢብራሂም</span></div>' +
         '<h1>የሰዓድ ሐሰን ኢብራሂም የጥናት ዌብሳይት</h1>' +
-        '<p class="hero-tagline">የ3ኛ ክፍል ሙሉ የጥናትና የፈተና መድረክ • 10 ትምህርቶች • 61 ምዕራፎች • ያለ ኢንተርኔት</p>' +
-        '<p>' + greeting + 'ያለ ኢንተርኔት በስልክም ሆነ በኮምፒውተር የሚሠራ፣ ወላጅ ልጁን በቀላሉ የሚያስጠናበትና እንደ መጽሐፍ የሚታተም ሙሉ የ10 ትምህርቶች (61 ምዕራፎች) የጥናት መድረክ። ' +
+        '<p class="hero-tagline">የ3ኛ ክፍል ሙሉ የጥናትና የፈተና መድረክ • 10 ትምህርቶች • 63 ምዕራፎች • ያለ ኢንተርኔት</p>' +
+        '<p>' + greeting + 'ያለ ኢንተርኔት በስልክም ሆነ በኮምፒውተር የሚሠራ፣ ወላጅ ልጁን በቀላሉ የሚያስጠናበትና እንደ መጽሐፍ የሚታተም ሙሉ የ10 ትምህርቶች (63 ምዕራፎች) የጥናት መድረክ። ' +
         'እስካሁን <strong>' + totals.done + ' / ' + totals.total + '</strong> ምዕራፎች (' + pct + '%) ተጠንተዋል።</p>' +
         '<div class="hero-actions">' +
           resumeBtn +
@@ -395,7 +395,7 @@
     html.push('</div>');
 
     if (registry.bonusBooks.length > 0) {
-      html.push('<h2 class="section-heading" style="margin-top:28px;">✨ ተጨማሪ ትምህርቶች (Spoken English፣ ICT እና አረብኛ — 7 ክፍሎች)</h2>');
+      html.push('<h2 class="section-heading" style="margin-top:28px;">✨ ተጨማሪ ትምህርቶች (Spoken English፣ ICT እና አረብኛ — 3 መጽሐፍት፣ 9 ምዕራፎች)</h2>');
       html.push('<div class="books-grid">');
       registry.bonusBooks.forEach(function (b) {
         html.push(buildBookCard(b, true));

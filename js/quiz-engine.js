@@ -71,8 +71,16 @@
     if (!normalized || !item.acceptableAnswers || !item.acceptableAnswers.length) return null;
     for (var i = 0; i < item.acceptableAnswers.length; i++) {
       var target = normalizeText(item.acceptableAnswers[i]);
-      if (normalized === target || normalized.indexOf(target) !== -1) {
-        return true;
+      if (!target) continue;
+      // Whole-word match only: "1" must not accept "10", but "3 ሺህ" still accepts "3".
+      if (normalized === target) return true;
+      var idx = normalized.indexOf(target);
+      while (idx !== -1) {
+        var before = idx === 0 ? '' : normalized.charAt(idx - 1);
+        var after = normalized.charAt(idx + target.length);
+        var isWordChar = function (ch) { return /[0-9A-Za-z\u1200-\u137F]/.test(ch); };
+        if ((!before || !isWordChar(before)) && (!after || !isWordChar(after))) return true;
+        idx = normalized.indexOf(target, idx + 1);
       }
     }
     return false;
