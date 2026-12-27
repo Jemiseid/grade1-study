@@ -1,2 +1,29 @@
-/freebuff-sites-build/
-/.netlify/
+# Dependencies
+node_modules/
+
+# Environment files (may contain secrets)
+.env
+.env.*
+!.env.example
+
+# Build output
+build/
+dist/
+out/
+.next/
+.cache/
+.parcel-cache/
+
+# Vercel local config
+.vercel/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
