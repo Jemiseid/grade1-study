@@ -1036,45 +1036,6 @@
               answer: 'C',
               explanation: 'የቁጥር ቁልፎች በሁለት ቦታ ይገኛሉ፦ ከፊደሎቹ በላይ ባለው መስመር እና በቀኝ በኩል ባለው Numeric Keypad ላይ!'
             },
-            {
-              id: 'ict3-q15',
-              question: 'Which key stops or cancels a running command or program?',
-              amTranslation: 'በስራ ላይ ያለን መመሪያ ወይም ፕሮግራም ለማስቆም የሚረዳው ቁልፍ የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'Enter Key' },
-                { letter: 'B', text: 'Esc Key' },
-                { letter: 'C', text: 'Caps Lock Key' },
-                { letter: 'D', text: 'Spacebar' }
-              ],
-              answer: 'B',
-              explanation: 'Esc (Escape) ቁልፍ በስራ ላይ ያለን መመሪያ ወይም ፕሮግራም ለማስቆም ይረዳል።'
-            },
-            {
-              id: 'ict3-q16',
-              question: 'Which key is used to start a new line while typing text?',
-              amTranslation: 'በጽሑፍ ሥራ ወቅት አዲስ መስመር ለመጀመር የሚረዳው ቁልፍ የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'Enter Key' },
-                { letter: 'B', text: 'Esc Key' },
-                { letter: 'C', text: 'Alt Key' },
-                { letter: 'D', text: 'Windows Key' }
-              ],
-              answer: 'A',
-              explanation: 'Enter (ኢንተር) ቁልፍ በጽሑፍ ሥራ ወቅት ወደ አዲስ መስመር ለመውረድ ያገለግላል።'
-            },
-            {
-              id: 'ict3-q17',
-              question: 'Which of the following is NOT an Output Device?',
-              amTranslation: 'ከሚከተሉት ውስጥ ውጤት መግለጫ አካል (Output Device) ያልሆነው የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'Monitor' },
-                { letter: 'B', text: 'Printer' },
-                { letter: 'C', text: 'Speaker' },
-                { letter: 'D', text: 'Mouse' }
-              ],
-              answer: 'D',
-              explanation: 'Mouse (ማውዝ) መረጃ መቀበያ (Input Device) እንጂ Output Device አይደለም።'
-            }
           ],
           shortAnswer: [
             {
@@ -1415,45 +1376,6 @@
               answer: 'A',
               explanation: 'ፋይልን ለመጀመሪያ ጊዜ ስምና ቦታ ሰጥተን ለማስቀመጥ «Save As» እንጠቀማለን።'
             },
-            {
-              id: 'ict4-q15',
-              question: 'Which Microsoft Office program is known as the "Word Processing & Publishing Program"?',
-              amTranslation: '«የጽሑፍ አቀናባሪና የሕትመት ሥራ ፕሮግራም» ተብሎ የሚጠራው የማይክሮሶፍት ኦፊስ ፕሮግራም የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'Microsoft Office Excel' },
-                { letter: 'B', text: 'Microsoft Office Access' },
-                { letter: 'C', text: 'Microsoft Office Word' },
-                { letter: 'D', text: 'Microsoft Office PowerPoint' }
-              ],
-              answer: 'C',
-              explanation: 'Microsoft Office Word የጽሑፍ አቀናባሪና የሕትመት ሥራ ፕሮግራም ይባላል።'
-            },
-            {
-              id: 'ict4-q16',
-              question: 'Which Microsoft Office program is used mainly for mathematical calculations?',
-              amTranslation: 'በዋናነት ሂሳባዊ ስሌቶችን ለመተግበር የሚያገለግለው የማይክሮሶፍት ኦፊስ ፕሮግራም የቱ ነው?',
-              options: [
-                { letter: 'A', text: 'Microsoft Office Word' },
-                { letter: 'B', text: 'Microsoft Office PowerPoint' },
-                { letter: 'C', text: 'Microsoft Office Excel' },
-                { letter: 'D', text: 'Windows Vista' }
-              ],
-              answer: 'C',
-              explanation: 'Microsoft Office Excel (የቀመር ፕሮግራም) ሂሳባዊ ስሌቶችን ለመተግበርና ግራፍ ለመሥራት ያገለግላል።'
-            },
-            {
-              id: 'ict4-q17',
-              question: 'What is the THIRD step in opening Microsoft Office Word?',
-              amTranslation: 'Microsoft Office Wordን ለመክፈት ሦስተኛው እርምጃ (Step 3) ምንድን ነው?',
-              options: [
-                { letter: 'A', text: 'Start' },
-                { letter: 'B', text: 'All Programs' },
-                { letter: 'C', text: 'Microsoft Office' },
-                { letter: 'D', text: 'Microsoft Office Word' }
-              ],
-              answer: 'C',
-              explanation: 'ቅደም ተከተሉ 1. Start → 2. All Programs → 3. Microsoft Office → 4. Microsoft Office Word ነው።'
-            }
           ],
           shortAnswer: [
             {
