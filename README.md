@@ -4,7 +4,7 @@ A static Grade 1 study and exam web app (PWA) in Amharic. It works offline after
 
 - **Student:** ዑበይዳ ሐሰን ኢብራሂም — **Grade 1 (የ1ኛ ክፍል)**
 - **Subjects:** 6 — ሒሳብ (10), እንግሊዝኛ (8), አማርኛ (10), አካባቢ ሳይንስ (5), ጤናና ሰውነት ማጎልመሻ (6), ሥነ-ጥበባት (5)
-- **Chapters:** 44 chapters, each with complete notes (Part 1 + Part 2) and a full exam (Part 3)
+- **Chapters:** 44 chapters, each with complete notes (ሙሉ ማብራሪያ) and a full chapter exam (የምዕራፉ ፈተና) — only these two options per chapter
 - **Hosting:** Vercel (build = syntax + data validation). No Netlify.
 - **Dependencies:** none (plain HTML, CSS and JavaScript)
 

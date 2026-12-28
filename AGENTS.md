@@ -6,7 +6,7 @@ Static website: **Grade 1** study and exam PWA for ዑበይዳ ሐሰን ኢብ
 
 - This is a **Grade 1** app — do not reintroduce previous-grade branding or content.
 - Keep exactly **6 subjects / 44 chapters**: ሒሳብ (10), እንግሊዝኛ (8), አማርኛ (10), አካባቢ ሳይንስ (5), ጤናና ሰውነት ማጎልመሻ (6), ሥነ-ጥበባት (5).
-- Keep complete notes per chapter (part1 + part2) and **36 questions per exam in all directions**: 8 true/false, 8 matching, 12 multiple-choice, 8 fill-in/short-answer.
+- Keep complete notes per chapter with only two chapter options (ሙሉ ማብራሪያ and የምዕራፉ ፈተና — there is no summary tab) and **36 questions per exam in all directions**: 8 true/false, 8 matching, 12 multiple-choice, 8 fill-in/short-answer.
 - Keep the day/night theme, the Amharic font, the responsive layout, the sequential ✓ progress tracker and the offline PWA behavior.
 - Do not use Netlify. Hosting stays GitHub Actions (CI) + Vercel / GitHub Pages as configured.
 - Do not put secrets or tokens in any file.

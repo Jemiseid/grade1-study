@@ -69,11 +69,6 @@ for (const book of books) {
     seenChapterIds.add(ch.id);
     if (ch.status !== 'ready') errors.push(`${where}: status is "${ch.status}", expected "ready".`);
 
-    const p1 = ch.part1 || {};
-    if (!isNonEmptyArray(p1.objectives) || p1.objectives.length < 3) errors.push(`${where}: part1.objectives weak.`);
-    if (!isNonEmptyArray(p1.mainTopics) || p1.mainTopics.length < 3) errors.push(`${where}: part1.mainTopics weak.`);
-    if (!isNonEmptyArray(p1.keyTerms) || p1.keyTerms.length < 3) errors.push(`${where}: part1.keyTerms weak.`);
-    if (!isNonEmptyArray(p1.examHighlights) || p1.examHighlights.length < 3) errors.push(`${where}: part1.examHighlights weak.`);
 
     const p2 = ch.part2 || {};
     if (!isNonEmptyArray(p2.sections) || p2.sections.length < 3) errors.push(`${where}: part2.sections weak.`);

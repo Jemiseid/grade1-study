@@ -83,7 +83,6 @@
       customSubject: '',
       isBilingual: false,
       notesText: '',
-      keyPointsText: '',
       attachedPdfId: '',
       attachedImageIds: [],
       tfList: [],
@@ -150,7 +149,6 @@
       customSubject: item.subjectId === 'other' ? (item.subjectName || '') : '',
       isBilingual: !!item.isBilingual,
       notesText: item.notesText || '',
-      keyPointsText: item.keyPointsText || '',
       attachedPdfId: item.attachedPdfId || '',
       attachedImageIds: Array.isArray(item.attachedImageIds) ? item.attachedImageIds.slice() : [],
       tfList: tfList,
@@ -237,15 +235,7 @@
         return obj;
       });
 
-    var keyLines = String(draft.keyPointsText || '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
     var noteParas = String(draft.notesText || '').split(/\r?\n\s*\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
-
-    var part1 = {
-      objectives: keyLines.length ? keyLines : ['ይህን ብጁ የጥናት ኖት እና ፈተና በጥንቃቄ ማጥናትና መሥራት።'],
-      mainTopics: [draft.title.trim()],
-      keyTerms: [],
-      examHighlights: keyLines
-    };
 
     var part2 = {
       sections: noteParas.length
@@ -267,11 +257,9 @@
       subjectName: subjectName,
       isBilingual: !!draft.isBilingual,
       notesText: draft.notesText || '',
-      keyPointsText: draft.keyPointsText || '',
       attachedPdfId: draft.attachedPdfId || '',
       attachedImageIds: Array.isArray(draft.attachedImageIds) ? draft.attachedImageIds.slice() : [],
       questionCount: totalQ,
-      part1: part1,
       part2: part2,
       part3: totalQ > 0 ? {
         title: draft.title.trim() + ' (' + totalQ + ' ጥያቄዎች)',
@@ -605,10 +593,6 @@
     html.push(
       '<div class="media-form-grid">' +
         '<div class="form-group">' +
-          '<label class="form-label">ዋና ዋና ነጥቦች (እያንዳንዱን ነጥብ በአዲስ መስመር ጻፍ — አማራጭ)</label>' +
-          '<textarea id="b-keypoints" class="form-textarea" placeholder="ነጥብ 1&#10;ነጥብ 2">' + esc(d.keyPointsText) + '</textarea>' +
-        '</div>' +
-        '<div class="form-group">' +
           '<label class="form-label">የጥናት ማስታወሻ / ኖት (አማራጭ)</label>' +
           '<textarea id="b-notes" class="form-textarea" placeholder="ሙሉ የጥናት ማብራሪያ እዚህ ይጻፉ...">' + esc(d.notesText) + '</textarea>' +
         '</div>' +
@@ -811,19 +795,7 @@
       html.push('</div>');
     }
 
-    // Study Notes & Key Points
-    if (item.keyPointsText && item.keyPointsText.trim()) {
-      var lines = item.keyPointsText.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
-      html.push(
-        '<div class="study-card">' +
-          '<h3>📌 ዋና ዋና ነጥቦች</h3>' +
-          '<ul style="padding-inline-start:22px;margin-bottom:0;">' +
-            lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') +
-          '</ul>' +
-        '</div>'
-      );
-    }
-
+    // Study Notes
     if (item.notesText && item.notesText.trim()) {
       html.push(
         '<div class="study-card">' +
@@ -916,7 +888,6 @@
     if ((el = container.querySelector('#b-subject'))) d.subjectId = el.value;
     if ((el = container.querySelector('#b-custom-subj'))) d.customSubject = el.value;
     if ((el = container.querySelector('#b-bilingual'))) d.isBilingual = el.checked;
-    if ((el = container.querySelector('#b-keypoints'))) d.keyPointsText = el.value;
     if ((el = container.querySelector('#b-notes'))) d.notesText = el.value;
     if ((el = container.querySelector('#b-attach-pdf'))) d.attachedPdfId = el.value;
     if ((el = container.querySelector('#b-match-exp'))) d.matchExplanation = el.value;
