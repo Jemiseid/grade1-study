@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
 
-  global.GRADE3_APP = global.GRADE3_APP || {
+  global.GRADE1_APP = global.GRADE1_APP || {
     books: [],
     bonusBooks: [],
 

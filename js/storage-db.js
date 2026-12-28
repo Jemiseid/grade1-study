@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
 
-  var DB_NAME = 'Grade3StudyVaultDB';
+  var DB_NAME = 'Grade1StudyVaultDB';
   var DB_VERSION = 1;
   var STORES = ['pdfs', 'images', 'customItems'];
 
@@ -185,7 +185,7 @@
     return (prefix || 'item') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
   }
 
-  global.Grade3VaultDB = {
+  global.Grade1VaultDB = {
     openDb: openDb,
     generateId: generateId,
     putPdf: function (item) { return putOne('pdfs', item); },

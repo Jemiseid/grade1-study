@@ -1624,19 +1624,19 @@ h1, h2, h3, h4, p, ul, ol {
    ========================================================================== */
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg-canvas: #0f172a;
-  --bg-card: #1e293b;
-  --bg-sidebar: #131d31;
-  --bg-muted: #243247;
-  --bg-hover: #2d3e56;
-  --ink: #f1f5f9;
-  --ink-secondary: #cbd5e1;
-  --ink-muted: #94a3b8;
-  --border: #334155;
-  --border-strong: #475569;
-  --accent: #2dd4bf;
-  --accent-dark: #5eead4;
-  --accent-soft: rgba(45, 212, 191, 0.14);
+  --bg-canvas: #071613;
+  --bg-card: #0d2420;
+  --bg-sidebar: #0a1f1b;
+  --bg-muted: #12312b;
+  --bg-hover: #174036;
+  --ink: #f2fbf7;
+  --ink-secondary: #c7e8dd;
+  --ink-muted: #8fb8ab;
+  --border: #1e463c;
+  --border-strong: #2b5f52;
+  --accent: #34d399;
+  --accent-dark: #6ee7b7;
+  --accent-soft: rgba(52, 211, 153, 0.14);
   --gold: #fbbf24;
   --gold-soft: rgba(245, 158, 11, 0.16);
   --success: #4ade80;
@@ -1653,7 +1653,7 @@ html[data-theme="dark"] {
 }
 
 html[data-theme="dark"] .sidebar-header {
-  background: #0d1526;
+  background: #061511;
 }
 
 html[data-theme="dark"] .sidebar-progress,
@@ -1666,11 +1666,11 @@ html[data-theme="dark"] .book-accordion-btn[aria-expanded="true"] {
 }
 
 html[data-theme="dark"] .progress-track {
-  background: #334155;
+  background: #173f37;
 }
 
 html[data-theme="dark"] .topbar {
-  background: rgba(15, 23, 42, 0.92);
+  background: rgba(7, 22, 19, 0.92);
 }
 
 html[data-theme="dark"] .tool-btn,
@@ -1725,7 +1725,7 @@ html[data-theme="dark"] .brand-badge {
 }
 
 html[data-theme="dark"] .hero-banner {
-  background: linear-gradient(135deg, #0d4f48 0%, #163b5c 100%);
+  background: linear-gradient(135deg, #0b3d34 0%, #0f5132 55%, #14532d 100%);
 }
 
 html[data-theme="dark"] .hero-btn.solid {
@@ -2366,5 +2366,140 @@ html[data-theme="dark"] .status-badge.bonus {
 
   .user-chip-name {
     max-width: 84px;
+  }
+}
+
+/* Grade 1 sequential progress tracker + lock marks */
+.lock-badge {
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.complete-toggle-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.progress-report-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 18px 20px;
+  margin-bottom: 22px;
+}
+
+.progress-report-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.progress-report-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.progress-report-total {
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.progress-report-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: start;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.progress-report-row:hover {
+  background: var(--bg-hover);
+}
+
+.progress-report-num {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.progress-report-icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.progress-report-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.progress-report-title {
+  font-weight: 700;
+}
+
+.progress-report-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.progress-report-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.progress-report-next {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progress-report-done {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--success);
+}
+
+.progress-report-count {
+  font-weight: 800;
+  color: var(--ink-secondary);
+  flex-shrink: 0;
+}
+
+.progress-report-note {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 560px) {
+  .progress-report-next {
+    white-space: normal;
   }
 }

@@ -1,7 +1,7 @@
-/* Service Worker for Grade 3 Complete Study & Exam PWA (100% Offline Support + Auto Update) */
+/* Service Worker for Ubaidah Hasan Ibrahim Grade 1 Study & Exam PWA (100% Offline Support + Auto Update) */
 'use strict';
 
-var CACHE_NAME = 'grade3-study-pwa-g1host-v4';
+var CACHE_NAME = 'grade1-study-pwa-v5';
 
 var CORE_ASSETS = [
   './',
@@ -14,16 +14,12 @@ var CORE_ASSETS = [
   './icons/icon-192.svg',
   './icons/icon-512.svg',
   './data/registry.js',
-  './data/moral.js',
-  './data/pva.js',
-  './data/hpe.js',
-  './data/es.js',
   './data/maths.js',
-  './data/amharic.js',
   './data/english.js',
-  './data/spoken-english.js',
-  './data/ict.js',
-  './data/arabic.js',
+  './data/amharic.js',
+  './data/es.js',
+  './data/hpe.js',
+  './data/arts.js',
   './js/storage-db.js',
   './js/auth.js',
   './js/quiz-engine.js',

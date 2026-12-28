@@ -24,7 +24,7 @@
   };
 
   function esc(str) {
-    return global.Grade3Quiz ? global.Grade3Quiz.escapeHtml(str) : String(str || '');
+    return global.Grade1Quiz ? global.Grade1Quiz.escapeHtml(str) : String(str || '');
   }
 
   function formatBytes(bytes) {
@@ -50,8 +50,8 @@
 
   function getSubjectChoices() {
     var list = [];
-    if (global.GRADE3_APP && global.GRADE3_APP.getAllBooks) {
-      global.GRADE3_APP.getAllBooks().forEach(function (b) {
+    if (global.GRADE1_APP && global.GRADE1_APP.getAllBooks) {
+      global.GRADE1_APP.getAllBooks().forEach(function (b) {
         list.push({ id: b.id, name: b.title });
       });
     }
@@ -162,7 +162,7 @@
   }
 
   function draftToCustomItem(draft, user) {
-    var id = draft.id || global.Grade3VaultDB.generateId('cexam');
+    var id = draft.id || global.Grade1VaultDB.generateId('cexam');
     var letters = draft.isBilingual ? ['A', 'B', 'C', 'D'] : ['ሀ', 'ለ', 'ሐ', 'መ'];
     var subjectName = getSubjectName(draft.subjectId, draft.customSubject);
 
@@ -288,13 +288,13 @@
   }
 
   function loadAllFromDb() {
-    if (!global.Grade3VaultDB) {
+    if (!global.Grade1VaultDB) {
       return Promise.resolve();
     }
     return Promise.all([
-      global.Grade3VaultDB.getAllPdfs(),
-      global.Grade3VaultDB.getAllImages(),
-      global.Grade3VaultDB.getAllCustomItems()
+      global.Grade1VaultDB.getAllPdfs(),
+      global.Grade1VaultDB.getAllImages(),
+      global.Grade1VaultDB.getAllCustomItems()
     ]).then(function (res) {
       mcState.pdfs = res[0] || [];
       mcState.images = res[1] || [];
@@ -988,12 +988,12 @@
       container.innerHTML = html.join('');
       bindMediaEvents(container, user, hooks);
 
-      // If running a custom exam, mount Grade3Quiz right inside
+      // If running a custom exam, mount Grade1Quiz right inside
       if (mcState.subTab === 'exams' && mcState.activeRunnerId) {
         var activeItem = mcState.customItems.find(function (x) { return x.id === mcState.activeRunnerId; });
         var quizRoot = container.querySelector('#custom-exam-quiz-root');
-        if (activeItem && activeItem.part3 && quizRoot && global.Grade3Quiz) {
-          global.Grade3Quiz.renderExam(quizRoot, activeItem, {
+        if (activeItem && activeItem.part3 && quizRoot && global.Grade1Quiz) {
+          global.Grade1Quiz.renderExam(quizRoot, activeItem, {
             answersHidden: hooks.getAnswersHidden ? hooks.getAnswersHidden() : true,
             isBilingual: !!activeItem.isBilingual,
             onSubmitScore: function (score) {
@@ -1050,7 +1050,7 @@
         var file = fileInp && fileInp.files ? fileInp.files[0] : null;
         if (!title || !file) return;
         var rec = {
-          id: global.Grade3VaultDB.generateId('pdf'),
+          id: global.Grade1VaultDB.generateId('pdf'),
           title: title,
           subjectId: subjId,
           subjectName: getSubjectName(subjId, customSubj),
@@ -1062,7 +1062,7 @@
           createdAt: Date.now(),
           ownerId: user ? user.id : 'guest'
         };
-        global.Grade3VaultDB.putPdf(rec).then(function () {
+        global.Grade1VaultDB.putPdf(rec).then(function () {
           notify('📕 ፒዲኤፉ በተሳካ ሁኔታ ተጭኗል!');
           render(container, hooks);
         });
@@ -1096,7 +1096,7 @@
       btn.addEventListener('click', function () {
         var pid = btn.getAttribute('data-del-pdf');
         if (!global.confirm('ይህን የPDF ፋይል መሰረዝ ይፈልጋሉ?')) return;
-        global.Grade3VaultDB.deletePdf(pid).then(function () {
+        global.Grade1VaultDB.deletePdf(pid).then(function () {
           notify('🗑️ ፒዲኤፉ ተሰርዟል።');
           render(container, hooks);
         });
@@ -1123,8 +1123,8 @@
         var files = fileInp && fileInp.files ? Array.from(fileInp.files) : [];
         if (!titleBase || !files.length) return;
         var tasks = files.map(function (file, i) {
-          return global.Grade3VaultDB.putImage({
-            id: global.Grade3VaultDB.generateId('img') + i,
+          return global.Grade1VaultDB.putImage({
+            id: global.Grade1VaultDB.generateId('img') + i,
             title: files.length > 1 ? (titleBase + ' (' + (i + 1) + ')') : titleBase,
             subjectId: subjId,
             subjectName: getSubjectName(subjId, customSubj),
@@ -1165,7 +1165,7 @@
       btn.addEventListener('click', function () {
         var iid = btn.getAttribute('data-del-img');
         if (!global.confirm('ይህን ፎቶ መሰረዝ ይፈልጋሉ?')) return;
-        global.Grade3VaultDB.deleteImage(iid).then(function () {
+        global.Grade1VaultDB.deleteImage(iid).then(function () {
           notify('🗑️ ፎቶው ተሰርዟል።');
           render(container, hooks);
         });
@@ -1217,7 +1217,7 @@
       btn.addEventListener('click', function () {
         var cid = btn.getAttribute('data-del-custom');
         if (!global.confirm('ይህን ብጁ ፈተና / ኖት መሰረዝ ይፈልጋሉ?')) return;
-        global.Grade3VaultDB.deleteCustomItem(cid).then(function () {
+        global.Grade1VaultDB.deleteCustomItem(cid).then(function () {
           notify('🗑️ ተሰርዟል።');
           render(container, hooks);
         });
@@ -1356,7 +1356,7 @@
           return;
         }
         var built = draftToCustomItem(mcState.draft, user);
-        global.Grade3VaultDB.putCustomItem(built).then(function () {
+        global.Grade1VaultDB.putCustomItem(built).then(function () {
           mcState.builderOpen = false;
           mcState.draft = null;
           notify('✅ «' + built.title + '» በተሳካ ሁኔታ ተቀምጧል!');
@@ -1420,7 +1420,7 @@
     }
   }
 
-  global.Grade3MediaCenter = {
+  global.Grade1MediaCenter = {
     render: render,
     bindGlobalModals: bindGlobalModals,
     setSubTab: function (tab) {

@@ -1,13 +1,13 @@
 (function (global) {
   'use strict';
 
-  var PROGRESS_KEY = 'grade3_study_progress_v1';
-  var PREFS_KEY = 'grade3_prefs_v1';
+  var PROGRESS_KEY = 'grade1_study_progress_v1';
+  var PREFS_KEY = 'grade1_prefs_v1';
 
-  var registry = global.GRADE3_APP;
-  var quizEngine = global.Grade3Quiz;
-  var authApi = global.Grade3Auth;
-  var mediaCenter = global.Grade3MediaCenter;
+  var registry = global.GRADE1_APP;
+  var quizEngine = global.Grade1Quiz;
+  var authApi = global.Grade1Auth;
+  var mediaCenter = global.Grade1MediaCenter;
   var escapeHtml = quizEngine.escapeHtml;
   var safeRichHtml = quizEngine.safeRichHtml;
   var deferredInstallPrompt = null;
@@ -24,7 +24,7 @@
     expandedBooks: {},
     answersHidden: true,
     fontSize: 'md',
-    theme: 'light',
+    theme: 'dark',
     lastView: null
   };
 
@@ -48,7 +48,7 @@
       var p = data.prefs || {};
       state.answersHidden = typeof p.answersHidden === 'boolean' ? p.answersHidden : true;
       state.fontSize = (p.fontSize === 'sm' || p.fontSize === 'md' || p.fontSize === 'lg') ? p.fontSize : 'md';
-      state.theme = p.theme === 'dark' ? 'dark' : 'light';
+      state.theme = p.theme === 'light' ? 'light' : 'dark';
       state.lastView = (p.lastView && p.lastView.bookId) ? p.lastView : null;
     }
 
@@ -84,7 +84,7 @@
     var isDark = state.theme === 'dark';
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
     var metaTheme = document.getElementById('meta-theme-color');
-    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f172a' : '#0f6b5e');
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#071613' : '#0f6b5e');
     var btn = document.getElementById('theme-toggle-btn');
     if (btn) {
       btn.textContent = isDark ? '☀️' : '🌙';
@@ -141,6 +141,88 @@
     });
     return { total: total, done: done };
   }
+  // Sequential tick progress: a chapter can only be ticked after all previous chapters in the same subject are complete.
+  function getChapterIndex(book, chapterId) {
+    if (!book || !book.chapters) return -1;
+    for (var i = 0; i < book.chapters.length; i++) {
+      if (book.chapters[i].id === chapterId) return i;
+    }
+    return -1;
+  }
+
+  function isChapterUnlocked(book, chapterId) {
+    if (!book || !book.chapters) return false;
+    var idx = getChapterIndex(book, chapterId);
+    if (idx <= 0) return true;
+    for (var i = 0; i < idx; i++) {
+      if (!state.completed[book.chapters[i].id]) return false;
+    }
+    return true;
+  }
+
+  function getNextIncompleteChapter(book) {
+    if (!book || !book.chapters) return null;
+    for (var i = 0; i < book.chapters.length; i++) {
+      if (!state.completed[book.chapters[i].id]) return book.chapters[i];
+    }
+    return null;
+  }
+
+  function markChapterComplete(book, chapter, value) {
+    if (!book || !chapter) return false;
+    if (value) {
+      if (!isChapterUnlocked(book, chapter.id)) {
+        showToast('🔒 በቅደም ተከተል፦ መጀመሪያ ቀዳሚ ምዕራፎችን አጠናቅቅ።');
+        return false;
+      }
+      state.completed[chapter.id] = true;
+    } else {
+      var idx = getChapterIndex(book, chapter.id);
+      (book.chapters || []).forEach(function (ch, i) {
+        if (i >= idx) delete state.completed[ch.id];
+      });
+    }
+    saveProgress();
+    return true;
+  }
+
+  function buildProgressReportHtml() {
+    var totals = countCoreTotals();
+    var pct = totals.total > 0 ? Math.round((totals.done / totals.total) * 100) : 0;
+    var rows = [];
+    registry.books.forEach(function (book, idx) {
+      var prog = countBookProgress(book);
+      var allDone = prog.total > 0 && prog.done === prog.total;
+      var next = getNextIncompleteChapter(book);
+      var rowPct = prog.total > 0 ? Math.round((prog.done / prog.total) * 100) : 0;
+      var statusHtml = allDone
+        ? '<span class="progress-report-done">✓ ተጠናቋል</span>'
+        : '<span class="progress-report-next">' + (prog.done > 0 ? 'ቀጣይ፦ ' : 'እዚህ ጀምር፦ ') + escapeHtml(next ? next.title : '') + '</span>';
+      rows.push(
+        '<button type="button" class="progress-report-row" data-open-book="' + escapeHtml(book.id) + '">' +
+          '<span class="progress-report-num">' + (idx + 1) + '</span>' +
+          '<span class="progress-report-icon">' + escapeHtml(book.icon || '📘') + '</span>' +
+          '<span class="progress-report-main">' +
+            '<span class="progress-report-title">' + escapeHtml(book.title) + '</span>' +
+            '<span class="progress-report-bar"><span style="width:' + rowPct + '%;"></span></span>' +
+            statusHtml +
+          '</span>' +
+          '<span class="progress-report-count">' + prog.done + '/' + prog.total + '</span>' +
+        '</button>'
+      );
+    });
+    return (
+      '<section class="progress-report-card">' +
+        '<div class="progress-report-head">' +
+          '<h2>📈 የእድገት ሪፖርት — በቅደም ተከተል</h2>' +
+          '<span class="progress-report-total">' + totals.done + ' / ' + totals.total + ' (' + pct + '%)</span>' +
+        '</div>' +
+        rows.join('') +
+        '<p class="progress-report-note">በየትምህርቱ ውስጥ ምዕራፎቹን በተራ ጀምሮ አጠናቅቅ፤ የምዕራፉ ፈተና ከ75% በላይ ስታርም ምዕራፉ በራሱ ✓ ይምረቃል።</p>' +
+      '</section>'
+    );
+  }
+
 
   function applyFontSize() {
     document.documentElement.setAttribute('data-font-size', state.fontSize);
@@ -224,13 +306,14 @@
       (book.chapters || []).forEach(function (ch) {
         var isCurrent = state.view === 'chapter' && state.bookId === book.id && state.chapterId === ch.id;
         var isDone = !!state.completed[ch.id];
+        var isUnlocked = isChapterUnlocked(book, ch.id);
         var isReady = ch.status === 'ready';
         out.push(
           '<li>' +
             '<button type="button" class="chapter-nav-btn' + (isCurrent ? ' active' : '') + '" data-open-chapter="' + escapeHtml(book.id + '|' + ch.id) + '">' +
               '<span>' + escapeHtml(ch.title) + '</span>' +
               '<span class="chapter-status-marks">' +
-                (isDone ? '<span class="done-badge" title="የተጠና ምዕራፍ">✓</span>' : '') +
+                (isDone ? '<span class="done-badge" title="የተጠና ምዕራፍ">✓</span>' : (!isUnlocked ? '<span class="lock-badge" title="በቅደም ተከተል፦ ቀዳሚ ምዕራፎችን አጠናቅቅ">🔒</span>' : '')) +
                 '<span class="toc-dot' + (isReady ? ' ready' : '') + '" title="' + (isReady ? 'ሙሉ ይዘት ዝግጁ' : 'ማውጫ ተዘጋጅቷል') + '"></span>' +
               '</span>' +
             '</button>' +
@@ -242,13 +325,13 @@
       return out.join('');
     }
 
-    html.push('<div class="nav-section-label">ዋና የ3ኛ ክፍል መጽሐፍት (7)</div>');
+    html.push('<div class="nav-section-label">ዋና የ1ኛ ክፍል መጽሐፍት (' + registry.books.length + ')</div>');
     registry.books.forEach(function (book) {
       html.push(buildBookGroup(book));
     });
 
     if (registry.bonusBooks.length > 0) {
-      html.push('<div class="nav-section-label">ተጨማሪ ትምህርቶች (3)</div>');
+      html.push('<div class="nav-section-label">ተጨማሪ ትምህርቶች (' + registry.bonusBooks.length + ')</div>');
       registry.bonusBooks.forEach(function (book) {
         html.push(buildBookGroup(book));
       });
@@ -342,10 +425,10 @@
     var greeting = state.user ? ('ሰላም ' + escapeHtml(state.user.fullName) + ' — ') : '';
     html.push(
       '<section class="hero-banner">' +
-        '<div class="hero-brand-line"><span class="hero-monogram">ሰ</span><span>ሰዓድ ሐሰን ኢብራሂም</span></div>' +
-        '<h1>የሰዓድ ሐሰን ኢብራሂም የጥናት ዌብሳይት</h1>' +
-        '<p class="hero-tagline">የ3ኛ ክፍል ሙሉ የጥናትና የፈተና መድረክ • 10 ትምህርቶች • 63 ምዕራፎች • ያለ ኢንተርኔት</p>' +
-        '<p>' + greeting + 'ያለ ኢንተርኔት በስልክም ሆነ በኮምፒውተር የሚሠራ፣ ወላጅ ልጁን በቀላሉ የሚያስጠናበትና እንደ መጽሐፍ የሚታተም ሙሉ የ10 ትምህርቶች (63 ምዕራፎች) የጥናት መድረክ። ' +
+        '<div class="hero-brand-line"><span class="hero-monogram">ዑ</span><span>ዑበይዳ ሐሰን ኢብራሂም</span></div>' +
+        '<h1>የዑበይዳ ሐሰን ኢብራሂም የ1ኛ ክፍል ጥናትና ፈተና</h1>' +
+        '<p class="hero-tagline">የ1ኛ ክፍል ሙሉ የጥናትና የፈተና መድረክ • ' + registry.books.length + ' ትምህርቶች • ' + totals.total + ' ምዕራፎች • ያለ ኢንተርኔት</p>' +
+        '<p>' + greeting + 'ያለ ኢንተርኔት በስልክም ሆነ በኮምፒውተር የሚሠራ፣ ወላጅ ልጁን በቀላሉ የሚያስጠናበትና እንደ መጽሐፍ የሚታተም ሙሉ የ' + registry.books.length + ' ትምህርቶች (' + totals.total + ' ምዕራፎች) የጥናት መድረክ። ' +
         'እስካሁን <strong>' + totals.done + ' / ' + totals.total + '</strong> ምዕራፎች (' + pct + '%) ተጠንተዋል።</p>' +
         '<div class="hero-actions">' +
           resumeBtn +
@@ -354,6 +437,8 @@
         '</div>' +
       '</section>'
     );
+
+    html.push(buildProgressReportHtml());
 
     function buildBookCard(book, isBonus) {
       var prog = countBookProgress(book);
@@ -364,7 +449,7 @@
           ? '<span class="status-badge ready">' + readyCount + '/' + prog.total + ' ምዕራፎች ዝግጁ</span>'
           : isBonus
             ? '<span class="status-badge bonus">በኋላ የሚጨመር</span>'
-            : '<span class="status-badge">ማውጫ ተዘጋጅቷል (ደረጃ 3)</span>';
+            : '<span class="status-badge">ማውጫ ተዘጋጅቷል</span>';
 
       return (
         '<article class="book-card" style="border-top-color:' + escapeHtml(book.color || '#0f6b5e') + ';">' +
@@ -387,7 +472,7 @@
       );
     }
 
-    html.push('<h2 class="section-heading">📚 ዋና የ3ኛ ክፍል መማሪያ መጽሐፍት (7 መጽሐፍት — 54 ምዕራፎች)</h2>');
+    html.push('<h2 class="section-heading">📚 ዋና የ1ኛ ክፍል መማሪያ መጽሐፍት (' + registry.books.length + ' ትምህርቶች — ' + totals.total + ' ምዕራፎች)</h2>');
     html.push('<div class="books-grid">');
     registry.books.forEach(function (b) {
       html.push(buildBookCard(b, false));
@@ -395,7 +480,7 @@
     html.push('</div>');
 
     if (registry.bonusBooks.length > 0) {
-      html.push('<h2 class="section-heading" style="margin-top:28px;">✨ ተጨማሪ ትምህርቶች (Spoken English፣ ICT እና አረብኛ — 3 መጽሐፍት፣ 9 ምዕራፎች)</h2>');
+      html.push('<h2 class="section-heading" style="margin-top:28px;">✨ ተጨማሪ ትምህርቶች (' + registry.bonusBooks.length + ' መጽሐፍት)</h2>');
       html.push('<div class="books-grid">');
       registry.bonusBooks.forEach(function (b) {
         html.push(buildBookCard(b, true));
@@ -456,6 +541,7 @@
     html.push('<div class="toc-list-grid">');
     (book.chapters || []).forEach(function (ch) {
       var isDone = !!state.completed[ch.id];
+      var isUnlocked = isChapterUnlocked(book, ch.id);
       var subHtml = '';
       if (ch.tocSubtopics && ch.tocSubtopics.length) {
         subHtml = '<ul class="toc-subtopics-ul">' + ch.tocSubtopics.map(function (s) {
@@ -466,7 +552,7 @@
         '<div class="toc-chapter-card">' +
           '<div class="toc-chapter-head">' +
             '<div>' +
-              '<h3>' + escapeHtml(ch.title) + (isDone ? ' <span class="done-badge">✓ ተጠንቷል</span>' : '') + '</h3>' +
+              '<h3>' + escapeHtml(ch.title) + (isDone ? ' <span class="done-badge">✓ ተጠንቷል</span>' : (!isUnlocked ? ' <span class="lock-badge" title="በቅደም ተከተል፦ ቀዳሚ ምዕራፎችን አጠናቅቅ">🔒</span>' : '')) + '</h3>' +
               '<small style="color:var(--ink-muted);">' + escapeHtml(ch.pageRange || '') + '</small>' +
             '</div>' +
             '<button type="button" class="tool-btn primary" data-open-chapter="' + escapeHtml(book.id + '|' + ch.id) + '">ምዕራፉን ክፈት →</button>' +
@@ -502,8 +588,8 @@
     return (
       '<div class="study-card">' +
         '<div class="block-callout warning">' +
-          '<strong>📘 የደረጃ 3 ይዘት በዝግጅት ላይ ነው (' + escapeHtml(tabLabel) + ')</strong>' +
-          '<p style="margin:6px 0 0;">ይህ ምዕራፍ በአሁኑ ጊዜ የደረጃ 2 አወቃቀሩና ትክክለኛው የመጽሐፍ ማውጫው ብቻ ተዘጋጅቷል። የደረጃ 2ን ዲዛይን እንዳጸደቁልን፣ በደረጃ 3 ውስጥ ሙሉውን የመጽሐፉን ጽሑፍ ከ<code>' + escapeHtml(book.sourcePdf || '') + '</code> ገጽ በገጽ እያወጣን 3ቱንም ክፍሎች (ዋና ነጥቦች፣ ሙሉ ኖት እና 20–30 ጥያቄዎች) እንሞላለን።</p>' +
+          '<strong>📘 ይዘቱ በዝግጅት ላይ ነው (' + escapeHtml(tabLabel) + ')</strong>' +
+          '<p style="margin:6px 0 0;">ይህ ምዕራፍ ገና ሙሉ ኖትና ፈተና የለውም፤ የማውጫው ንዑስ ርዕሶች ብቻ ታይተዋል። ሙሉውን የመጽሐፉን ጽሑፍ ከ<code>' + escapeHtml(book.sourcePdf || '') + '</code> ገጽ በገጽ እያወጣን ክፍሎቹን (ዋና ነጥቦች፣ ሙሉ ኖት እና ፈተና) እንሞላለን።</p>' +
         '</div>' +
         listHtml +
       '</div>'
@@ -692,6 +778,7 @@
 
   function renderChapterView(main, book, chapter) {
     var isDone = !!state.completed[chapter.id];
+    var isUnlocked = isChapterUnlocked(book, chapter.id);
     var chapters = book.chapters || [];
     var idx = -1;
     for (var i = 0; i < chapters.length; i++) {
@@ -715,8 +802,9 @@
             '<h1>' + escapeHtml(chapter.title) + '</h1>' +
             (chapter.englishTitle ? '<div class="chapter-en-title">' + escapeHtml(chapter.englishTitle) + '</div>' : '') +
           '</div>' +
-          '<button type="button" class="complete-toggle-btn' + (isDone ? ' completed' : '') + '" data-toggle-complete="1">' +
-            (isDone ? '✅ የተጠና ምዕራፍ (ተጠናቋል)' : '⬜ የተጠና ምዕራፍ ብለህ ምልክት አድርግ') +
+          '<button type="button" class="complete-toggle-btn' + (isDone ? ' completed' : '') + '" data-toggle-complete="1"' +
+            (!isDone && !isUnlocked ? ' disabled aria-disabled="true" title="በቅደም ተከተል፦ መጀመሪያ ቀዳሚ ምዕራፎችን አጠናቅቅ"' : '') + '>' +
+            (isDone ? '✅ የተጠና ምዕራፍ (ተጠናቋል)' : (!isUnlocked ? '🔒 በቅደም ተከተል አጠናቅቅ' : '⬜ የተጠና ምዕራፍ ብለህ ምልክት አድርግ')) +
           '</button>' +
         '</div>' +
       '</div>'
@@ -771,6 +859,11 @@
                 pct: score.pct
               });
             }
+            if (score.pct >= 75 && !state.completed[chapter.id] && isChapterUnlocked(book, chapter.id)) {
+              markChapterComplete(book, chapter, true);
+              renderSidebar();
+              showToast('✓ ምዕራፍ ተጠናቋል፦ ' + chapter.title);
+            }
           }
         });
       }
@@ -789,12 +882,7 @@
     var compBtn = main.querySelector('[data-toggle-complete]');
     if (compBtn) {
       compBtn.addEventListener('click', function () {
-        if (state.completed[chapter.id]) {
-          delete state.completed[chapter.id];
-        } else {
-          state.completed[chapter.id] = true;
-        }
-        saveProgress();
+        markChapterComplete(book, chapter, !state.completed[chapter.id]);
         renderAll();
       });
     }
@@ -1030,7 +1118,7 @@
       (chapter.tocSubtopics || []).forEach(function (s) {
         html.push('<li>' + escapeHtml(s) + '</li>');
       });
-      html.push('</ul><p style="font-size:9.5pt;color:#555;">ማሳሰቢያ፡ ሙሉው ኖት እና ፈተና በደረጃ 3 ይሞላል።</p></div>');
+      html.push('</ul><p style="font-size:9.5pt;color:#555;">ማሳሰቢያ፡ ሙሉው ኖት እና ፈተና በዝግጅት ላይ ነው።</p></div>');
       html.push('</section>');
       return html.join('');
     }
@@ -1177,7 +1265,7 @@
       // Entire Book Cover + TOC + Chapters
       html.push(
         '<div class="print-cover">' +
-          '<div style="font-size:12pt;margin-bottom:10px;">የ3ኛ ክፍል ሙሉ የጥናትና የፈተና መጽሐፍ</div>' +
+          '<div style="font-size:12pt;margin-bottom:10px;">የ1ኛ ክፍል ሙሉ የጥናትና የፈተና መጽሐፍ</div>' +
           '<h1>' + escapeHtml(book.title) + '</h1>' +
           '<div class="print-subtitle">' + escapeHtml(book.subtitle || '') + '</div>' +
           '<div style="font-size:11pt;">ያለ ኢንተርኔት ለወላጅና ለተማሪ የተዘጋጀ የጥናት ኖት እና የምዕራፍ ፈተናዎች</div>' +
@@ -1416,7 +1504,7 @@
           var url = URL.createObjectURL(blob);
           var a = document.createElement('a');
           a.href = url;
-          a.download = 'grade3-study-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+          a.download = 'grade1-study-backup-' + new Date().toISOString().slice(0, 10) + '.json';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);

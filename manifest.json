@@ -1,14 +1,14 @@
 {
-  "name": "ሰዓድ ሐሰን ኢብራሂም — የ3ኛ ክፍል ጥናትና ፈተና",
-  "short_name": "ሰዓድ ጥናት",
-  "description": "የሰዓድ ሐሰን ኢብራሂም የ3ኛ ክፍል መማሪያ መጽሐፍት ኖት፣ መስተጋብራዊ ፈተናዎች፣ ፒዲኤፍ/ምስል ማዕከል እና ፈተና መጨመሪያ ዌብ-አፕ።",
+  "name": "የዑበይዳ ሐሰን ኢብራሂም የ1ኛ ክፍል ጥናትና ፈተና",
+  "short_name": "ዑበይዳ ጥናት",
+  "description": "ያለ ኢንተርኔት የሚሠራ የዑበይዳ ሐሰን ኢብራሂም የ1ኛ ክፍል ሙሉ የጥናትና የፈተና PWA መድረክ — 6 ትምህርቶች፣ 44 ምዕራፎች",
   "lang": "am",
   "dir": "ltr",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#faf8f4",
+  "background_color": "#071613",
   "theme_color": "#0f6b5e",
   "categories": ["education", "books"],
   "icons": [

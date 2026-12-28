@@ -2,7 +2,7 @@
   "name": "grade1-study",
   "version": "1.0.0",
   "private": true,
-  "description": "Static study and exam PWA. No runtime dependencies; deployed to Vercel.",
+  "description": "Ubaidah Hasan Ibrahim Grade 1 study and exam PWA (6 subjects, 44 chapters). No runtime dependencies; deployed to Vercel.",
   "scripts": {
     "check": "node scripts/check.js",
     "build": "node scripts/check.js"
