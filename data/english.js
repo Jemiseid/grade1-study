@@ -26,63 +26,6 @@
         "1.4 Talking About Family in Sentences (በዓረፍተ ነገር ስለ ቤተሰብ መናገር)",
         "1.5 Summary and Common Mistakes (ማጠቃለያ እና የተለመዱ ስህተቶች)"
       ],
-      "part1": {
-        "objectives": [
-          "«ሰላምታ (Greetings)»ን መረዳትና በተግባር መግለጽ መቻል።",
-          "«1.1 Greetings and Self-Introduction (ሰላምታ እና ራስን ማስተዋወቅ)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።",
-          "«1.2 Family Members (የቤተሰብ አባላት)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።",
-          "«1.3 Pronouns and Possessives (He/She/It, My/Your/His/Her)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።"
-        ],
-        "mainTopics": [
-          "1.1 Greetings and Self-Introduction (ሰላምታ እና ራስን ማስተዋወቅ)",
-          "1.2 Family Members (የቤተሰብ አባላት)",
-          "1.3 Pronouns and Possessives (He/She/It, My/Your/His/Her)",
-          "1.4 Talking About Family in Sentences (በዓረፍተ ነገር ስለ ቤተሰብ መናገር)",
-          "1.5 Summary and Common Mistakes (ማጠቃለያ እና የተለመዱ ስህተቶች)"
-        ],
-        "keyTerms": [
-          {
-            "term": "father",
-            "definition": "አባት"
-          },
-          {
-            "term": "mother",
-            "definition": "እናት"
-          },
-          {
-            "term": "brother",
-            "definition": "ወንድም"
-          },
-          {
-            "term": "sister",
-            "definition": "እህት"
-          },
-          {
-            "term": "grandmother",
-            "definition": "አያት (ሴት)"
-          },
-          {
-            "term": "uncle",
-            "definition": "አጎት"
-          },
-          {
-            "term": "Good morning",
-            "definition": "እንደምን አደሩ (ጠዋት)"
-          },
-          {
-            "term": "Good afternoon",
-            "definition": "እንደምን ዋሉ (ከሰዓት)"
-          }
-        ],
-        "examHighlights": [
-          "Greetings ሰላምታ ለመስጠት የሚያገለግሉ ቃላት ናቸው።",
-          "«My name is ...» ስምን ለመግለጽ ይጠቅማል።",
-          "«I am in Grade 1» የየትኛው ክፍል መሆንን ይነግራል።",
-          "ሰላምታ ሲሰጡ ፈገግ አድርጎ ማየት ጨዋነት ነው።",
-          "Family members በእንግሊዝኛ መታወቅ ስለ ቤተሰብ ለመናገር ይረዳል።",
-          "«He» ለወንድ፣ «She» ለሴት ይጠቀማል።"
-        ]
-      },
       "part2": {
         "sections": [
           {
@@ -862,62 +805,6 @@
         "2.3 Daily Activities and Time (የዕለት ተዕለት ተግባራትና ጊዜ)",
         "2.4 Asking and Answering (ጥያቄ መጠየቅና መመለስ) + Summary"
       ],
-      "part1": {
-        "objectives": [
-          "«ጠዋት (morning)»ን መረዳትና በተግባር መግለጽ መቻል።",
-          "«2.1 Parts of the Day (የቀን ክፍሎች)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።",
-          "«2.2 Greetings for Each Time (ለየየቀኑ ክፍል ተገቢ ሰላምታ)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።",
-          "«2.3 Daily Activities and Time (የዕለት ተዕለት ተግባራትና ጊዜ)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።"
-        ],
-        "mainTopics": [
-          "2.1 Parts of the Day (የቀን ክፍሎች)",
-          "2.2 Greetings for Each Time (ለየየቀኑ ክፍል ተገቢ ሰላምታ)",
-          "2.3 Daily Activities and Time (የዕለት ተዕለት ተግባራትና ጊዜ)",
-          "2.4 Asking and Answering (ጥያቄ መጠየቅና መመለስ) + Summary"
-        ],
-        "keyTerms": [
-          {
-            "term": "morning",
-            "definition": "ጠዋት"
-          },
-          {
-            "term": "afternoon",
-            "definition": "ከሰዓት"
-          },
-          {
-            "term": "evening",
-            "definition": "ምሽት"
-          },
-          {
-            "term": "night",
-            "definition": "ሌሊት"
-          },
-          {
-            "term": "Good morning",
-            "definition": "ጠዋት ሰላምታ"
-          },
-          {
-            "term": "Good night",
-            "definition": "ከመተኛት በፊት ሰላምታ"
-          },
-          {
-            "term": "in the morning",
-            "definition": "ጠዋት"
-          },
-          {
-            "term": "at night",
-            "definition": "ሌሊት"
-          }
-        ],
-        "examHighlights": [
-          "Morning → Afternoon → Evening → Night በዚህ ቅደም ተከተል ይመጣሉ።",
-          "ቀን አራት ክፍሎች አሉት።",
-          "«in the» ከጠዋትና ከሰዓት ጋር ይጠቀማል፤ «at» ከሌሊት ጋር።",
-          "«Good night» ከመተኛት በፊት የሚባል ሰላምታ ነው።",
-          "«Good evening» ምሽት ሲገናኙ ይባላል።",
-          "«How are you?» ለማወቅ «I am fine, thank you» ይመለሳል።"
-        ]
-      },
       "part2": {
         "sections": [
           {
@@ -1628,62 +1515,6 @@
         "3.3 Colours Around Us (በዙሪያችን ያሉ ቀለማት)",
         "3.4 Summary and Common Mistakes (ማጠቃለያ እና የተለመዱ ስህተቶች)"
       ],
-      "part1": {
-        "objectives": [
-          "«ቀይ»ን መረዳትና በተግባር መግለጽ መቻል።",
-          "«3.1 Names of Colours (የቀለማት ስሞች)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።",
-          "«3.2 Asking About Colour (ስለ ቀለም መጠየቅና መመለስ)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።",
-          "«3.3 Colours Around Us (በዙሪያችን ያሉ ቀለማት)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።"
-        ],
-        "mainTopics": [
-          "3.1 Names of Colours (የቀለማት ስሞች)",
-          "3.2 Asking About Colour (ስለ ቀለም መጠየቅና መመለስ)",
-          "3.3 Colours Around Us (በዙሪያችን ያሉ ቀለማት)",
-          "3.4 Summary and Common Mistakes (ማጠቃለያ እና የተለመዱ ስህተቶች)"
-        ],
-        "keyTerms": [
-          {
-            "term": "red",
-            "definition": "ቀይ"
-          },
-          {
-            "term": "blue",
-            "definition": "ሰማያዊ"
-          },
-          {
-            "term": "green",
-            "definition": "አረንጓዴ"
-          },
-          {
-            "term": "yellow",
-            "definition": "ቢጫ"
-          },
-          {
-            "term": "black",
-            "definition": "ጥቁር"
-          },
-          {
-            "term": "white",
-            "definition": "ነጭ"
-          },
-          {
-            "term": "orange",
-            "definition": "ብርቱካናማ"
-          },
-          {
-            "term": "brown",
-            "definition": "ቡናማ"
-          }
-        ],
-        "examHighlights": [
-          "Colours ነገሮችን ለመግለጽ ይጠቀማሉ።",
-          "«red» = ቀይ፣ «blue» = ሰማያዊ።",
-          "«green» = አረንጓዴ፣ «yellow» = ቢጫ።",
-          "«black» = ጥቁር፣ «white» = ነጭ።",
-          "«What colour ...?» ቀለምን ለመጠየቅ ይጠቀማል።",
-          "መልሱ «It is + colour» ይሆናል።"
-        ]
-      },
       "part2": {
         "sections": [
           {
@@ -2404,62 +2235,6 @@
         "4.3 Trees, Flowers and Their Uses (ዛፎች፣ አበቦችና ጥቅማቸው)",
         "4.4 Summary and Common Mistakes (ማጠቃለያ እና የተለመዱ ስህተቶች)"
       ],
-      "part1": {
-        "objectives": [
-          "«የተክል ክፍሎች (root, stem, leaf, flower, fruit)»ን መረዳትና በተግባር መግለጽ መቻል።",
-          "«4.1 Parts of a Plant (የተክል ክፍሎች)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።",
-          "«4.2 What Plants Need (ተክሎች የሚፈልጉት ነገር)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።",
-          "«4.3 Trees, Flowers and Their Uses (ዛፎች፣ አበቦችና ጥቅማቸው)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።"
-        ],
-        "mainTopics": [
-          "4.1 Parts of a Plant (የተክል ክፍሎች)",
-          "4.2 What Plants Need (ተክሎች የሚፈልጉት ነገር)",
-          "4.3 Trees, Flowers and Their Uses (ዛፎች፣ አበቦችና ጥቅማቸው)",
-          "4.4 Summary and Common Mistakes (ማጠቃለያ እና የተለመዱ ስህተቶች)"
-        ],
-        "keyTerms": [
-          {
-            "term": "root",
-            "definition": "ሥር"
-          },
-          {
-            "term": "stem",
-            "definition": "ግንድ"
-          },
-          {
-            "term": "leaf",
-            "definition": "ቅጠል"
-          },
-          {
-            "term": "flower",
-            "definition": "አበባ"
-          },
-          {
-            "term": "fruit",
-            "definition": "ፍሬ"
-          },
-          {
-            "term": "water",
-            "definition": "ውሃ"
-          },
-          {
-            "term": "plant",
-            "definition": "ተክል"
-          },
-          {
-            "term": "leaf (leaves)",
-            "definition": "ቅጠል (ቅጠሎች)"
-          }
-        ],
-        "examHighlights": [
-          "Root = ሥር፤ ተክሉን በመሬት ያይዛል።",
-          "Stem = ግንድ፤ ተክሉን ቀጥ አድርጎ ይይዛል።",
-          "Leaf = ቅጠል፤ አረንጓዴ ሆኖ ምግብ ይሠራል።",
-          "Flower = አበባ፤ Fruit = ፍሬ።",
-          "Water = ውሃ፣ Sunlight = የፀሐይ ብርሃን።",
-          "Air = አየር፣ Soil = አፈር።"
-        ]
-      },
       "part2": {
         "sections": [
           {
@@ -3175,62 +2950,6 @@
         "5.3 What Animals Give Us (እንስሳት የሚሰጡን ጥቅም)",
         "5.4 Summary and Common Mistakes (ማጠቃለያ እና የተለመዱ ስህተቶች)"
       ],
-      "part1": {
-        "objectives": [
-          "«ላም (cow)»ን መረዳትና በተግባር መግለጽ መቻል።",
-          "«5.1 Common Domestic Animals (የተለመዱ የቤት እንስሳት)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።",
-          "«5.2 Animal Sounds (የእንስሳት ድምጽ)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።",
-          "«5.3 What Animals Give Us (እንስሳት የሚሰጡን ጥቅም)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።"
-        ],
-        "mainTopics": [
-          "5.1 Common Domestic Animals (የተለመዱ የቤት እንስሳት)",
-          "5.2 Animal Sounds (የእንስሳት ድምጽ)",
-          "5.3 What Animals Give Us (እንስሳት የሚሰጡን ጥቅም)",
-          "5.4 Summary and Common Mistakes (ማጠቃለያ እና የተለመዱ ስህተቶች)"
-        ],
-        "keyTerms": [
-          {
-            "term": "cow",
-            "definition": "ላም"
-          },
-          {
-            "term": "dog",
-            "definition": "ውሻ"
-          },
-          {
-            "term": "cat",
-            "definition": "ድመት"
-          },
-          {
-            "term": "sheep",
-            "definition": "በግ"
-          },
-          {
-            "term": "hen",
-            "definition": "ዶሮ"
-          },
-          {
-            "term": "donkey",
-            "definition": "አህያ"
-          },
-          {
-            "term": "goat",
-            "definition": "ፍየል"
-          },
-          {
-            "term": "horse",
-            "definition": "ፈረስ"
-          }
-        ],
-        "examHighlights": [
-          "Domestic animals = በቤት የሚኖሩ እንስሳት።",
-          "Cow = ላም፣ Dog = ውሻ፣ Cat = ድመት።",
-          "Sheep = በግ፣ Goat = ፍየል።",
-          "Hen = ዶሮ፣ Donkey = አህያ።",
-          "እያንዳንዱ እንስሳ የራሱ ድምጽ አለው።",
-          "Cow → moo፣ Cat → meow።"
-        ]
-      },
       "part2": {
         "sections": [
           {
@@ -3950,62 +3669,6 @@
         "6.3 Clothes for the Weather (ለየአየሩ ተስማሚ ልብስ)",
         "6.4 Summary and Common Mistakes (ማጠቃለያ እና የተለመዱ ስህተቶች)"
       ],
-      "part1": {
-        "objectives": [
-          "«ፀሐያማ (sunny)»ን መረዳትና በተግባር መግለጽ መቻል።",
-          "«6.1 Weather Words (የአየር ሁኔታ ቃላት)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።",
-          "«6.2 Asking About the Weather (ስለ አየሩ መጠየቅ)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።",
-          "«6.3 Clothes for the Weather (ለየአየሩ ተስማሚ ልብስ)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።"
-        ],
-        "mainTopics": [
-          "6.1 Weather Words (የአየር ሁኔታ ቃላት)",
-          "6.2 Asking About the Weather (ስለ አየሩ መጠየቅ)",
-          "6.3 Clothes for the Weather (ለየአየሩ ተስማሚ ልብስ)",
-          "6.4 Summary and Common Mistakes (ማጠቃለያ እና የተለመዱ ስህተቶች)"
-        ],
-        "keyTerms": [
-          {
-            "term": "sunny",
-            "definition": "ፀሐያማ"
-          },
-          {
-            "term": "rainy",
-            "definition": "ዝናባማ"
-          },
-          {
-            "term": "cloudy",
-            "definition": "ደመናማ"
-          },
-          {
-            "term": "hot",
-            "definition": "ሞቃት"
-          },
-          {
-            "term": "cold",
-            "definition": "ቀዝቃዛ"
-          },
-          {
-            "term": "windy",
-            "definition": "ነፋሻማ"
-          },
-          {
-            "term": "warm",
-            "definition": "ሞቅ ያለ"
-          },
-          {
-            "term": "cool",
-            "definition": "ቀዝቅዝ ያለ"
-          }
-        ],
-        "examHighlights": [
-          "Weather = የአየር ሁኔታ።",
-          "Sunny = ፀሐያማ፣ Rainy = ዝናባማ።",
-          "Hot = ሞቃት፣ Cold = ቀዝቃዛ።",
-          "Cloudy = ደመናማ፣ Windy = ነፋሻማ።",
-          "«How is the weather?» ለአየር ሁኔታ ጥያቄ ነው።",
-          "መልሱ «It is + weather word» ይሆናል።"
-        ]
-      },
       "part2": {
         "sections": [
           {
@@ -4725,62 +4388,6 @@
         "7.3 Kenenisa Bekele and Hard Work (ቀነኒሳ በቀለና ትጋት)",
         "7.4 Who / Why / What Questions + Summary"
       ],
-      "part1": {
-        "objectives": [
-          "«አርአያ (role model)»ን መረዳትና በተግባር መግለጽ መቻል።",
-          "«7.1 Talking About Role Models (ስለ አርአያ መናገር)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።",
-          "«7.2 Sounds of Letters c, f, h, r, s, w (የፊደላት ድምጽ)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።",
-          "«7.3 Kenenisa Bekele and Hard Work (ቀነኒሳ በቀለና ትጋት)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።"
-        ],
-        "mainTopics": [
-          "7.1 Talking About Role Models (ስለ አርአያ መናገር)",
-          "7.2 Sounds of Letters c, f, h, r, s, w (የፊደላት ድምጽ)",
-          "7.3 Kenenisa Bekele and Hard Work (ቀነኒሳ በቀለና ትጋት)",
-          "7.4 Who / Why / What Questions + Summary"
-        ],
-        "keyTerms": [
-          {
-            "term": "role model",
-            "definition": "አርአያ"
-          },
-          {
-            "term": "athlete",
-            "definition": "አትሌት"
-          },
-          {
-            "term": "hard-working",
-            "definition": "ታታሪ"
-          },
-          {
-            "term": "kind",
-            "definition": "ደግ"
-          },
-          {
-            "term": "Who",
-            "definition": "ማን"
-          },
-          {
-            "term": "Why",
-            "definition": "ለምን"
-          },
-          {
-            "term": "teacher",
-            "definition": "መምህር"
-          },
-          {
-            "term": "hero",
-            "definition": "ጀግና"
-          }
-        ],
-        "examHighlights": [
-          "Role model = አርአያ።",
-          "«hard-working» = ታታሪ።",
-          "«kind» = ደግ።",
-          "አርአያችንን በመከተል ጥሩ ባህሪ እንይዛለን።",
-          "የፊደል ድምጽ ቃላትን ለማንበብ ይረዳል።",
-          "c, f, h, r, s, w የተለያዩ ድምጾች አላቸው።"
-        ]
-      },
       "part2": {
         "sections": [
           {
@@ -5493,62 +5100,6 @@
         "8.3 Sentences About Care (ስለ እንክብካቤ ዓረፍተ ነገሮች)",
         "8.4 Summary and Common Mistakes (ማጠቃለያ እና የተለመዱ ስህተቶች)"
       ],
-      "part1": {
-        "objectives": [
-          "«የሰውነት ክፍሎች (head, eye, ear, nose, hand, leg) እና ንጽሕና መጠበቅ»ን መረዳትና በተግባር መግለጽ መቻል።",
-          "«8.1 Parts of the Body (የሰውነት ክፍሎች)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።",
-          "«8.2 Caring for Body Parts (የሰውነት ክፍሎችን መንከባከብ)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።",
-          "«8.3 Sentences About Care (ስለ እንክብካቤ ዓረፍተ ነገሮች)» ክፍልን ማጠናቅና ዋና ነጥቦቹን በዓድማጭና በተግባር መግለጽ መቻል።"
-        ],
-        "mainTopics": [
-          "8.1 Parts of the Body (የሰውነት ክፍሎች)",
-          "8.2 Caring for Body Parts (የሰውነት ክፍሎችን መንከባከብ)",
-          "8.3 Sentences About Care (ስለ እንክብካቤ ዓረፍተ ነገሮች)",
-          "8.4 Summary and Common Mistakes (ማጠቃለያ እና የተለመዱ ስህተቶች)"
-        ],
-        "keyTerms": [
-          {
-            "term": "head",
-            "definition": "ራስ"
-          },
-          {
-            "term": "eye",
-            "definition": "ዓይን"
-          },
-          {
-            "term": "ear",
-            "definition": "ጆሮ"
-          },
-          {
-            "term": "nose",
-            "definition": "አፍንጫ"
-          },
-          {
-            "term": "hand",
-            "definition": "እጅ"
-          },
-          {
-            "term": "leg",
-            "definition": "እግር"
-          },
-          {
-            "term": "mouth",
-            "definition": "አፍ"
-          },
-          {
-            "term": "tooth (teeth)",
-            "definition": "ጥርስ"
-          }
-        ],
-        "examHighlights": [
-          "Head = ራስ፣ Eye = ዓይን።",
-          "Ear = ጆሮ፣ Nose = አፍንጫ።",
-          "Hand = እጅ፣ Leg = እግር።",
-          "Tooth (one) → teeth (ብዙ)።",
-          "ንጽሕና ጤናን ይጠብቃል።",
-          "«brush my teeth» = ጥርሴን እቦርቃለሁ።"
-        ]
-      },
       "part2": {
         "sections": [
           {

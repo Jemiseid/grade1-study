@@ -17,7 +17,7 @@
     view: 'dashboard', // 'dashboard' | 'book' | 'chapter' | 'media'
     bookId: null,
     chapterId: null,
-    tab: 'part1', // 'part1' | 'part2' | 'part3'
+    tab: 'part2', // 'part2' (ሙሉ ማብራሪያ) | 'part3' (የምዕራፉ ፈተና)
     user: null,
     completed: {},
     examHistory: [],
@@ -364,7 +364,7 @@
     nav.querySelectorAll('[data-open-chapter]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var parts = btn.getAttribute('data-open-chapter').split('|');
-        navigateToChapter(parts[0], parts[1], 'part1');
+        navigateToChapter(parts[0], parts[1], 'part2');
         toggleMobileDrawer(false);
       });
     });
@@ -400,7 +400,7 @@
     state.view = 'chapter';
     state.bookId = bookId;
     state.chapterId = chapterId;
-    state.tab = tab || 'part1';
+    state.tab = (tab === 'part3') ? 'part3' : 'part2';
     state.expandedBooks[bookId] = true;
     state.lastView = { bookId: bookId, chapterId: chapterId, tab: state.tab };
     savePrefs();
@@ -505,7 +505,7 @@
     main.querySelectorAll('[data-open-chapter]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var parts = btn.getAttribute('data-open-chapter').split('|');
-        navigateToChapter(parts[0], parts[1], 'part1');
+        navigateToChapter(parts[0], parts[1], 'part2');
       });
     });
 
@@ -569,7 +569,7 @@
     main.querySelectorAll('[data-open-chapter]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var parts = btn.getAttribute('data-open-chapter').split('|');
-        navigateToChapter(parts[0], parts[1], 'part1');
+        navigateToChapter(parts[0], parts[1], 'part2');
       });
     });
   }
@@ -589,69 +589,11 @@
       '<div class="study-card">' +
         '<div class="block-callout warning">' +
           '<strong>📘 ይዘቱ በዝግጅት ላይ ነው (' + escapeHtml(tabLabel) + ')</strong>' +
-          '<p style="margin:6px 0 0;">ይህ ምዕራፍ ገና ሙሉ ኖትና ፈተና የለውም፤ የማውጫው ንዑስ ርዕሶች ብቻ ታይተዋል። ሙሉውን የመጽሐፉን ጽሑፍ ከ<code>' + escapeHtml(book.sourcePdf || '') + '</code> ገጽ በገጽ እያወጣን ክፍሎቹን (ዋና ነጥቦች፣ ሙሉ ኖት እና ፈተና) እንሞላለን።</p>' +
+          '<p style="margin:6px 0 0;">ይህ ምዕራፍ ገና ሙሉ ኖትና ፈተና የለውም፤ የማውጫው ንዑስ ርዕሶች ብቻ ታይተዋል። ሙሉውን የመጽሐፉን ጽሑፍ ከ<code>' + escapeHtml(book.sourcePdf || '') + '</code> ገጽ በገጽ እያወጣን ክፍሎቹን (ሙሉ ማብራሪያ እና ፈተና) እንሞላለን።</p>' +
         '</div>' +
         listHtml +
       '</div>'
     );
-  }
-
-  function renderPart1(book, chapter) {
-    if (!chapter.part1 || chapter.status === 'toc_only') {
-      return renderTocOnlyFallback(book, chapter, 'ክፍል 1፡ ዋና ዋና ነጥቦች');
-    }
-    var p1 = chapter.part1;
-    var html = [];
-    html.push('<div class="part1-grid">');
-
-    if (p1.objectives && p1.objectives.length) {
-      html.push(
-        '<div class="study-card">' +
-          '<h2>🎯 የምዕራፉ ዓላማዎች</h2>' +
-          '<ul style="padding-inline-start:22px;margin-bottom:0;">' +
-            p1.objectives.map(function (o) { return '<li>' + safeRichHtml(o) + '</li>'; }).join('') +
-          '</ul>' +
-        '</div>'
-      );
-    }
-
-    if (p1.mainTopics && p1.mainTopics.length) {
-      html.push(
-        '<div class="study-card">' +
-          '<h2>🗺️ የምዕራፉ ዋና ዋና ርዕሶች</h2>' +
-          '<ul style="padding-inline-start:22px;margin-bottom:0;">' +
-            p1.mainTopics.map(function (t) { return '<li>' + safeRichHtml(t) + '</li>'; }).join('') +
-          '</ul>' +
-        '</div>'
-      );
-    }
-
-    if (p1.keyTerms && p1.keyTerms.length) {
-      html.push('<div class="study-card"><h2>🔑 ቁልፍ ቃላት እና ትርጉማቸው</h2><div class="key-terms-grid">');
-      p1.keyTerms.forEach(function (kt) {
-        html.push(
-          '<div class="key-term-box">' +
-            '<div class="key-term-title">' + safeRichHtml(kt.term) + '</div>' +
-            '<div>' + safeRichHtml(kt.definition) + '</div>' +
-          '</div>'
-        );
-      });
-      html.push('</div></div>');
-    }
-
-    if (p1.examHighlights && p1.examHighlights.length) {
-      html.push(
-        '<div class="exam-highlight-box">' +
-          '<h3>⭐ ለፈተና መያዝ ያለባቸው ወሳኝ ቁልፍ ነጥቦች</h3>' +
-          '<ul style="padding-inline-start:22px;margin-bottom:0;">' +
-            p1.examHighlights.map(function (h) { return '<li>' + safeRichHtml(h) + '</li>'; }).join('') +
-          '</ul>' +
-        '</div>'
-      );
-    }
-
-    html.push('</div>');
-    return html.join('');
   }
 
   function renderBlock(block) {
@@ -741,7 +683,7 @@
 
   function renderPart2(book, chapter) {
     if (!chapter.part2 || chapter.status === 'toc_only') {
-      return renderTocOnlyFallback(book, chapter, 'ክፍል 2፡ ሙሉ ማብራሪያ (ኖት)');
+      return renderTocOnlyFallback(book, chapter, 'ሙሉ ማብራሪያ');
     }
     var p2 = chapter.part2;
     var html = [];
@@ -779,6 +721,7 @@
   function renderChapterView(main, book, chapter) {
     var isDone = !!state.completed[chapter.id];
     var isUnlocked = isChapterUnlocked(book, chapter.id);
+    if (state.tab !== 'part3') state.tab = 'part2';
     var chapters = book.chapters || [];
     var idx = -1;
     for (var i = 0; i < chapters.length; i++) {
@@ -812,16 +755,13 @@
 
     html.push(
       '<div class="chapter-tabs" role="tablist">' +
-        '<button type="button" role="tab" class="tab-btn' + (state.tab === 'part1' ? ' active' : '') + '" data-switch-tab="part1">1. ዋና ዋና ነጥቦች</button>' +
-        '<button type="button" role="tab" class="tab-btn' + (state.tab === 'part2' ? ' active' : '') + '" data-switch-tab="part2">2. ሙሉ ማብራሪያ (ኖት)</button>' +
-        '<button type="button" role="tab" class="tab-btn' + (state.tab === 'part3' ? ' active' : '') + '" data-switch-tab="part3">3. የምዕራፉ ፈተና</button>' +
+        '<button type="button" role="tab" class="tab-btn' + (state.tab === 'part2' ? ' active' : '') + '" data-switch-tab="part2">1. ሙሉ ማብራሪያ</button>' +
+        '<button type="button" role="tab" class="tab-btn' + (state.tab === 'part3' ? ' active' : '') + '" data-switch-tab="part3">2. የምዕራፍ ፈተና</button>' +
       '</div>'
     );
 
     html.push('<div id="chapter-tab-body">');
-    if (state.tab === 'part1') {
-      html.push(renderPart1(book, chapter));
-    } else if (state.tab === 'part2') {
+    if (state.tab !== 'part3') {
       html.push(renderPart2(book, chapter));
     }
     html.push('</div>');
@@ -842,7 +782,7 @@
     if (state.tab === 'part3') {
       var bodyEl = document.getElementById('chapter-tab-body');
       if (!chapter.part3 || chapter.status === 'toc_only') {
-        bodyEl.innerHTML = renderTocOnlyFallback(book, chapter, 'ክፍል 3፡ የምዕራፉ ፈተና');
+        bodyEl.innerHTML = renderTocOnlyFallback(book, chapter, 'የምዕራፍ ፈተና');
       } else {
         quizEngine.renderExam(bodyEl, chapter, {
           answersHidden: state.answersHidden,
@@ -899,7 +839,7 @@
     main.querySelectorAll('[data-open-chapter]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var parts = btn.getAttribute('data-open-chapter').split('|');
-        navigateToChapter(parts[0], parts[1], 'part1');
+        navigateToChapter(parts[0], parts[1], 'part2');
       });
     });
   }
@@ -925,7 +865,6 @@
             title: item.title,
             pageRange: 'ብጁ ፈተና / ኖት',
             status: 'ready',
-            part1: item.part1,
             part2: item.part2,
             part3: item.part3
           };
@@ -1003,18 +942,10 @@
 
     registry.getSearchableBooks().forEach(function (book) {
       (book.chapters || []).forEach(function (ch) {
-        pushMatch(book, ch, 'part1', 'ርዕስ', ch.title + ' ' + (ch.englishTitle || ''));
+        pushMatch(book, ch, 'part2', 'ርዕስ', ch.title + ' ' + (ch.englishTitle || ''));
         (ch.tocSubtopics || []).forEach(function (s) {
-          pushMatch(book, ch, 'part1', 'ማውጫ', s);
+          pushMatch(book, ch, 'part2', 'ማውጫ', s);
         });
-        if (ch.part1) {
-          (ch.part1.objectives || []).forEach(function (x) { pushMatch(book, ch, 'part1', 'ዋና ነጥቦች', x); });
-          (ch.part1.mainTopics || []).forEach(function (x) { pushMatch(book, ch, 'part1', 'ዋና ነጥቦች', x); });
-          (ch.part1.examHighlights || []).forEach(function (x) { pushMatch(book, ch, 'part1', 'ዋና ነጥቦች', x); });
-          (ch.part1.keyTerms || []).forEach(function (kt) {
-            pushMatch(book, ch, 'part1', 'ቁልፍ ቃል', kt.term + ' — ' + kt.definition);
-          });
-        }
         if (ch.part2) {
           (ch.part2.sections || []).forEach(function (sec) {
             pushMatch(book, ch, 'part2', 'ሙሉ ኖት', sec.heading);
@@ -1113,7 +1044,7 @@
       '</div>'
     );
 
-    if (chapter.status === 'toc_only' || !chapter.part1) {
+    if (chapter.status === 'toc_only' || !chapter.part2) {
       html.push('<div class="print-box"><strong>የምዕራፉ ንዑስ ርዕሶች (ማውጫ)፦</strong><ul>');
       (chapter.tocSubtopics || []).forEach(function (s) {
         html.push('<li>' + escapeHtml(s) + '</li>');
@@ -1123,24 +1054,10 @@
       return html.join('');
     }
 
-    // Print Part 1
-    var p1 = chapter.part1;
-    html.push('<div class="print-part-heading">ክፍል 1፡ የምዕራፉ ዋና ዋና ነጥቦች</div>');
-    if (p1.objectives && p1.objectives.length) {
-      html.push('<div class="print-box"><strong>የምዕራፉ ዓላማዎች፦</strong><ul>' +
-        p1.objectives.map(function (o) { return '<li>' + safeRichHtml(o) + '</li>'; }).join('') +
-      '</ul></div>');
-    }
-    if (p1.keyTerms && p1.keyTerms.length) {
-      html.push('<div class="print-box"><strong>ቁልፍ ቃላት፦</strong><ul>' +
-        p1.keyTerms.map(function (k) { return '<li><strong>' + safeRichHtml(k.term) + '፡</strong> ' + safeRichHtml(k.definition) + '</li>'; }).join('') +
-      '</ul></div>');
-    }
-
     // Print Part 2
     if (chapter.part2) {
       var p2 = chapter.part2;
-      html.push('<div class="print-part-heading">ክፍል 2፡ ሙሉ ማብራሪያ (ኖት)</div>');
+      html.push('<div class="print-part-heading">ክፍል 1፡ ሙሉ ማብራሪያ (ኖት)</div>');
       (p2.sections || []).forEach(function (sec) {
         if (sec.heading) html.push('<h3 style="margin:10px 0 6px;">' + escapeHtml(sec.heading) + '</h3>');
         (sec.blocks || []).forEach(function (blk) {
@@ -1192,7 +1109,7 @@
     // Print Part 3
     if (chapter.part3) {
       var p3 = chapter.part3;
-      html.push('<div class="print-part-heading">ክፍል 3፡ የምዕራፉ ሙሉ ፈተና</div>');
+      html.push('<div class="print-part-heading">ክፍል 2፡ የምዕራፉ ሙሉ ፈተና</div>');
       var answerKeyItems = [];
 
       if (p3.trueFalse && p3.trueFalse.length) {
@@ -1299,7 +1216,7 @@
     if (chBtn) {
       chBtn.disabled = !hasChapter;
       chBtn.querySelector('small').textContent = hasChapter
-        ? 'በአሁኑ ጊዜ የተከፈተውን ምዕራፍ (ክፍል 1 + 2 + 3) አትም'
+        ? 'በአሁኑ ጊዜ የተከፈተውን ምዕራፍ (ሙሉ ማብራሪያ + ፈተና) አትም'
         : 'መጀመሪያ አንድ ምዕራፍ ይክፈቱ';
     }
     if (bookBtn && activeBook) {

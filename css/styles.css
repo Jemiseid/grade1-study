@@ -1047,10 +1047,6 @@ h1, h2, h3, h4, p, ul, ol {
   margin-bottom: 10px;
 }
 
-.part1-grid {
-  display: grid;
-  gap: 16px;
-}
 
 .key-terms-grid {
   display: grid;
