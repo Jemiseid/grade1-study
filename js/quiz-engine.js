@@ -514,7 +514,7 @@
     });
   }
 
-  global.Grade3Quiz = {
+  global.Grade1Quiz = {
     renderExam: renderExam,
     escapeHtml: escapeHtml,
     safeRichHtml: safeRichHtml

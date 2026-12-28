@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="am" data-font-size="md" data-theme="light">
+<html lang="am" data-font-size="md" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0f6b5e" id="meta-theme-color">
+  <meta name="theme-color" content="#071613" id="meta-theme-color">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="ሰዓድ ጥናት">
-  <title>ሰዓድ ሐሰን ኢብራሂም — የ3ኛ ክፍል የጥናትና የፈተና ዌብሳይት</title>
+  <meta name="apple-mobile-web-app-title" content="ዑበይዳ ጥናት">
+  <meta name="description" content="ያለ ኢንተርኔት የሚሠራ የዑበይዳ ሐሰን ኢብራሂም የ1ኛ ክፍል ጥናትና ፈተና PWA — 6 ትምህርቶች፣ 44 ምዕራፎች">
+  <title>የዑበይዳ ሐሰን ኢብራሂም የ1ኛ ክፍል ጥናትና ፈተና</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icons/icon-192.svg">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -21,10 +22,10 @@
   <div id="auth-screen" class="auth-screen" role="dialog" aria-modal="true" aria-labelledby="auth-brand-title">
     <div class="auth-card">
       <div class="auth-brand">
-        <span class="brand-badge" style="width:46px;height:46px;font-size:1.25rem;">ሰ</span>
+        <span class="brand-badge" style="width:46px;height:46px;font-size:1.25rem;">ዑ</span>
         <div>
-          <h1 id="auth-brand-title">የሰዓድ ሐሰን ኢብራሂም የጥናት ዌብሳይት</h1>
-          <p>የ3ኛ ክፍል ሙሉ የጥናትና የፈተና መድረክ • 10 ትምህርቶች • 63 ምዕራፎች • ያለ ኢንተርኔት የሚሠራ</p>
+          <h1 id="auth-brand-title">የዑበይዳ ሐሰን ኢብራሂም የ1ኛ ክፍል ጥናትና ፈተና</h1>
+          <p>የ1ኛ ክፍል ሙሉ የጥናትና የፈተና መድረክ • 6 ትምህርቶች • 44 ምዕራፎች • ያለ ኢንተርኔት የሚሠራ</p>
         </div>
       </div>
 
@@ -94,10 +95,10 @@
       <div class="sidebar-header">
         <div class="brand-row">
           <button type="button" id="brand-home-btn" class="brand-btn">
-            <span class="brand-badge">ሰ</span>
+            <span class="brand-badge">ዑ</span>
             <span>
-              <span class="brand-title" style="display:block;">ሰዓድ ሐሰን ኢብራሂም</span>
-              <span class="brand-sub" style="display:block;">የ3ኛ ክፍል ጥናትና ፈተና • ሙሉ PWA</span>
+              <span class="brand-title" style="display:block;">ዑበይዳ ሐሰን ኢብራሂም</span>
+              <span class="brand-sub" style="display:block;">የ1ኛ ክፍል ጥናትና ፈተና • ሙሉ PWA</span>
             </span>
           </button>
           <button type="button" id="sidebar-close-btn" class="sidebar-close-btn" aria-label="ዝጋ">✕</button>
@@ -141,9 +142,9 @@
           </button>
 
           <div class="font-size-group" role="group" aria-label="የፊደል መጠን">
-            <button type="button" class="font-btn" data-font-opt="sm" title="አነስተኛ ፊደል">ሀ-</button>
-            <button type="button" class="font-btn active" data-font-opt="md" title="መካከለኛ ፊደል">ሀ</button>
-            <button type="button" class="font-btn" data-font-opt="lg" title="ትልቅ ፊደል">ሀ+</button>
+            <button type="button" class="font-btn" data-font-opt="sm" title="አነስተኛ ፊደል">U-</button>
+            <button type="button" class="font-btn active" data-font-opt="md" title="መካከለኛ ፊደል">U</button>
+            <button type="button" class="font-btn" data-font-opt="lg" title="ትልቅ ፊደል">U+</button>
           </div>
 
           <button type="button" id="open-print-modal-btn" class="tool-btn primary">
@@ -291,18 +292,14 @@
   <!-- Print-Only Container -->
   <div id="print-stage" class="print-stage" aria-hidden="true"></div>
 
-  <!-- Registry & Modular Book Data (All 10 Subjects / 63 Chapters — Untouched & 100% Offline) -->
+  <!-- Registry & Grade 1 Book Data (6 Subjects / 44 Chapters — 100% Offline) -->
   <script src="data/registry.js"></script>
-  <script src="data/moral.js"></script>
-  <script src="data/pva.js"></script>
-  <script src="data/hpe.js"></script>
-  <script src="data/es.js"></script>
   <script src="data/maths.js"></script>
-  <script src="data/amharic.js"></script>
   <script src="data/english.js"></script>
-  <script src="data/spoken-english.js"></script>
-  <script src="data/ict.js"></script>
-  <script src="data/arabic.js"></script>
+  <script src="data/amharic.js"></script>
+  <script src="data/es.js"></script>
+  <script src="data/hpe.js"></script>
+  <script src="data/arts.js"></script>
 
   <!-- Storage, Auth, Quiz Engine, Media Center & Main Controller -->
   <script src="js/storage-db.js"></script>

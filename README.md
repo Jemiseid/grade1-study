@@ -1,9 +1,11 @@
-# Grade 1 Study (ሰዓድ ጥናት)
+# የዑበይዳ ሐሰን ኢብራሂም የ1ኛ ክፍል ጥናትና ፈተና (Grade 1 Study)
 
-A static study and exam web app (PWA) in Amharic. It works offline after the first visit.
+A static Grade 1 study and exam web app (PWA) in Amharic. It works offline after the first visit.
 
-- **Source code:** GitHub, `Jemiseid/grade1-study`
-- **Hosting:** Vercel (no build step beyond a syntax check)
+- **Student:** ዑበይዳ ሐሰን ኢብራሂም — **Grade 1 (የ1ኛ ክፍል)**
+- **Subjects:** 6 — ሒሳብ (10), እንግሊዝኛ (8), አማርኛ (10), አካባቢ ሳይንስ (5), ጤናና ሰውነት ማጎልመሻ (6), ሥነ-ጥበባት (5)
+- **Chapters:** 44 chapters, each with complete notes (Part 1 + Part 2) and a full exam (Part 3)
+- **Hosting:** Vercel (build = syntax + data validation). No Netlify.
 - **Dependencies:** none (plain HTML, CSS and JavaScript)
 
 ## Project layout
@@ -12,9 +14,9 @@ A static study and exam web app (PWA) in Amharic. It works offline after the fir
 | --- | --- |
 | `index.html` | The single page the app runs on |
 | `js/`, `css/` | App logic and styles |
-| `data/` | Study notes and questions (do not change notes casually) |
+| `data/` | Grade 1 study notes and questions (6 subject files) |
 | `service-worker.js`, `manifest.json` | Offline support and install-to-home-screen |
-| `scripts/check.js` | Checks every JavaScript file for syntax errors |
+| `scripts/check.js` | Syntax check + data validator (6 subjects / 44 chapters / 36 questions per exam) |
 | `vercel.json` | Vercel settings (build command, output folder, cache headers) |
 
 ## Run it on your computer
@@ -24,26 +26,15 @@ You need Node.js 18 or newer (`node --version` to check).
 1. Install the code: `git clone https://github.com/Jemiseid/grade1-study.git`
 2. Go into the folder: `cd grade1-study`
 3. Check the build: `npm run build`
-   You should see `OK: 17 files passed the syntax check.`
+   You should see `OK:` lines for the syntax check and the data validation (6 subjects, 44 chapters, 1584 questions).
 4. Open `index.html` in a browser, or serve the folder with any static server, for example `npx serve .`
 
-## Put it on Vercel (first time)
+## Features
 
-1. Go to https://vercel.com and sign in with GitHub.
-2. Click **Add New… → Project**.
-3. Find `grade1-study` in the list and click **Import**.
-   If it is not listed, click **Adjust GitHub App Permissions** and allow access to this repository.
-4. On the setup screen, check these values:
-   - **Framework Preset:** `Other`
-   - **Root Directory:** leave empty (the project is at the top level)
-   - **Build Command:** `npm run build` (already set by `vercel.json`)
-   - **Output Directory:** `.` (already set by `vercel.json`)
-   - **Install Command:** leave empty
-5. **Environment Variables:** none are needed right now. See `.env.example`.
-6. Click **Deploy** and wait about a minute.
-7. Open the address Vercel shows (ends in `.vercel.app`) and test it.
-
-After this, every push to `main` on GitHub deploys to Vercel automatically. Pull requests get their own preview link.
+- Left sidebar with the 6 subjects, search across all books, Day/Night toggle, font size (U- / U / U+), and **አትም / PDF** printing.
+- Sequential progress tracker: tick chapters ✓ in order (a chapter unlocks when previous ones are done); scoring 75%+ on a chapter exam ticks it automatically.
+- Exams in all directions per chapter: **8 True/False + 8 Matching + 12 Multiple Choice + 8 Fill-in / Short Answer = 36 questions**, with explanations.
+- Works 100% offline as a PWA after the first visit; progress and exam history are stored on the device.
 
 ## Updating the site
 
@@ -54,6 +45,5 @@ After this, every push to `main` on GitHub deploys to Vercel automatically. Pull
 
 ## Notes
 
-- Each exam must have 22 questions: 5 true/false, 9 multiple-choice, 3 short-answer, 5 matching.
 - Keep the day/night theme, the Amharic font, the responsive layout and the offline behaviour working.
 - Never put secrets or tokens in any file. Store them in Vercel's Environment Variables instead.

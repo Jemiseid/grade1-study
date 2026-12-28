@@ -1,11 +1,11 @@
 (function (global) {
   'use strict';
 
-  var USERS_KEY = 'grade3_users_v1';
-  var SESSION_KEY = 'grade3_session_v1';
-  var USER_DATA_PREFIX = 'grade3_userdata_v1_';
-  var LEGACY_PROGRESS_KEY = 'grade3_study_progress_v1';
-  var LEGACY_PREFS_KEY = 'grade3_prefs_v1';
+  var USERS_KEY = 'grade1_users_v1';
+  var SESSION_KEY = 'grade1_session_v1';
+  var USER_DATA_PREFIX = 'grade1_userdata_v1_';
+  var LEGACY_PROGRESS_KEY = 'grade1_study_progress_v1';
+  var LEGACY_PREFS_KEY = 'grade1_prefs_v1';
 
   function safeRead(key, fallback) {
     try {
@@ -267,7 +267,7 @@
         completed: existing.completed || {},
         examHistory: Array.isArray(existing.examHistory) ? existing.examHistory : [],
         prefs: Object.assign({
-          theme: 'light',
+          theme: 'dark',
           fontSize: 'md',
           answersHidden: true,
           lastView: null
@@ -282,7 +282,7 @@
       completed: (uid === 'guest' || Object.keys(legacyCompleted || {}).length > 0) ? (legacyCompleted || {}) : {},
       examHistory: [],
       prefs: Object.assign({
-        theme: 'light',
+        theme: 'dark',
         fontSize: 'md',
         answersHidden: true,
         lastView: null
@@ -318,13 +318,13 @@
     });
     userDataMap.guest = getUserData('guest');
 
-    var vaultPromise = global.Grade3VaultDB
-      ? global.Grade3VaultDB.exportVaultAsJson().catch(function () { return { pdfs: [], images: [], customItems: [] }; })
+    var vaultPromise = global.Grade1VaultDB
+      ? global.Grade1VaultDB.exportVaultAsJson().catch(function () { return { pdfs: [], images: [], customItems: [] }; })
       : Promise.resolve({ pdfs: [], images: [], customItems: [] });
 
     return vaultPromise.then(function (vault) {
       return {
-        app: 'Grade3CompleteStudyPWA',
+        app: 'Grade1CompleteStudyPWA',
         version: 1,
         exportedAt: new Date().toISOString(),
         activeUserId: user ? user.id : null,
@@ -336,8 +336,8 @@
   }
 
   function importFullBackup(backupObj) {
-    if (!backupObj || backupObj.app !== 'Grade3CompleteStudyPWA') {
-      return Promise.reject(new Error('ትክክለኛ የ3ኛ ክፍል ጥናት መጠባበቂያ (Backup JSON) ፋይል አይደለም።'));
+    if (!backupObj || backupObj.app !== 'Grade1CompleteStudyPWA') {
+      return Promise.reject(new Error('ትክክለኛ የ1ኛ ክፍል ጥናት መጠባበቂያ (Backup JSON) ፋይል አይደለም።'));
     }
     if (Array.isArray(backupObj.users)) {
       var existing = getUsers();
@@ -351,8 +351,8 @@
         saveUserData(uid, backupObj.userDataMap[uid]);
       });
     }
-    if (backupObj.vault && global.Grade3VaultDB) {
-      return global.Grade3VaultDB.importVaultFromJson(backupObj.vault).then(function (counts) {
+    if (backupObj.vault && global.Grade1VaultDB) {
+      return global.Grade1VaultDB.importVaultFromJson(backupObj.vault).then(function (counts) {
         return {
           usersRestored: (backupObj.users || []).length,
           vault: counts
@@ -365,7 +365,7 @@
     });
   }
 
-  global.Grade3Auth = {
+  global.Grade1Auth = {
     signUp: signUp,
     login: login,
     loginAsGuest: loginAsGuest,
