@@ -2,7 +2,10 @@
 // 1) Syntax-checks every browser script.
 // 2) Loads the Grade 1 data registry and validates structure:
 //    exactly 6 subjects / 44 chapters, complete notes per chapter,
-//    and exams in all directions (8 T/F + 8 matching + 12 MCQ + 8 short/fill = 36).
+//    exams in all directions (8 T/F + 8 matching + 12 MCQ + 8 short/fill = 36),
+//    and a complete "⭐ ወሳኝ የፈተና ነጥቦች" (exam focus) block for every chapter.
+// 3) Makes sure the removed "የምዕራፉ አላማዎች" / "ቁልፍ ቃላት እና ትርጉማቸው" sections
+//    never come back to the UI, CSS, print output, search or data.
 // Run with: npm run build   (Vercel also runs this before publishing)
 'use strict';
 const { execFileSync } = require('child_process');
@@ -34,7 +37,7 @@ if (failed) {
 
 // ---- Data validation -----------------------------------------------------
 global.window = global;
-const dataOrder = ['registry', 'maths', 'english', 'amharic', 'es', 'hpe', 'arts'];
+const dataOrder = ['registry', 'maths', 'english', 'amharic', 'es', 'hpe', 'arts', 'exam-focus'];
 for (const name of dataOrder) {
   const code = fs.readFileSync(path.join(root, 'data', `${name}.js`), 'utf8');
   eval(code);
@@ -73,6 +76,27 @@ for (const book of books) {
     const p2 = ch.part2 || {};
     if (!isNonEmptyArray(p2.sections) || p2.sections.length < 3) errors.push(`${where}: part2.sections weak.`);
     if (!isNonEmptyArray(p2.reviewExercises) || p2.reviewExercises.length < 3) errors.push(`${where}: part2.reviewExercises weak.`);
+
+    // ⭐ ወሳኝ የፈተና ነጥቦች — ለእያንዳንዱ ምዕራፍ የተሟላ መሆን አለበት።
+    const ef = ch.examFocus || {};
+    if (!isNonEmptyArray(ef.traps) || ef.traps.length < 3) errors.push(`${where}: examFocus.traps weak.`);
+    if (!isNonEmptyArray(ef.defs) || ef.defs.length < 2) errors.push(`${where}: examFocus.defs weak.`);
+    if (!isNonEmptyArray(ef.pairs) || ef.pairs.length < 2) errors.push(`${where}: examFocus.pairs weak.`);
+    if (!isNonEmptyArray(ef.examples) || ef.examples.length < 1) errors.push(`${where}: examFocus.examples weak.`);
+    if (!isNonEmptyArray(ef.tips) || ef.tips.length < 1) errors.push(`${where}: examFocus.tips weak.`);
+    (ef.traps || []).forEach((t, i) => {
+      if (!t || !t.not || !t.always) errors.push(`${where}: examFocus.traps[${i}] needs not/always.`);
+      if (t && t.not === t.always) errors.push(`${where}: examFocus.traps[${i}] not == always.`);
+    });
+    ['defs', 'pairs', 'examples', 'tips'].forEach((key) => {
+      (ef[key] || []).forEach((item, i) => {
+        if (typeof item === 'string') {
+          if (!item.trim()) errors.push(`${where}: examFocus.${key}[${i}] empty.`);
+          return;
+        }
+        if (!item || !Object.keys(item).length) errors.push(`${where}: examFocus.${key}[${i}] empty.`);
+      });
+    });
 
     const p3 = ch.part3 || {};
     const tf = p3.trueFalse || [];
@@ -115,6 +139,53 @@ for (const needle of ['3ኛ ክፍል', 'Grade 3', 'ሰዓድ', 'Saad']) {
   if (allData.includes(needle)) errors.push(`Data still contains Grade-3 branding: ${needle}`);
 }
 
+// The removed chapter sections must never come back (UI, search, print/PDF, CSS, data).
+const removedSections = [
+  'የምዕራፉ አላማዎች',
+  'ቁልፍ ቃላት እና ትርጉማቸው',
+  'key-terms-grid',
+  'key-term-box',
+  'keyTerms',
+  'chapterObjectives'
+];
+const filesToScan = [
+  'index.html',
+  'service-worker.js',
+  'css/styles.css',
+  'css/print.css',
+  'js/app.js',
+  'js/quiz-engine.js',
+  'js/media-center.js',
+  'js/auth.js',
+  'js/storage-db.js'
+].concat(dataOrder.map((name) => path.join('data', `${name}.js`)));
+const scanText = {};
+for (const file of filesToScan) {
+  scanText[file] = fs.readFileSync(path.join(root, file), 'utf8');
+}
+for (const needle of removedSections) {
+  if (allData.includes(needle)) errors.push(`Data still contains removed section: ${needle}`);
+  for (const file of filesToScan) {
+    if (scanText[file].includes(needle)) errors.push(`${file} still contains removed section/marker: ${needle}`);
+  }
+}
+
+// Exam focus must be wired everywhere it is used.
+const appJs = scanText['js/app.js'];
+for (const hook of ['examFocus', 'renderExamFocus', 'buildExamFocusPrintHtml', 'ወሳኝ ነጥብ']) {
+  if (!appJs.includes(hook)) errors.push(`js/app.js is missing the exam-focus hook: ${hook}`);
+}
+if (!scanText['index.html'].includes('data/exam-focus.js')) errors.push('index.html does not load data/exam-focus.js.');
+if (!scanText['service-worker.js'].includes('./data/exam-focus.js')) errors.push('service-worker.js does not cache data/exam-focus.js.');
+
+// Collapsible desktop sidebar must stay wired (topbar toggle, edge button, keyboard).
+for (const hook of ['desktop-sidebar-toggle-btn', 'sidebar-edge-toggle', 'grade1_sidebar_collapsed_v1']) {
+  if (!appJs.includes(hook)) errors.push(`js/app.js is missing the collapsible-sidebar hook: ${hook}`);
+}
+if (!scanText['index.html'].includes('desktop-sidebar-toggle-btn')) errors.push('index.html is missing the desktop sidebar toggle.');
+if (!scanText['index.html'].includes('sidebar-edge-toggle')) errors.push('index.html is missing the sidebar edge toggle.');
+if (!scanText['css/styles.css'].includes('.app-shell.sidebar-collapsed .sidebar')) errors.push('css/styles.css is missing the collapsed sidebar rules.');
+
 if (errors.length) {
   console.error(`Data validation failed with ${errors.length} error(s):`);
   errors.slice(0, 50).forEach((e) => console.error(`- ${e}`));
@@ -123,3 +194,5 @@ if (errors.length) {
 
 console.log(`OK: ${files.length} files passed the syntax check.`);
 console.log(`OK: ${books.length} subjects, ${totalChapters} chapters, ${totalQuestions} exam questions validated (36 per chapter).`);
+const focusApi = global.GRADE1_EXAM_FOCUS || { attached: 0, missing: [] };
+console.log(`OK: ${focusApi.attached}/${totalChapters} chapters have ⭐ ወሳኝ የፈተና ነጥቦች (traps, definitions, distinctions, examples, memory tips).`);

@@ -1,7 +1,7 @@
 /* Service Worker for Ubaidah Hasan Ibrahim Grade 1 Study & Exam PWA (100% Offline Support + Auto Update) */
 'use strict';
 
-var CACHE_NAME = 'grade1-study-pwa-v6';
+var CACHE_NAME = 'grade1-study-pwa-v7';
 
 var CORE_ASSETS = [
   './',
@@ -20,6 +20,7 @@ var CORE_ASSETS = [
   './data/es.js',
   './data/hpe.js',
   './data/arts.js',
+  './data/exam-focus.js',
   './js/storage-db.js',
   './js/auth.js',
   './js/quiz-engine.js',

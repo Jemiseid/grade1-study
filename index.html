@@ -109,10 +109,31 @@
       <nav id="sidebar-nav" class="sidebar-nav"></nav>
     </aside>
 
+    <!-- Desktop sidebar edge toggle (◀ / ▶) -->
+    <button
+      type="button"
+      id="sidebar-edge-toggle"
+      class="sidebar-edge-btn"
+      aria-expanded="true"
+      aria-controls="sidebar"
+      aria-label="የጎን ማውጫ ደብቅ"
+      title="የጎን ማውጫ ደብቅ (የ «[» ፊደል)"
+    >◀</button>
+
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
           <button type="button" id="menu-toggle-btn" class="menu-toggle-btn" aria-label="ማውጫ ክፈት">☰</button>
+
+          <button
+            type="button"
+            id="desktop-sidebar-toggle-btn"
+            class="menu-toggle-btn desktop-sidebar-toggle-btn"
+            aria-expanded="true"
+            aria-controls="sidebar"
+            aria-label="የጎን ማውጫ ደብቅ"
+            title="የጎን ማውጫ ደብቅ / ክፈት (የ «[» ፊደል)"
+          >◀</button>
 
           <div class="search-wrap">
             <input
@@ -300,6 +321,7 @@
   <script src="data/es.js"></script>
   <script src="data/hpe.js"></script>
   <script src="data/arts.js"></script>
+  <script src="data/exam-focus.js"></script>
 
   <!-- Storage, Auth, Quiz Engine, Media Center & Main Controller -->
   <script src="js/storage-db.js"></script>

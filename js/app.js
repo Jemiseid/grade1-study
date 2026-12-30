@@ -3,6 +3,8 @@
 
   var PROGRESS_KEY = 'grade1_study_progress_v1';
   var PREFS_KEY = 'grade1_prefs_v1';
+  // በዴስክቶፕ ላይ የጎን ማውጫው መዘጋቱ በራሱ መሣሪያ ላይ ይቀመጣል (localStorage)።
+  var SIDEBAR_COLLAPSED_KEY = 'grade1_sidebar_collapsed_v1';
 
   var registry = global.GRADE1_APP;
   var quizEngine = global.Grade1Quiz;
@@ -25,7 +27,8 @@
     answersHidden: true,
     fontSize: 'md',
     theme: 'dark',
-    lastView: null
+    lastView: null,
+    sidebarCollapsed: false
   };
 
   function showToast(message) {
@@ -245,6 +248,62 @@
     }
   }
 
+  function isDesktopLayout() {
+    return global.matchMedia
+      ? global.matchMedia('(min-width: 901px)').matches
+      : global.innerWidth > 900;
+  }
+
+  function readSidebarCollapsedPref() {
+    try {
+      return global.localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function writeSidebarCollapsedPref(collapsed) {
+    try {
+      global.localStorage.setItem(SIDEBAR_COLLAPSED_KEY, collapsed ? '1' : '0');
+    } catch (e) {
+      // localStorage ካልተፈቀደ ዝም ብሎ ይቀጥላል (ማስታወሻ ብቻ)
+    }
+  }
+
+  function applySidebarCollapsed() {
+    var shell = document.querySelector('.app-shell');
+    if (shell) shell.classList.toggle('sidebar-collapsed', !!state.sidebarCollapsed);
+
+    var label = state.sidebarCollapsed ? 'የጎን ማውጫ ክፈት' : 'የጎን ማውጫ ደብቅ';
+    var hint = state.sidebarCollapsed ? 'የጎን ማውጫ ክፈት (የ «[» ፊደል)' : 'የጎን ማውጫ ደብቅ (የ «[» ፊደል)';
+
+    var topBtn = document.getElementById('desktop-sidebar-toggle-btn');
+    if (topBtn) {
+      topBtn.textContent = state.sidebarCollapsed ? '☰' : '◀';
+      topBtn.setAttribute('aria-expanded', state.sidebarCollapsed ? 'false' : 'true');
+      topBtn.setAttribute('aria-label', label);
+      topBtn.title = hint;
+    }
+
+    var edgeBtn = document.getElementById('sidebar-edge-toggle');
+    if (edgeBtn) {
+      edgeBtn.textContent = state.sidebarCollapsed ? '▶' : '◀';
+      edgeBtn.setAttribute('aria-expanded', state.sidebarCollapsed ? 'false' : 'true');
+      edgeBtn.setAttribute('aria-label', label);
+      edgeBtn.title = hint;
+    }
+  }
+
+  function setSidebarCollapsed(collapsed) {
+    state.sidebarCollapsed = !!collapsed;
+    writeSidebarCollapsedPref(state.sidebarCollapsed);
+    applySidebarCollapsed();
+  }
+
+  function toggleSidebarCollapsed() {
+    setSidebarCollapsed(!state.sidebarCollapsed);
+  }
+
   function toggleMobileDrawer(forceOpen) {
     var sidebar = document.getElementById('sidebar');
     var backdrop = document.getElementById('mobile-backdrop');
@@ -404,6 +463,11 @@
     state.expandedBooks[bookId] = true;
     state.lastView = { bookId: bookId, chapterId: chapterId, tab: state.tab };
     savePrefs();
+    // ምዕራፍ ሲከፈት በዴስክቶፕ ላይ የጎን ማውጫው በራሱ ይታጠፋል — ንባቡ ሰፊ ይሆናል።
+    if (isDesktopLayout() && !state.sidebarCollapsed) {
+      state.sidebarCollapsed = true;
+      writeSidebarCollapsedPref(true);
+    }
     renderAll();
     global.scrollTo(0, 0);
   }
@@ -681,6 +745,110 @@
     }
   }
 
+  // ⭐ ወሳኝ የፈተና ነጥቦች — ሁልጊዜ በማብራሪያው መጨረሻ (ከማጠቃለያ መልመጃዎች በኋላ) ይታያል።
+  function getExamFocus(chapter) {
+    if (!chapter) return null;
+    if (chapter.examFocus) return chapter.examFocus;
+    // የመጫኛ ቅደም ተከተል ቢቀየርም ከማዕከላዊው መዝገብ ያገኘዋል።
+    var api = global.GRADE1_EXAM_FOCUS;
+    return api && typeof api.get === 'function' ? api.get(chapter.id) : null;
+  }
+
+  function renderExamFocus(chapter) {
+    var focus = getExamFocus(chapter);
+    if (!focus) return '';
+    var html = [];
+
+    html.push('<section class="study-card exam-focus-card" id="chapter-exam-focus">');
+    html.push(
+      '<div class="exam-focus-head">' +
+        '<h2>⭐ ለፈተና መያዝ ያለባቸው ወሳኝ ቁልፍ ነጥቦች</h2>' +
+        '<p class="exam-focus-lead">የዚህ ምዕራፍ ፈተና ላይ በተደጋጋሚ የሚመጡና ተማሪዎች የሚሳሳቱባቸው ነጥቦች፦ «X አይደለም — ሁልጊዜ Y» የሚሉ ወጥመዶች፣ ትርጓሜዎችና ቀመሮች፣ ወሳኝ ልዩነቶች፣ ምሳሌዎችና የማስታወሻ ዘዴዎች።</p>' +
+      '</div>'
+    );
+
+    if (focus.traps && focus.traps.length) {
+      html.push('<div class="exam-focus-group">');
+      html.push('<h3>🪤 የፈተና ወጥመዶች — «X አይደለም፤ ሁልጊዜ Y»</h3>');
+      html.push('<ul class="exam-trap-list">');
+      focus.traps.forEach(function (t) {
+        html.push(
+          '<li class="exam-trap-item">' +
+            '<div class="trap-row">' +
+              '<span class="trap-not">❌ ' + safeRichHtml(t.not || '') + '</span>' +
+              '<span class="trap-arrow">→</span>' +
+              '<span class="trap-always">✅ ' + safeRichHtml(t.always || '') + '</span>' +
+            '</div>' +
+            (t.why ? '<div class="trap-why">💡 ' + safeRichHtml(t.why) + '</div>' : '') +
+          '</li>'
+        );
+      });
+      html.push('</ul>');
+      html.push('</div>');
+    }
+
+    if (focus.defs && focus.defs.length) {
+      html.push('<div class="exam-focus-group">');
+      html.push('<h3>📌 ትርጓሜዎችና ቀመሮች</h3>');
+      html.push('<div class="exam-def-list">');
+      focus.defs.forEach(function (d) {
+        html.push(
+          '<div class="exam-def-row">' +
+            '<strong class="exam-def-term">' + safeRichHtml(d.term || '') + '፦</strong> ' +
+            '<span>' + safeRichHtml(d.meaning || '') + '</span>' +
+          '</div>'
+        );
+      });
+      html.push('</div>');
+      html.push('</div>');
+    }
+
+    if (focus.pairs && focus.pairs.length) {
+      html.push('<div class="exam-focus-group">');
+      html.push('<h3>⚖️ ወሳኝ ልዩነቶች</h3>');
+      html.push('<div class="exam-pair-list">');
+      focus.pairs.forEach(function (p) {
+        html.push(
+          '<div class="exam-pair-row">' +
+            '<div class="exam-pair-head">' +
+              '<span class="exam-pair-a">' + safeRichHtml(p.a || '') + '</span>' +
+              '<span class="exam-pair-vs">≠</span>' +
+              '<span class="exam-pair-b">' + safeRichHtml(p.b || '') + '</span>' +
+            '</div>' +
+            '<div class="exam-pair-rule">' + safeRichHtml(p.rule || '') + '</div>' +
+          '</div>'
+        );
+      });
+      html.push('</div>');
+      html.push('</div>');
+    }
+
+    if (focus.examples && focus.examples.length) {
+      html.push('<div class="exam-focus-group">');
+      html.push('<h3>🔎 ምሳሌዎች</h3>');
+      html.push(
+        '<ul class="exam-example-list">' +
+          focus.examples.map(function (ex) { return '<li>' + safeRichHtml(ex) + '</li>'; }).join('') +
+        '</ul>'
+      );
+      html.push('</div>');
+    }
+
+    if (focus.tips && focus.tips.length) {
+      html.push('<div class="exam-focus-group">');
+      html.push('<h3>🧠 የማስታወሻ ዘዴዎች</h3>');
+      html.push(
+        '<ul class="exam-tip-list">' +
+          focus.tips.map(function (tip) { return '<li>' + safeRichHtml(tip) + '</li>'; }).join('') +
+        '</ul>'
+      );
+      html.push('</div>');
+    }
+
+    html.push('</section>');
+    return html.join('');
+  }
+
   function renderPart2(book, chapter) {
     if (!chapter.part2 || chapter.status === 'toc_only') {
       return renderTocOnlyFallback(book, chapter, 'ሙሉ ማብራሪያ');
@@ -714,6 +882,9 @@
       });
       html.push('</div>');
     }
+
+    // ሁልጊዜ በመጨረሻ፦ ⭐ ወሳኝ የፈተና ነጥቦች (ከሙሉ ኖትና ከክለሳ መልመጃዎች በኋላ)
+    html.push(renderExamFocus(chapter));
 
     return html.join('');
   }
@@ -898,6 +1069,7 @@
 
   function renderAll() {
     applyTheme();
+    applySidebarCollapsed();
     applyFontSize();
     updateParentToggleBtn();
     updateUserHeader();
@@ -922,12 +1094,19 @@
 
     var qLower = q.toLowerCase();
     var matches = [];
+    var perChapterTab = {};
 
     function pushMatch(book, chapter, tab, tabLabel, text) {
       if (!text) return;
       var plain = String(text).replace(/<[^>]+>/g, ' ');
       var idx = plain.toLowerCase().indexOf(qLower);
       if (idx === -1) return;
+      // በአንድ ምዕራፍ ውስጥ ከአንድ ዓይነት ይዘት (ኖት / ወሳኝ ነጥብ / ፈተና ...) ቢበዛ 3 ውጤቶች ብቻ
+      // እንዲታዩ — ይህም ውጤቶቹ በሁሉም ምዕራፎችና ክፍሎች እንዲሰራጩ ያደርጋል።
+      var capKey = chapter.id + '|' + tab + '|' + tabLabel;
+      perChapterTab[capKey] = perChapterTab[capKey] || 0;
+      if (perChapterTab[capKey] >= 3) return;
+      perChapterTab[capKey] += 1;
       var start = Math.max(0, idx - 35);
       var end = Math.min(plain.length, idx + q.length + 55);
       var snippet = (start > 0 ? '...' : '') + plain.slice(start, end) + (end < plain.length ? '...' : '');
@@ -962,6 +1141,24 @@
           });
           (ch.part2.reviewExercises || []).forEach(function (ex) {
             pushMatch(book, ch, 'part2', 'የክለሳ መልመጃ', ex.question + ' ' + ex.answer);
+          });
+        }
+        var ef = getExamFocus(ch);
+        if (ef) {
+          (ef.traps || []).forEach(function (t) {
+            pushMatch(book, ch, 'part2', 'ወሳኝ ነጥብ', t.not + ' ' + t.always + ' ' + t.why);
+          });
+          (ef.defs || []).forEach(function (d) {
+            pushMatch(book, ch, 'part2', 'ወሳኝ ነጥብ', d.term + ' ' + d.meaning);
+          });
+          (ef.pairs || []).forEach(function (p) {
+            pushMatch(book, ch, 'part2', 'ወሳኝ ነጥብ', p.a + ' ' + p.b + ' ' + p.rule);
+          });
+          (ef.examples || []).forEach(function (ex) {
+            pushMatch(book, ch, 'part2', 'ወሳኝ ነጥብ', ex);
+          });
+          (ef.tips || []).forEach(function (tip) {
+            pushMatch(book, ch, 'part2', 'ወሳኝ ነጥብ', tip);
           });
         }
         if (ch.part3) {
@@ -1030,6 +1227,63 @@
         toggleMobileDrawer(false);
       });
     });
+  }
+
+  // ⭐ ወሳኝ የፈተና ነጥቦችን ለህትመት (Print / PDF) ማዘጋጀት
+  function buildExamFocusPrintHtml(focus) {
+    if (!focus) return '';
+    var html = [];
+    html.push('<div class="print-part-heading">⭐ ለፈተና መያዝ ያለባቸው ወሳኝ ቁልፍ ነጥቦች</div>');
+
+    if (focus.traps && focus.traps.length) {
+      html.push('<div class="print-box"><strong>🪤 የፈተና ወጥመዶች — «X አይደለም፤ ሁልጊዜ Y»፦</strong><ul>');
+      focus.traps.forEach(function (t) {
+        html.push(
+          '<li><strong>❌ ' + safeRichHtml(t.not || '') + '</strong> → <strong>✅ ' + safeRichHtml(t.always || '') + '</strong>' +
+            (t.why ? ' — ' + safeRichHtml(t.why) : '') +
+          '</li>'
+        );
+      });
+      html.push('</ul></div>');
+    }
+
+    if (focus.defs && focus.defs.length) {
+      html.push('<div class="print-box"><strong>📌 ትርጓሜዎችና ቀመሮች፦</strong><ul>');
+      focus.defs.forEach(function (d) {
+        html.push('<li><strong>' + safeRichHtml(d.term || '') + '፦</strong> ' + safeRichHtml(d.meaning || '') + '</li>');
+      });
+      html.push('</ul></div>');
+    }
+
+    if (focus.pairs && focus.pairs.length) {
+      html.push('<div class="print-box"><strong>⚖️ ወሳኝ ልዩነቶች፦</strong><ul>');
+      focus.pairs.forEach(function (p) {
+        html.push(
+          '<li><strong>' + safeRichHtml(p.a || '') + '</strong> ≠ <strong>' + safeRichHtml(p.b || '') + '</strong> — ' +
+            safeRichHtml(p.rule || '') +
+          '</li>'
+        );
+      });
+      html.push('</ul></div>');
+    }
+
+    if (focus.examples && focus.examples.length) {
+      html.push('<div class="print-box"><strong>🔎 ምሳሌዎች፦</strong><ul>');
+      focus.examples.forEach(function (ex) {
+        html.push('<li>' + safeRichHtml(ex) + '</li>');
+      });
+      html.push('</ul></div>');
+    }
+
+    if (focus.tips && focus.tips.length) {
+      html.push('<div class="print-box"><strong>🧠 የማስታወሻ ዘዴዎች፦</strong><ul>');
+      focus.tips.forEach(function (tip) {
+        html.push('<li>' + safeRichHtml(tip) + '</li>');
+      });
+      html.push('</ul></div>');
+    }
+
+    return html.join('');
   }
 
   // Printable Book / PDF Generator
@@ -1104,6 +1358,9 @@
         });
         html.push('</div>');
       }
+
+      // ⭐ ወሳኝ የፈተና ነጥቦች — በህትመት ውስጥ ከሙሉ ኖትና ከክለሳ መልመጃዎች በኋላ፣ ከምዕራፉ ፈተና በፊት
+      html.push(buildExamFocusPrintHtml(getExamFocus(chapter)));
     }
 
     // Print Part 3
@@ -1248,8 +1505,48 @@
     var printChapterBtn = document.getElementById('print-chapter-btn');
     var printBookBtn = document.getElementById('print-book-btn');
 
+    var desktopSidebarBtn = document.getElementById('desktop-sidebar-toggle-btn');
+    var sidebarEdgeBtn = document.getElementById('sidebar-edge-toggle');
+
     if (menuBtn) menuBtn.addEventListener('click', function () { toggleMobileDrawer(true); });
+    if (desktopSidebarBtn) desktopSidebarBtn.addEventListener('click', function () { toggleSidebarCollapsed(); });
+    if (sidebarEdgeBtn) sidebarEdgeBtn.addEventListener('click', function () { toggleSidebarCollapsed(); });
     if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', function () { toggleMobileDrawer(false); });
+
+    // የቁልፍ ሰሌዳ አቋራጮች፦ «[» ማውጫውን ይቀያይራል፤ «Esc» ይዘጋል/ያጠፋል።
+    document.addEventListener('keydown', function (ev) {
+      var target = ev.target;
+      var tag = target && target.tagName ? String(target.tagName).toLowerCase() : '';
+      var isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' ||
+        (target && target.isContentEditable);
+
+      if (ev.key === '[' && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+        if (isTyping) return;
+        ev.preventDefault();
+        if (isDesktopLayout()) {
+          toggleSidebarCollapsed();
+        } else {
+          toggleMobileDrawer();
+        }
+        return;
+      }
+
+      if (ev.key === 'Escape') {
+        var searchPanelEl = document.getElementById('search-results');
+        if (searchPanelEl && searchPanelEl.classList.contains('open')) {
+          searchPanelEl.classList.remove('open');
+          return;
+        }
+        var sidebarEl = document.getElementById('sidebar');
+        if (sidebarEl && sidebarEl.classList.contains('open')) {
+          toggleMobileDrawer(false);
+          return;
+        }
+        if (isDesktopLayout() && !state.sidebarCollapsed) {
+          setSidebarCollapsed(true);
+        }
+      }
+    });
     if (backdrop) backdrop.addEventListener('click', function () { toggleMobileDrawer(false); });
     if (brandBtn) brandBtn.addEventListener('click', function () { navigateToDashboard(); toggleMobileDrawer(false); });
 
@@ -1611,6 +1908,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    state.sidebarCollapsed = readSidebarCollapsedPref();
     bindGlobalEvents();
     var existing = authApi ? authApi.getCurrentUser() : null;
     if (existing) {

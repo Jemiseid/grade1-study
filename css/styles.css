@@ -1048,38 +1048,6 @@ h1, h2, h3, h4, p, ul, ol {
 }
 
 
-.key-terms-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 12px;
-}
-
-.key-term-box {
-  background: var(--bg-muted);
-  border: 1px solid var(--border);
-  border-inline-start: 4px solid var(--accent);
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
-}
-
-.key-term-title {
-  font-weight: 700;
-  color: var(--accent-dark);
-  margin-bottom: 4px;
-}
-
-.exam-highlight-box {
-  background: var(--gold-soft);
-  border: 1px solid #f59e0b;
-  border-inline-start: 5px solid #d97706;
-  border-radius: var(--radius-sm);
-  padding: 14px 16px;
-}
-
-.exam-highlight-box h3 {
-  color: #92400e;
-}
-
 /* Part 2 Content Blocks */
 .block-callout {
   border-radius: var(--radius-sm);
@@ -1754,10 +1722,6 @@ html[data-theme="dark"] .block-worked-example {
 html[data-theme="dark"] .block-story {
   background: rgba(245, 158, 11, 0.12);
   border-color: rgba(251, 191, 36, 0.38);
-}
-
-html[data-theme="dark"] .exam-highlight-box h3 {
-  color: #fcd34d;
 }
 
 html[data-theme="dark"] .review-answer-box {
@@ -2497,5 +2461,268 @@ html[data-theme="dark"] .status-badge.bonus {
 @media (max-width: 560px) {
   .progress-report-next {
     white-space: normal;
+  }
+}
+
+/* ==========================================================================
+   ⭐ ወሳኝ የፈተና ነጥቦች (Exam Focus) — በየምዕራፉ መጨረሻ ላይ
+   ========================================================================== */
+.exam-focus-card {
+  background: var(--gold-soft);
+  border: 1px solid #e0b054;
+  border-inline-start: 6px solid var(--gold);
+  box-shadow: var(--shadow-sm);
+}
+
+.exam-focus-card h2 {
+  margin-bottom: 6px;
+}
+
+.exam-focus-lead {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  margin-bottom: 4px;
+}
+
+.exam-focus-group {
+  margin-top: 18px;
+}
+
+.exam-focus-group h3 {
+  font-size: 1.02rem;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.exam-trap-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exam-trap-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 13px;
+}
+
+.trap-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.trap-not {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.trap-always {
+  color: #15803d;
+  font-weight: 700;
+}
+
+.trap-arrow {
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.trap-why {
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+.exam-def-list,
+.exam-pair-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exam-def-row {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 9px 13px;
+  font-size: 0.94rem;
+}
+
+.exam-def-term {
+  color: var(--accent-dark);
+}
+
+.exam-pair-row {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 13px;
+}
+
+.exam-pair-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.exam-pair-a {
+  color: #1d4ed8;
+}
+
+.exam-pair-b {
+  color: #b45309;
+}
+
+.exam-pair-vs {
+  color: var(--ink-muted);
+}
+
+.exam-pair-rule {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.exam-example-list,
+.exam-tip-list {
+  margin: 0;
+  padding-inline-start: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.94rem;
+}
+
+.exam-tip-list li::marker {
+  content: '🧠 ';
+}
+
+html[data-theme="dark"] .exam-focus-card {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(251, 191, 36, 0.45);
+  border-inline-start-color: #fbbf24;
+}
+
+html[data-theme="dark"] .exam-trap-item,
+html[data-theme="dark"] .exam-def-row,
+html[data-theme="dark"] .exam-pair-row {
+  background: var(--bg-card);
+}
+
+html[data-theme="dark"] .trap-not {
+  color: #fca5a5;
+}
+
+html[data-theme="dark"] .trap-always {
+  color: #6ee7b7;
+}
+
+html[data-theme="dark"] .exam-pair-a {
+  color: #93c5fd;
+}
+
+html[data-theme="dark"] .exam-pair-b {
+  color: #fcd34d;
+}
+
+@media (max-width: 560px) {
+  .trap-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .trap-arrow {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   በዴስክቶፕ ላይ የሚታጠፍ የጎን ማውጫ (Collapsible desktop sidebar)
+   — የስልኩ ማውጫ (drawer) እና የታችኛው ሜኑ ሳይነኩ ይቀጥላሉ።
+   ========================================================================== */
+.desktop-sidebar-toggle-btn {
+  display: none;
+}
+
+.sidebar-edge-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: 50%;
+  left: var(--sidebar-width);
+  transform: translate(-100%, -50%);
+  width: 28px;
+  height: 62px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-inline-end: none;
+  border-radius: 10px 0 0 10px;
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 110;
+  transition: left 0.24s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-edge-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+@media (min-width: 901px) {
+  .desktop-sidebar-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebar-edge-btn {
+    display: inline-flex;
+  }
+
+  .sidebar {
+    overflow: hidden;
+    transition: width 0.24s ease, opacity 0.18s ease, padding 0.24s ease;
+  }
+
+  .app-shell.sidebar-collapsed .sidebar {
+    width: 0;
+    min-width: 0;
+    padding: 0;
+    border-inline-end: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .app-shell.sidebar-collapsed .sidebar-edge-btn {
+    left: 0;
+    transform: translate(0, -50%);
+    border-radius: 0 10px 10px 0;
+    border-inline-end: 1px solid var(--border-strong);
+    border-inline-start: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .desktop-sidebar-toggle-btn,
+  .sidebar-edge-btn {
+    display: none !important;
   }
 }
